@@ -1,0 +1,57 @@
+import sys, io
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+p = sys.argv[1]; t = open(p, encoding='utf-8').read()
+R = [
+("Điều 15a về \"người chuyển tải sản phẩm quảng cáo\", NĐ 342/2025 [71]",
+ "Điều 15a về \"người chuyển tải sản phẩm quảng cáo\" [71]; NĐ 342/2025 hướng dẫn luật này [72]"),
+("NĐ 248/2026 ban hành 2026-06-30. Điều 25 áp cho bên cung cấp dịch vụ, Điều 26 áp cho người tiếp thị liên kết [90]",
+ "NĐ 248/2026 ban hành 2026-06-30 [90]. Điều 25 áp cho bên cung cấp dịch vụ, Điều 26 áp cho người tiếp thị liên kết [89][35]"),
+("  - mất quyền lựa chọn 5 năm dành cho doanh nghiệp nhỏ và startup;",
+ "  - mất quyền lựa chọn 5 năm dành cho doanh nghiệp nhỏ và startup *(chỉ từ trích đoạn nguồn thứ cấp, chưa đọc điều luật)*;"),
+("  - thông báo vi phạm trong 72 giờ;\n  - xin đồng ý cho từng mục đích cụ thể, không đánh dấu sẵn [94][95].",
+ "  - thông báo vi phạm trong 72 giờ [94][95].\n\n  Riêng quy định xin đồng ý cho từng mục đích cụ thể, không đánh dấu sẵn, áp dụng cho **mọi** dữ liệu cá nhân, không chỉ dữ liệu nhạy cảm [94]."),
+("Con số \"~50 kết quả\" **không được xác nhận** (mặc định 10, chưa rõ mức tối đa) [1][99]",
+ "Con số \"~50 kết quả\" **không được xác nhận**: mặc định 10, chưa có mức tối đa chính thức [1]; một wrapper bên thứ ba (endpoint Brazil) ghi giới hạn 500 kết quả [99]"),
+("Meta và TikTok hạ phân phối, cắt kiếm tiền với nội dung đăng lại mà không thêm gì mới [69][86].",
+ "Meta cắt kiếm tiền và hạ phân phối với tài khoản đăng lại nhiều lần nội dung của người khác khi chưa được phép [69]. TikTok không đưa nội dung dùng lại mà không thêm gì mới lên For You [86]."),
+("vừa bị Meta và TikTok hạ phân phối toàn trang.",
+ "vừa bị Meta hạ phân phối toàn trang [69] và bị TikTok loại khỏi For You [86]."),
+("  Bản điều khoản ngày 24/04/2023 vẫn đang hiệu lực và chưa có bản mới hơn [16].",
+ "  Đây là bản điều khoản VN (Recess) ngày 24/04/2023, vẫn là bản đang đăng tại URL; không tìm thấy bản mới hơn [16]."),
+("Bản 2023-04-24 vẫn hiệu lực.", "Bản 2023-04-24 vẫn là bản đang đăng; không tìm thấy bản mới hơn."),
+("  - Không tìm thấy điều khoản nào của Shopee, TikTok Shop, AccessTrade hay Ecomobi cấp quyền đăng lại media *do shop sở hữu*.",
+ "  - Không tìm thấy điều khoản nào của Shopee, TikTok Shop, AccessTrade hay Ecomobi cấp quyền đăng lại media *do shop sở hữu*. *Lưu ý: điều khoản Shopee, AccessTrade và Ecomobi chưa đọc được toàn văn, nên đây là thiếu bằng chứng, không phải bằng chứng phủ định.*"),
+("   - Không tìm thấy chương trình affiliate nào cấp quyền dùng media do shop sở hữu.",
+ "   - Không tìm thấy chương trình affiliate nào cấp quyền dùng media do shop sở hữu *(điều khoản Shopee, AccessTrade, Ecomobi chưa đọc được toàn văn)*."),
+("  - Tiền điện tử là giá trị phát hành từ khoản tiền khách hàng trả trước. Chưa có văn bản sửa NĐ 52/2024, và Ngân hàng Nhà nước chưa có hướng dẫn nào về cashback hay điểm thưởng [97][37].",
+ "  - Tiền điện tử là giá trị phát hành từ khoản tiền khách hàng trả trước [97][37]. Lượt tìm kiếm ngày 2026-11-18 không thấy văn bản sửa NĐ 52/2024, cũng không thấy hướng dẫn nào của Ngân hàng Nhà nước về cashback hay điểm thưởng. Không tìm thấy không có nghĩa là không có."),
+("Chưa có văn bản sửa đổi; định nghĩa tiền điện tử gắn với khoản tiền trả trước [97]",
+ "Không tìm thấy văn bản sửa đổi; định nghĩa tiền điện tử gắn với khoản tiền trả trước [97]"),
+("Chưa có hướng dẫn nào nói tiền hoàn có phải là thu nhập hay không.",
+ "Không tìm thấy hướng dẫn nào nói tiền hoàn có phải là thu nhập hay không."),
+("  - **Chưa có hướng dẫn nào** nói tiền hoàn cho người tiêu dùng là thu nhập (\"tiền chi khác\") hay là chiết khấu [98].",
+ "  - **Không tìm thấy hướng dẫn nào** nói tiền hoàn cho người tiêu dùng là thu nhập (\"tiền chi khác\") hay là chiết khấu. Bài hướng dẫn khấu trừ [98] không nhắc tới tiền hoàn."),
+("- **Lần gần nhất Bộ Công Thương cảnh báo** là về các app hoàn 80–100% bằng điểm và thu phí nâng cấp [38].",
+ "- **Cảnh báo gần nhất tìm thấy** của Bộ Công Thương (năm 2020) là về các app hoàn 80–100% bằng điểm và thu phí nâng cấp [38]."),
+("Không feed chính thức nào trả GTIN, mã vạch hay model [99][100][102].",
+ "Trong các feed đã xem, không feed nào trả GTIN, mã vạch hay model [100][102]. Với Shopee, thông tin này lấy từ một wrapper bên thứ ba [99]."),
+("Mục tiêu precision cao chỉ đạt được khi đặt ngưỡng tin cậy chặt, có người duyệt, và chấp nhận độ phủ thấp.",
+ "Mục tiêu precision cao chỉ đạt được khi đặt ngưỡng tin cậy chặt, có người duyệt, và chấp nhận độ phủ thấp *(suy luận tổng hợp, độ tin cậy trung bình)*."),
+("- **D6 (Điều 25) × D6e.** Mã giới thiệu là thứ khiến Thành viên trở thành người \"giới thiệu\" theo Luật 122.",
+ "- **D6 (Điều 25) × D6e.** *(Suy luận, chưa nguồn nào bàn tới.)* Mã giới thiệu có thể khiến Thành viên trở thành người \"giới thiệu\" theo Luật 122."),
+("   - Ảnh sản phẩm có thể được bảo hộ bản quyền mà không cần đăng ký [88].",
+ "   - Ảnh sản phẩm có thể được bảo hộ bản quyền mà không cần đăng ký [88] *(bình luận pháp lý thứ cấp)*."),
+("lập DPIA nộp A05, xin đồng ý riêng, mã hóa, thông báo vi phạm trong 72 giờ, lưu dữ liệu trong nước.",
+ "lập DPIA nộp A05, xin đồng ý riêng, thông báo vi phạm trong 72 giờ. Nên mã hóa dữ liệu (thực hành tốt, không phải yêu cầu có trong nguồn) và cân nhắc lưu trong nước để tránh thủ tục chuyển dữ liệu xuyên biên giới [95]."),
+("Chỉ làm ở các ngành có thương hiệu và model rõ ràng.",
+ "Ưu tiên các ngành có thương hiệu và model rõ ràng; bản đầu có thể chỉ làm ở các ngành này (đây là lựa chọn thiết kế)."),
+("Năm 2024 trần là 100k [82][83]", "Năm 2024 trần là 100k (đối tác chiến lược) / 30k (đối tác khác) [82][83]"),
+("khấu trừ 10% với lệnh chi từ 5 triệu đồng/lần và lập báo cáo năm. Không chia nhỏ lệnh chi để né ngưỡng.",
+ "khấu trừ 10% với lệnh chi từ 5 triệu đồng/lần, và lập danh sách hoặc quyết toán cuối năm theo hướng dẫn [98]. Khuyến nghị thêm: không chia nhỏ lệnh chi để né ngưỡng."),
+("post1315827.vov) | 2026 |", "post1315827.vov) | 2026-07 |"),
+]
+bad = [(a[:60], t.count(a)) for a, b in R if t.count(a) != 1]
+if bad:
+    print("BAD", bad); sys.exit(1)
+for a, b in R: t = t.replace(a, b, 1)
+open(p, 'w', encoding='utf-8').write(t); print("applied", len(R))

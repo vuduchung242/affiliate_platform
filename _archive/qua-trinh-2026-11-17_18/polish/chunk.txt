@@ -1,0 +1,257 @@
+
+Mọi trao đổi với hệ thống bên ngoài của kênh affiliate hoặc Nhà bán đi qua Bộ kết nối. Giao diện chuẩn gồm các thao tác:
+- nhận diện Link gốc và lấy thông tin Sản phẩm;
+- sinh Link hoàn tiền có Sub_id, kể cả link mở app;
+- tìm kiếm Sản phẩm và lấy giá theo bộ tham số;
+- lấy Deal, Voucher, tín hiệu xu hướng và media;
+- lấy tỉ lệ Hoa hồng;
+- lấy Đơn ghi nhận: kéo theo lịch, nhận postback, hoặc nhập file;
+- kiểm tra sức khỏe và hạn mức.
+
+Mỗi Bộ kết nối khai báo thao tác nào nó hỗ trợ. Có ba loại:
+- **Bộ kết nối Mạng affiliate:** làm một lần cho mỗi mạng (AccessTrade, Ecomobi, Involve Asia, Impact, CJ, Partnerize, Awin, Indoleads…). Mọi Nhà bán và mọi Lĩnh vực trên mạng đó dùng chung.
+- **Bộ kết nối riêng:** cho Nhà bán có API riêng, ví dụ Shopee Affiliate Open API, Agoda.
+- **Bộ kết nối chung:** chỉ cấu hình, không cần code. Gồm: link mẫu có chỗ chèn Sub_id; URL nhận postback chung với bảng ánh xạ trường; nhập file đối soát CSV hoặc Excel theo bảng ánh xạ cột; đọc datafeed Sản phẩm CSV hoặc XML theo bảng ánh xạ sang lược đồ thuộc tính của Lĩnh vực.
+
+**Hệ quả (kiểm thử được):**
+- Dữ liệu từ mọi Bộ kết nối được chuẩn hóa về thuật ngữ của PRD: Sản phẩm theo lược đồ Lĩnh vực, Trạng thái đơn chung, tiền tệ gốc kèm quy đổi VND.
+- Thêm một Bộ kết nối mới không làm thay đổi luồng lõi.
+- Mỗi Bộ kết nối có bộ kiểm thử hợp đồng. Bộ kết nối chưa đạt thì không gắn được vào Chương trình đang bật.
+- Mọi postback được xác thực theo cơ chế Bộ kết nối khai báo: chữ ký, token bí mật, hoặc danh sách IP cho phép (addendum §J). Postback không xác thực bị từ chối và ghi log.
+- Với Chương trình dùng nhập file, Kế toán tải file lên. Hệ thống báo dòng lỗi và không tạo Đơn ghi nhận trùng khi tải lại cùng file.
+- Mỗi file đối soát tải lên ở trạng thái Chờ duyệt. Người duyệt là một Tài khoản quản trị khác người tải lên. Đơn ghi nhận tạo từ file mang nhãn nguồn, và nhãn này hiện khi xác minh chi trả (FR-29).
+
+#### FR-87: Thư viện mẫu hoa hồng
+
+Quản lý chính sách hoặc Kế toán đề xuất quy tắc hoa hồng cho Chương trình bằng cách chọn mẫu và điền tham số; Owner duyệt, vì đây là thay đổi cấu hình tài chính (§4.2). Thư viện có tối thiểu các mẫu M1–M13 của research domain [D-18][D-31][D-32][D-38][D-39]. Tham số bắt buộc của các mẫu tính tiền:
+
+| Mẫu | Mô tả | Tham số bắt buộc |
+|---|---|---|
+| M1 | % cố định | tỉ lệ; cơ sở tính (Giá trị thuần, đã trừ thuế hay phí chưa); tiền tệ |
+| M2 | % theo Ngành hàng hoặc Sản phẩm | bảng tỉ lệ theo Ngành hàng hoặc mã Sản phẩm; danh sách loại trừ |
+| M3 | % theo loại publisher | tỉ lệ theo loại (coupon, nội dung, cashback); loại mà nền tảng được xếp |
+| M4 | Bậc theo sản lượng | các ngưỡng; kỳ tính bậc; có áp ngược cho cả kỳ không |
+| M5 | Chỉ kỳ thuê bao đầu | cờ thuê bao; kỳ được tính |
+| M6 | Chỉ khách mới | cờ khách mới; bên xác định (kênh affiliate hoặc Nhà bán) |
+| M7 | Số tiền cố định mỗi hành động | số tiền; Hành động chuyển đổi |
+| M8 | Kết hợp nhiều quy tắc | danh sách quy tắc con; cách kết hợp |
+| M9 | Cài app hoặc sự kiện trong app | tên sự kiện; MMP; chính sách cài lại |
+| M10 | Tạm giữ rồi duyệt | số ngày tạm giữ; cửa sổ hoàn tiền; có cho đảo ngược sau duyệt không |
+| M11 | Duyệt sau ngày dùng dịch vụ | mốc ngày dịch vụ; cách xác nhận |
+
+M12 (ngưỡng và chu kỳ thanh toán của kênh) và M13 (giới hạn nguồn traffic) không phải quy tắc tính tiền. Hai mẫu này là trường của Chương trình (FR-85).
+
+Thư viện còn có kiểu quy tắc **loại trừ**: loại hàng (ví dụ hàng Choice/Retail của Lazada), kênh bán (ví dụ đơn livestream), nhóm Shop. Quy tắc loại trừ khớp thì Hoa hồng ước tính bằng 0 [17].
+
+**Hệ quả (kiểm thử được):**
+- Hoàn tiền dự kiến (FR-7) dùng quy tắc hoa hồng của Chương trình. Bút toán Hoàn tiền đơn (FR-24) dùng Hoa hồng thực tế do kênh báo; quy tắc chỉ dùng khi kênh không báo số tiền.
+- Một Chương trình có nhiều quy tắc. Quy tắc cụ thể hơn thắng, theo thứ tự như FR-31.
+- M8 kết hợp theo một trong ba cách khai sẵn: khớp đầu tiên theo thứ tự, lấy mức lớn nhất, hoặc cộng dồn. Không khai cách kết hợp thì không lưu được quy tắc.
+- M9 chưa hỗ trợ ở bản đầu khi cần MMP; chỉ dùng được khi kênh affiliate tự báo sự kiện (§4.3).
+- M4 và M6 không biết được mức áp dụng lúc ước tính, nên Hoàn tiền dự kiến dùng mức thấp nhất (FR-7).
+- Mỗi quy tắc có phiên bản và ngày hiệu lực. Đổi quy tắc không sửa Lượt chuyển đổi đã có.
+- Thêm một mẫu mới ngoài thư viện là thay đổi code.
+
+#### FR-81: Năng lực Nhà bán
+
+Năng lực được xác định cho từng Chương trình, là phần giao của ba điều kiện:
+1. Bộ kết nối hỗ trợ thao tác tương ứng (FR-86).
+2. Điều khoản Chương trình cho phép, ví dụ so sánh giá chỉ khi điều khoản không cấm [D-18].
+3. Admin vận hành bật năng lực đó.
+
+Năng lực Nhà bán là hợp của Năng lực các Chương trình đang bật. Danh sách năng lực:
+- hoàn tiền (chỉ khi Quyền hoàn tiền là *Cho phép*);
+- thông tin Sản phẩm;
+- giá thời gian thực;
+- tìm kiếm và so sánh giá;
+- Deal;
+- Lịch sử giá và Cảnh báo giá;
+- Voucher;
+- Sản phẩm xu hướng và media cho Bài đăng;
+- mở app;
+- deeplink tới trang cụ thể;
+- postback.
+
+Mọi tính năng ở §5.2–§5.5 và §5.10–§5.11 áp dụng cho mọi Lĩnh vực. Một tính năng hiện cho một Nhà bán khi Nhà bán đó có năng lực tương ứng.
+
+**Hệ quả (kiểm thử được):**
+- Admin vận hành tắt bớt được từng năng lực.
+- Nhà bán thiếu một năng lực thì tính năng đó không hiện cho Nhà bán, thay vì hiện rỗng hoặc báo lỗi. Ví dụ: Nhà bán không có thông tin Sản phẩm thì Link gốc dẫn tới Cửa hàng hoàn tiền (FR-82).
+- Mọi Nhà bán đang bật có Quyền hoàn tiền *Cho phép* đều có tối thiểu Cửa hàng hoàn tiền và Link hoàn tiền.
+- Khi Nguồn dữ liệu của một Nhà bán mất một năng lực (ví dụ API ngừng trả giá), tính năng tương ứng tự ẩn và Admin vận hành nhận cảnh báo (FR-68).
+- Lịch sử giá, Cảnh báo giá và chỉ mục tự lưu (FR-16) chỉ bật khi điều khoản của Chương trình không cấm lưu nội dung và giá (FR-85).
+- Chương trình không có năng lực deeplink tới trang cụ thể chỉ dẫn được về trang chủ Nhà bán (FR-5, FR-82).
+
+#### FR-88: Quy trình mở Lĩnh vực, Nhà bán và Chương trình
+
+Lĩnh vực, Nhà bán và Chương trình có vòng đời: *Nháp → Đang rà soát → Thử nghiệm nội bộ → Đang mở → Tạm dừng / Đã đóng*; Tạm dừng quay lại được Đang mở. Checklist sẵn sàng theo research domain (Sản phẩm 3) tách theo loại bản ghi; mục in nghiêng ghi loại bản ghi phải đạt mục đó:
+1. Pháp lý Lĩnh vực (Hồ sơ pháp lý, giấy tờ Nhà bán). *Lĩnh vực, Nhà bán.*
+2. Chương trình và kênh affiliate, gồm quyền truy cập API của tài khoản publisher. *Chương trình.*
+3. Quyền hoàn tiền: mặc định *Cho phép*; rà điều khoản và đặt *Cấm* nếu điều khoản cấm rõ (FR-85). *Chương trình.*
+4. Giới hạn điều khoản khác. *Chương trình.*
+5. Mô hình hoa hồng. *Chương trình.*
+6. Vòng đời và thời gian duyệt. *Lĩnh vực, Chương trình.*
+7. Năng lực dữ liệu. *Chương trình.*
+8. Tracking (Sub_id, postback, MMP). *Chương trình.*
+9. Kiểm thử attribution. *Nhà bán, theo từng Chương trình.*
+10. Nội dung hiển thị và nhãn. *Lĩnh vực, Nhà bán.*
+11. Duyệt mở. *Mọi loại.*
+
+**Hệ quả (kiểm thử được):**
+- Một bản ghi chỉ cần đạt các mục áp cho loại của nó. Lĩnh vực và Nhà bán không chuyển sang *Đang mở* khi chưa đạt mục 1; Nhà bán không chuyển sang *Đang mở* khi chưa đạt mục 9.
+- Chương trình chưa có quyền truy cập API (mục 2) thì không mở (§9.3 ĐK-1). Mục 3 không đòi văn bản cho phép cashback: đăng ký được làm affiliate của Chương trình là đạt. Chương trình có Quyền hoàn tiền *Cấm* thì hoàn tiền tắt, và Chương trình chỉ mở được ở dạng không hoàn tiền khi đạt điều kiện ở FR-85.
+- Ở *Thử nghiệm nội bộ*, chỉ Tài khoản quản trị và các Thành viên được chỉ định thấy Lĩnh vực hoặc Nhà bán đó.
+- Chuyển sang *Đang mở*, kể cả từ *Tạm dừng*, cần Owner duyệt. Mọi lần chuyển trạng thái được ghi vào Nhật ký kiểm toán, kèm bằng chứng của checklist.
+- CMS có bảng so sánh các Lĩnh vực và Nhà bán ứng viên theo cùng một bộ tiêu chí: T1 rủi ro pháp lý; T2 Quyền hoàn tiền; T3 đã có Bộ kết nối chưa; T4 năng lực dữ liệu; T5 thời gian duyệt, tạm giữ, ngưỡng thanh toán và tiền tệ; T6 đối thủ đã có chưa và mức hoàn hiển thị có hấp dẫn không. Ứng viên không qua T1 không được chấm tiếp. Bảng này hỗ trợ Owner chọn thứ tự mở. Hệ thống không cố định thứ tự đó.
+
+#### FR-92: Hệ quả khi Chương trình hoặc Nhà bán đổi trạng thái
+
+Khi một Chương trình chuyển sang *Tạm dừng* hoặc *Đã đóng*, hoặc Quyền hoàn tiền của nó chuyển sang *Cấm*, hệ thống áp các hệ quả trong bảng dưới. Khi một Nhà bán đổi trạng thái, mọi Chương trình của Nhà bán đó chịu cùng hệ quả.
+
+| Đối tượng | Tạm dừng | Đã đóng | Quyền hoàn tiền sang *Cấm* |
+|---|---|---|---|
+| Bút toán đang chờ duyệt | Giữ nguyên, tiếp tục đồng bộ | Giữ nguyên, tiếp tục đồng bộ tới hết thời hạn thu hồi | Owner chọn giữ hoặc hủy (FR-85) |
+| Lượt chuyển đổi mới | Không sinh | Không sinh | Chỉ sinh link không hoàn tiền nếu đạt điều kiện ở FR-85 |
+| Bài đăng đã đăng | Đề xuất gỡ cho Admin vận hành | Đề xuất gỡ cho Admin vận hành | Giữ; link vẫn chạy nếu Chương trình còn mở |
+| Cảnh báo giá | Tạm dừng; Thành viên nhận thông báo | Hết hạn; Thành viên nhận thông báo | Tiếp tục, không còn Hoàn tiền dự kiến; Thành viên nhận thông báo |
+| Deal, Sản phẩm nổi bật | Ẩn | Ẩn | Hiện kèm nhãn "chưa có hoàn tiền" nếu Chương trình còn mở ở dạng không hoàn tiền; ngược lại ẩn |
+| Cửa hàng hoàn tiền | Ẩn | Ẩn | Ẩn |
+
+**Hệ quả (kiểm thử được):**
+- Mỗi lần đổi trạng thái được ghi Nhật ký kiểm toán, kèm số đối tượng bị ảnh hưởng ở mỗi dòng của bảng.
+- Thành viên có Bút toán đang chờ của Chương trình đó nhận thông báo kèm hệ quả với tiền của mình.
+- Điều khoản sử dụng có điều tương ứng (FR-63).
+
+#### FR-91: Công tắc tính năng
+
+Owner hoặc Super Admin bật, tắt từng tính năng trên toàn hệ thống, theo Lĩnh vực hoặc theo Nhà bán. Danh sách tối thiểu: Yêu cầu chi trả, Social Publisher đăng công khai, Cảnh báo giá, ghép Nhóm sản phẩm tương đương, Deal, Lịch sử giá, Kho Voucher, Sản phẩm nổi bật.
+
+**Hệ quả (kiểm thử được):**
+- Mọi thay đổi ghi Nhật ký kiểm toán.
+- Khi công tắc Yêu cầu chi trả tắt, hệ thống không tạo Yêu cầu chi trả ở thời điểm chốt, và Số dư khả dụng được cộng dồn sang kỳ sau (FR-28). Việc ghi Bút toán không bị ảnh hưởng. Thành viên thấy thông báo "tạm ngưng chi trả".
+- Tính năng bị tắt không hiện, thay vì hiện rỗng hoặc báo lỗi (như FR-81).
+- Công tắc là cơ chế để một phần chưa đạt Điều kiện ra mắt được ra mắt ở trạng thái tắt (§9.3).
+- Giới thiệu bạn bè không có công tắc riêng ở bản đầu (quyết định ngày 2026-11-18, §13 Q21).
+
+#### FR-68: Cấu hình tích hợp
+
+Super Admin quản lý khóa API và thông tin xác thực của mọi Bộ kết nối (ví dụ Shopee Affiliate Open API, AccessTrade, Ecomobi, Involve Asia), các Nguồn dữ liệu, kênh thông báo và nhà cung cấp LLM. Super Admin bật hoặc tắt từng tích hợp.
+
+**Hệ quả (kiểm thử được):**
+- Thông tin xác thực được mã hóa khi lưu. Sau khi lưu, không hiển thị lại toàn bộ giá trị.
+- Mỗi tích hợp có bảng sức khỏe: lần gọi thành công gần nhất, tỉ lệ lỗi 24 giờ, hạn mức còn lại.
+- Khi một tích hợp lỗi liên tục quá ngưỡng (mặc định 5 lần lỗi liên tiếp, hoặc tỉ lệ lỗi trên 20% trong 15 phút `[ASSUMPTION]`), hệ thống gửi cảnh báo tới Super Admin và Admin vận hành.
+
+#### FR-69: Giá trị tham số của quy tắc hoa hồng
+
+Hệ thống lưu giá trị tham số của các quy tắc hoa hồng thuộc Chương trình (FR-87), như tỉ lệ Hoa hồng theo Ngành hàng và Sản phẩm, cùng Trần hoa hồng (FR-85). Dữ liệu lấy tự động từ kênh affiliate khi có. Kế toán đề xuất nhập hoặc sửa tay; đây là thay đổi cấu hình tài chính (§4.2).
+
+**Hệ quả (kiểm thử được):**
+- Mỗi giá trị lưu nguồn (API hoặc nhập tay), người cập nhật và thời điểm.
+- Các giá trị được nhập tay quá 30 ngày được gắn nhãn "cần kiểm tra lại" `[ASSUMPTION]`.
+
+### 5.17 Chống gian lận
+
+**Mô tả:** plan.md chưa có quy tắc chống gian lận nào. Phần này bổ sung các năng lực tối thiểu cho một hệ thống chi tiền thật `[ASSUMPTION: toàn bộ §5.17 do em đề xuất]`.
+
+**Yêu cầu chức năng:**
+
+#### FR-70: Phát hiện tài khoản liên kết
+
+Hệ thống phát hiện và gắn cờ các nhóm Thành viên dùng chung Tài khoản nhận tiền, số điện thoại, hoặc dấu vết thiết bị và mạng.
+
+**Hệ quả (kiểm thử được):**
+- Cờ có hai mức:
+  - **Chặn chi:** trùng Tài khoản nhận tiền hoặc số điện thoại. Hệ thống không tạo Yêu cầu chi trả cho Thành viên đó cho tới khi Kiểm soát rủi ro xem xét (FR-28).
+  - **Chấm điểm rủi ro:** trùng thiết bị, cùng dải IP, tên chủ tài khoản gần giống, cùng địa chỉ giao hàng nếu kênh affiliate báo. Mức này không chặn chi; chỉ cộng điểm rủi ro và bỏ Thưởng giới thiệu giữa các tài khoản liên quan (FR-39).
+- Khi hai Thành viên trùng Tài khoản nhận tiền, chỉ tài khoản khai sau bị chặn chi. Tài khoản khai trước giữ quyền chi trong lúc Kiểm soát rủi ro xem xét.
+- Kiểm soát rủi ro xử lý cờ chặn chi trong 3 ngày làm việc `[ASSUMPTION]`. Cờ quá hạn được báo cho Owner.
+- Thành viên bị gắn cờ sai gửi được Khiếu nại loại "bị gắn cờ sai" (FR-66).
+- Quan hệ giới thiệu giữa các tài khoản liên kết không sinh Thưởng giới thiệu (FR-39).
+- Đăng ký mới, hoặc khai Tài khoản nhận tiền, trùng danh sách chặn dạng băm (FR-72) thì bị gắn cờ chặn chi.
+
+#### FR-71: Quy tắc bất thường
+
+Kiểm soát rủi ro cấu hình các quy tắc phát hiện bất thường. Bộ quy tắc khởi tạo, với ngưỡng mặc định `[ASSUMPTION]`:
+- hơn 10 Đơn ghi nhận trong một ngày của một Thành viên;
+- tỉ lệ hủy trên 50%, với từ 10 đơn trong 30 ngày;
+- từ 3 đơn cùng một Sản phẩm, mỗi đơn từ 5.000.000đ, trong 7 ngày (dấu hiệu mua để bán lại);
+- Thưởng giới thiệu trong tháng gấp 3 lần trung bình của 3 tháng trước;
+- Hoa hồng thực tế của một đơn vượt ngưỡng cấu hình của Chương trình (mặc định 500.000đ), hoặc vượt Trần hoa hồng đã khai;
+- từ 3 Người được giới thiệu của cùng một Người giới thiệu có cùng dấu vết thiết bị hoặc mạng.
+
+**Hệ quả (kiểm thử được):**
+- Mỗi lần quy tắc kích hoạt tạo một cảnh báo trong hàng đợi của Kiểm soát rủi ro, kèm bằng chứng.
+- Cảnh báo không tự khóa tài khoản, trừ các quy tắc được đánh dấu "tự khóa".
+- Quy tắc về Hoa hồng vượt ngưỡng gắn cờ đơn cho Kiểm soát rủi ro trước khi Bút toán của đơn khả dụng.
+
+#### FR-72: Khóa Thành viên
+
+Kiểm soát rủi ro, Admin vận hành hoặc Chủ hệ thống tạm khóa một Thành viên, kèm lý do. Khóa vĩnh viễn do Kiểm soát rủi ro hoặc Admin vận hành đề xuất, và Owner duyệt.
+
+**Hệ quả (kiểm thử được):**
+- Thành viên bị khóa không tạo được Link hoàn tiền mới, và hệ thống không tạo Yêu cầu chi trả cho Thành viên đó (FR-28). Thành viên vẫn xem được Sổ hoàn tiền và gửi được Khiếu nại.
+- Khi Thành viên bị khóa, mọi Yêu cầu chi trả chưa Đã chuyển của Thành viên đó chuyển sang Cần xác minh lại (FR-29).
+- Khóa vĩnh viễn kèm quyết định xử lý Số dư: giữ để chi, hoặc hủy theo điều khoản. Lựa chọn "hủy" chỉ có khi Điều khoản sử dụng đã có điều tương ứng (§13 Q15).
+- Tài khoản nhận tiền và số điện thoại của Thành viên bị khóa vĩnh viễn vào danh sách chặn ở dạng băm (FR-70).
+- Tài khoản quản trị đã gỡ cờ gian lận của một Thành viên không xác minh được Yêu cầu chi trả kế tiếp của Thành viên đó (§4.2).
+
+### 5.18 Báo cáo & Nhật ký kiểm toán
+
+**Yêu cầu chức năng:**
+
+#### FR-73: Dashboard vận hành
+
+Các vai trò có Quyền xem dashboard với các chỉ số sau, lọc theo Nhà bán, Chương trình, Ngành hàng, kênh truy cập và khoảng thời gian:
+- Lượt chuyển đổi, Đơn ghi nhận, Hoa hồng theo trạng thái;
+- tổng phần chia cho Thành viên, tổng phần Chủ hệ thống giữ lại;
+- **Phải trả Thành viên:** tổng phần dương của Số dư chờ duyệt, Số dư khả dụng và số đang khóa chi của mọi Thành viên;
+- **Phải thu Thành viên:** tổng các Số dư khả dụng âm, hiện riêng;
+- **Phải thu kênh:** tổng Hoa hồng Đã duyệt mà Chủ hệ thống chưa nhận tiền, theo Chương trình;
+- số tiền đã chi;
+- Khiếu nại đang mở;
+- sức khỏe tích hợp.
+
+**Hệ quả (kiểm thử được):**
+- Dashboard tự cập nhật ít nhất mỗi giờ.
+- Người xem báo cáo không thấy dữ liệu cá nhân trên dashboard.
+
+#### FR-74: Báo cáo tài chính và thuế
+
+Kế toán xuất được:
+- báo cáo chi trả theo Thành viên, theo Kỳ chi trả và theo năm (tên chủ tài khoản, số tiền, ngày chi);
+- báo cáo Hoa hồng theo Chương trình, kèm chênh lệch giữa Hoa hồng ước tính và Hoa hồng thực tế (FR-24);
+- báo cáo Bút toán Điều chỉnh và Xóa nợ;
+- báo cáo luân chuyển Phải trả Thành viên theo kỳ: đầu kỳ + ghi mới − hủy − thu hồi − chi = cuối kỳ;
+- tuổi nợ của các Số dư khả dụng âm;
+- Phải thu kênh theo Kỳ đối soát (FR-23);
+- giá trị Đơn chưa quy được;
+- tổn thất: chênh lệch Kỳ đối soát, Xóa nợ, Sự cố chi trả.
+
+**Hệ quả (kiểm thử được):**
+- Báo cáo chi trả theo năm đủ để tính nghĩa vụ thuế, nếu luật sư hoặc kế toán xác nhận có nghĩa vụ đó (§13 Q2).
+- Báo cáo khấu trừ thuế theo tháng và theo năm khi FR-89 đang bật: Thành viên, số tiền chi, số đã khấu trừ, ngày chi.
+
+#### FR-75: Nhật ký kiểm toán
+
+Hệ thống ghi Nhật ký kiểm toán cho mọi thao tác sau:
+- duyệt bài, đăng bài, gỡ bài;
+- xác minh, phê duyệt và ghi nhận chi trả;
+- tạo hoặc duyệt Bút toán Điều chỉnh;
+- soạn, duyệt hoặc trả lại Chính sách;
+- thay đổi cấu hình, tích hợp, Vai trò hoặc Quyền;
+- khóa hoặc mở Thành viên;
+- xem Tài khoản nhận tiền đầy đủ;
+- xuất file có dữ liệu cá nhân;
+- tải lên và duyệt file đối soát; ghi nhận tiền kênh đã trả cho Kỳ đối soát;
+- đổi Quyền hoàn tiền;
+- đổi Tỉ giá quy đổi, bảng ánh xạ trạng thái, quy tắc hoa hồng và các thay đổi cấu hình tài chính khác;
+- chạy lại đồng bộ đơn;
+- duyệt Xóa nợ; ghi Sự cố chi trả, Chuyển thất bại, Bị hoàn trả; xử lý đối chiếu chi trả (FR-90);
+- bật hoặc tắt Công tắc tính năng và chế độ đội nhỏ; Dừng khẩn cấp hoặc Hủy lịch một phiên bản Chính sách.
+
+**Hệ quả (kiểm thử được):**
+- Mỗi bản ghi gồm người thực hiện, Vai trò, thời điểm, đối tượng, giá trị trước và sau (dữ liệu nhạy cảm được che), và địa chỉ IP.
+- Không vai trò nào sửa hay xóa được Nhật ký kiểm toán.
+- Nhật ký được lưu ít nhất 5 năm `[ASSUMPTION]`.
+

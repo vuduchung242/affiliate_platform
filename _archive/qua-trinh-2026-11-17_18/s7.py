@@ -1,0 +1,15 @@
+from h import Doc, PRD
+d = Doc(PRD)
+R = d.r
+R('% cố định, % theo ngành, theo bậc sản lượng', '% cố định, % theo Ngành hàng, theo bậc sản lượng')
+R('Bản đầu ưu tiên các ngành có thương hiệu và model', 'Bản đầu ưu tiên các Ngành hàng có thương hiệu và model')
+R('chỉ có giá, % giảm và ngành; không có lượng bán.', 'chỉ có giá, % giảm và Ngành hàng; không có lượng bán.')
+R('khuyến mại theo ngành có Hoa hồng cao (FR-32)', 'khuyến mại theo Ngành hàng có Hoa hồng cao (FR-32)')
+R('phụ trách ngành Gia dụng.', 'phụ trách Ngành hàng Gia dụng.')
+R('Sản phẩm xu hướng của ngành Gia dụng.', 'Sản phẩm xu hướng của Ngành hàng Gia dụng.')
+R('Sản phẩm xu hướng của các ngành mình phụ trách.', 'Sản phẩm xu hướng thuộc các Ngành phụ trách của mình.')
+R('đã đăng trong ngành đó, để tránh trùng bài', 'đã đăng trong Ngành hàng đó, để tránh trùng bài')
+R('khi người viết bị bỏ phân công ngành.', 'khi người viết bị bỏ phân công Ngành phụ trách.')
+R('#### FR-77: Gợi ý Sản phẩm xu hướng theo ngành', '#### FR-77: Gợi ý Sản phẩm xu hướng theo Ngành hàng')
+R('cùng các ngành khác cấu hình trong CMS)', 'cùng các Ngành hàng khác cấu hình trong CMS)')
+d.save()
