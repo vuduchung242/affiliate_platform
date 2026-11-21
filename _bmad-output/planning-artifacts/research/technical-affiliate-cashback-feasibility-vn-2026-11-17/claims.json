@@ -1,0 +1,257 @@
+[
+  {
+    "claim": "[1] Shopee Affiliate Open API GraphQL shape (productOfferV2, generateShortLink max 5 subIds, c",
+    "class": "api-capability",
+    "pub_date": "2026-06"
+  },
+  {
+    "claim": "[4] Unauthenticated Shopee web search/product-detail API returns 403 error 90309999 (direct pr",
+    "class": "anti-bot",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[3] Unofficial tiki.vn/api/v2/products returns product+price JSON without auth at low volume (",
+    "class": "api-capability",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[5] Shopee flash-sale listing readable without login via unofficial endpoint/SSR layer (direct",
+    "class": "api-capability",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[10] Lazada x5sec 302 blocking reported by 2026 Apify vendors (one contradicts); low confidence",
+    "class": "anti-bot",
+    "pub_date": "2026-10"
+  },
+  {
+    "claim": "[11] Lazada VN Sponsored Services T&C prohibit automated scraping without explicit Lazada permi",
+    "class": "tos",
+    "pub_date": "2026-08"
+  },
+  {
+    "claim": "[12] CHANGED: AccessTrade VN v2 /v2/tiktokshop_product_feeds (title_keywords, sort BEST_SELLERS",
+    "class": "api-capability",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[14] AccessTrade VN docs index has no flash-sale endpoint (vouchers/deals/promotions/datafeeds/",
+    "class": "api-capability",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[16] Lazada affiliate GTC v2023-04-24 still live, no newer version found: cl.50 only Lazada-app",
+    "class": "program-terms",
+    "pub_date": "2023-04"
+  },
+  {
+    "claim": "[18] Shopee VN cap 30,000 VND/order now in two third-party sources (GHN 2025-10, Ecomobi 'updat",
+    "class": "commission-rate",
+    "pub_date": "2026-01"
+  },
+  {
+    "claim": "[17] Lazada VN base commission 60k (strategic >300 orders/mo) / 30k VND per product, 'up to 6%'",
+    "class": "commission-rate",
+    "pub_date": "2025-03"
+  },
+  {
+    "claim": "[21] MoMo Hoàn tiền mua sắm live (Shopee up to 30%, Lazada up to 35.64%, TikTok Shop, TGDĐ, Bea",
+    "class": "competitor",
+    "pub_date": "2026-06"
+  },
+  {
+    "claim": "[24] Shopee VN affiliate terms still unreadable (HTTP 503 on all fetches); cashback clause and ",
+    "class": "program-terms",
+    "pub_date": "2025-12"
+  },
+  {
+    "claim": "[25] AccessTrade VN /v1/transactions: since/until + update_time_start/end incremental, status 0",
+    "class": "api-capability",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[1] Shopee generateShortLink accepts up to 5 subIds returned in conversionReport utmContent; v",
+    "class": "tracking",
+    "pub_date": "2024-11"
+  },
+  {
+    "claim": "[29] AccessTrade VN reconciliation: policy page 2-4 months vs FAQ 2-3 months, both undated; pla",
+    "class": "settlement",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[46] No 2025-2026 evidence on attribution via custom scheme or in-app browsers; still route via",
+    "class": "deeplink",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[32] Law 122/2025 + Decree 248/2026 (issued 2026-06-30) in force 2026-07-01; Art.25 binds affil",
+    "class": "regulatory",
+    "pub_date": "2026-07"
+  },
+  {
+    "claim": "[34] Cashback site classification unresolved; inference: affiliate (Art.3(14)) vis-a-vis networ",
+    "class": "regulatory",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[37] Decree 52/2024 e-money = VND value issued against customer prepayment; no amendment found;",
+    "class": "payments",
+    "pub_date": "2024-05"
+  },
+  {
+    "claim": "[38] MOIT/MPS warnings on cashback apps (80-100% rebate as points, paid upgrades, downline) sti",
+    "class": "mlm",
+    "pub_date": "2020-08"
+  },
+  {
+    "claim": "[40] Decree 356/2025 sensitive list (gov portal text) names bank login/password, card info, acc",
+    "class": "data-protection",
+    "pub_date": "2026-03"
+  },
+  {
+    "claim": "[41] Superlative claims (nhất/rẻ nhất) require legal proof shown in the ad (Advertising Law Art",
+    "class": "advertising",
+    "pub_date": "2026-06"
+  },
+  {
+    "claim": "[42] Affiliate income 5% PIT (OL 7403) not rechecked this run",
+    "class": "tax",
+    "pub_date": "2026-10"
+  },
+  {
+    "claim": "[43] Individual/household business annual revenue <=1bn VND exempt from VAT and PIT (Decree 141",
+    "class": "tax",
+    "pub_date": "2026-09"
+  },
+  {
+    "claim": "[59] Facebook Pages API publishes link/photo posts and schedules (10 min-30 days) to Pages the ",
+    "class": "api-capability",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[60] Posting to developer's own Page/IG under Standard Access needs no App Review or Business V",
+    "class": "access-requirement",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[61] Instagram Content Publishing needs Business/Creator account, JPEG only, carousel up to 20;",
+    "class": "rate-limit",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[62] Instagram caption links not clickable: still third-party only",
+    "class": "link-policy",
+    "pub_date": "2026-01"
+  },
+  {
+    "claim": "[64] TikTok unaudited Content Posting API clients can only post SELF_ONLY to private accounts, ",
+    "class": "access-requirement",
+    "pub_date": "2026-08"
+  },
+  {
+    "claim": "[64] TikTok requires manual privacy selection, preview and explicit consent per post; apps must",
+    "class": "content-policy",
+    "pub_date": "2026-08"
+  },
+  {
+    "claim": "[67] TikTok penalizes Shopee/Lazada mentions: still unverified",
+    "class": "link-policy",
+    "pub_date": "2026-01"
+  },
+  {
+    "claim": "[69] Meta (2025-07): repeated reposting of others' content -> loss of monetization + reduced di",
+    "class": "content-policy",
+    "pub_date": "2026-08"
+  },
+  {
+    "claim": "[71] Advertising Law 75/2025 Art.15a 'người chuyển tải sản phẩm quảng cáo' must announce ads be",
+    "class": "disclosure",
+    "pub_date": "2025-12"
+  },
+  {
+    "claim": "[72] Decree 342/2025 (eff. 2026-02-15) special products (cosmetics, health supplements, medical",
+    "class": "advertising",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[75] AI Law 134/2025 (eff. 2026-03-01) + Decree 142/2026 Art.18 (eff. 2026-05-01): commercial d",
+    "class": "ai-labelling",
+    "pub_date": "2026-05"
+  },
+  {
+    "claim": "[16] Lazada cl.43(6): affiliate must not use/copy/publish/redistribute/modify any third party's",
+    "class": "copyright",
+    "pub_date": "2023-04"
+  },
+  {
+    "claim": "[76] Shopee and Meta expanded affiliate tools to Instagram in VN (Reels/Feed commission) in Jul",
+    "class": "program-terms",
+    "pub_date": "2026-07"
+  },
+  {
+    "claim": "[86] TikTok Community Guidelines (eff. 2026-09-24): unoriginal or reused material without anyth",
+    "class": "content-policy",
+    "pub_date": "2026-08"
+  },
+  {
+    "claim": "[88] VN commentary: product photos are protected works (IP Law Art.14) without registration; pu",
+    "class": "copyright",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[89] NEW: Art.3(13) service provider = creates links/referral codes linked to e-commerce platfo",
+    "class": "regulatory",
+    "pub_date": "2026-07"
+  },
+  {
+    "claim": "[39] Decree 40/2018 Art.3(1) MLM = network of many levels/branches earning from own and others'",
+    "class": "mlm",
+    "pub_date": "2018-03"
+  },
+  {
+    "claim": "[94] PDP Law 91/2025 + Decree 356/2025 in force 2026-01-01; small-firm/startup 5-year option an",
+    "class": "data-protection",
+    "pub_date": "2026-01"
+  },
+  {
+    "claim": "[44] Decree 253/2026/NĐ-CP (not 252): 10% PIT withholding for payments >=5m VND per payment to ",
+    "class": "tax",
+    "pub_date": "2026-08"
+  },
+  {
+    "claim": "[98] No guidance whether consumer cashback is taxable 'tiền chi khác' or a discount; if income,",
+    "class": "tax",
+    "pub_date": "2026-10"
+  },
+  {
+    "claim": "[99] Shopee productOfferV2 exposes cumulative sales, rating, discount, categoryIds, sortType 2=",
+    "class": "data-signal",
+    "pub_date": "2026-06"
+  },
+  {
+    "claim": "[79] TikTok Shop via AccessTrade v2: units_sold (withheld without data-sharing permission), BES",
+    "class": "data-signal",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[100] AccessTrade /v1/datafeeds (Lazada): price, discount, cate, update_time only; no sales/rati",
+    "class": "data-signal",
+    "pub_date": "2026-11"
+  },
+  {
+    "claim": "[103] LLM entity matching on WDC Products (80% corner cases): GPT-4o 81.6 F1 zero-shot, 87.1 fin",
+    "class": "matching-accuracy",
+    "pub_date": "2025-05"
+  },
+  {
+    "claim": "[87] TikTok Shop US creator enforcement: unoriginal content violation, 6 same violations in 90 ",
+    "class": "content-policy",
+    "pub_date": "2026-06"
+  },
+  {
+    "claim": "[82] Lazada VN official blog (campaign 13/03/2025): base commission 60,000 VND/product for stra",
+    "class": "commission-rate",
+    "pub_date": "2025-03"
+  }
+]

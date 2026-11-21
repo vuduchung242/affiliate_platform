@@ -1,0 +1,25 @@
+1	verified	api-capability	2024-11	Shopee Affiliate Open API productOfferV2 supports keyword search returning name, image, price, shop, commission rate (bcat95 + KeywordRush agree)
+4	verified	anti-bot	2026-11	Unauthenticated Shopee web search/product-detail API returns 403 error 90309999 (direct probe + Apify vendor reports)
+3	verified	api-capability	2026-11	Unofficial tiki.vn/api/v2/products returns product+price JSON without auth at low volume (direct probe + Apify vendors)
+5	verified	api-capability	2026-11	Shopee flash-sale listing readable without login via unofficial endpoint/SSR layer (direct probe + Apify xtracto)
+10	unverified	anti-bot	2024-01	Lazada flags requests to x5sec punish captcha; in-country residential IPs needed at scale (vendor reports; single probe saw no captcha)
+11	verified	tos	2026-08	Lazada VN Sponsored Services T&C prohibit automated scraping without explicit Lazada permission
+12	verified	api-capability	2025-07	TikTok Shop products searchable + affiliate links via AccessTrade VN tiktokshop_product_feeds API; non-creator route also via Ecomobi LinkShare
+14	verified	api-capability	2021-01	No official or network API exposes flash-sale items; AccessTrade offers_informations is campaign/coupon-level only
+16	unverified	program-terms	2023-04	Lazada VN affiliate T&C clause 50: cashback may only be promoted if explicitly approved by Lazada (currency of version unconfirmed)
+18	unverified	commission-rate	2025-10	Shopee VN affiliate commission capped at 30,000 VND per order (third-party GHN blog)
+17	verified	commission-rate	2025-03	Lazada VN base commission 3-6% with per-order cap 30k-60k VND (official blog 2025-03)
+21	verified	competitor	2026-06	MoMo and independent sites (hoantienapp, tikke) run Shopee/Lazada cashback openly in VN in 2026
+24	unverified	program-terms	2025-12	No readable Shopee VN clause explicitly permits or prohibits cashback; terms reserve claw-back and exclusion of non-genuine buyers
+25	verified	api-capability	2022-06	AccessTrade VN /v1/transactions returns order-level data with utm/sub params and status 0/1/2; postback available
+1	verified	tracking	2024-11	Shopee generateShortLink accepts up to 5 subIds returned in conversionReport utmContent; validatedReport lists paid rows; no webhook found
+29	verified	settlement	2021-01	AccessTrade reconciliation for Shopee/Lazada/Tiki campaigns takes 2-4 months; only approved commission paid, min 200k VND
+46	unverified	deeplink	2023-01	Opening marketplace app via custom scheme (shopee://) preserves affiliate attribution - NO evidence; route via affiliate short link
+32	verified	regulatory	2025-12	E-commerce Law 122/2025/QH15 in force 2026-07-01 with affiliate marketer duties (Art. 25-26), implemented by Decree 248/2026
+34	unverified	regulatory	2025-12	Classification of cashback/comparison redirect site under Law 122/2025 Art. 3/14 unresolved (integrated platform risk -> legal entity + registration)
+37	unverified	payments	2024-05	Withdrawable VND user balance risks classification as e-wallet requiring SBV licence and 50bn VND capital (Decree 52/2024) - application to cashback ledger is inference
+38	verified	mlm	2020-08	MOIT warned about cashback apps showing MLM signs (tiered downline commissions, paid upgrades, 80-100% rebates as points)
+40	unverified	data-protection	2026-03	Bank account data is sensitive personal data under Decree 356/2025; processing it removes small-business DPIA/DPO exemption
+41	verified	advertising	2026-06	Superlative claims (nhất/rẻ nhất) require legal proof shown in the ad (Advertising Law Art. 8.11, Circular 12/2026)
+42	unverified	tax	2026-10	Affiliate income is business income taxed 5% PIT (CV 7403/CT-TMĐT)
+43	verified	tax	2026-09	Individual/household business annual revenue <=1bn VND exempt from VAT and PIT (Decree 141/2026; Techcombank agrees)

@@ -1,0 +1,14 @@
+59	verified	api-capability	2026-11	Facebook Pages API publishes link/photo posts and schedules (10 min-30 days) to Pages the user manages with pages_manage_posts etc. (Graph API v27.0)
+60	unverified	access-requirement	2026-11	Posting to developer's own Page/IG under Standard Access needs no App Review or Business Verification (inference from access-levels doc)
+61	verified	rate-limit	2026-11	Instagram Content Publishing needs Business/Creator account, JPEG only, carousel up to 20; limit 50-100 posts/24h (doc contradicts itself; plan 50)
+62	unverified	link-policy	2026-01	Instagram caption URLs are not clickable (third-party sources only)
+64	verified	access-requirement	2026-08	TikTok unaudited Content Posting API clients can only post SELF_ONLY to private accounts, max 5 users/24h; ~15 posts/creator/day
+64	verified	content-policy	2026-08	TikTok requires manual privacy selection, preview and explicit consent per post; apps must not add brand/watermark/promotional links
+67	unverified	link-policy	2026-01	TikTok reportedly penalizes mentions of Shopee/Lazada and off-platform steering (VN seller blogs only)
+69	verified	content-policy	2025-07	Meta reduces distribution for accounts repeatedly reusing others' media without meaningful enhancement; TikTok makes unoriginal content FYF-ineligible
+71	verified	disclosure	2025-07	Advertising Law 75/2025 (eff. 2026-01-01) Art.23: social-network users must mark advertising/sponsored content distinguishably; Art.15a carrier liable for content
+71	unverified	disclosure	2025-07	Influencer duties (must have used/understood product) could apply to an affiliate page, conflicting with automated posting (inference)
+72	verified	advertising	2026-11	Decree 342/2025 (eff. 2026-02-15) special products (cosmetics, health supplements, medical devices, drugs...) carry extra ad-content rules; TPBVSK mandatory warning
+75	verified	ai-labelling	2026-05	AI Law 134/2025 (eff. 2026-03-01) + Decree 142/2026 Art.18 (eff. 2026-05-01): commercial deployers must notify AI-generated content that may confuse; label may be in caption
+16	verified	copyright	2023-04	Lazada VN affiliate licence is limited, bars modifying materials (cl.13), requires Facebook Fan Page not personal page (cl.14)
+76	unverified	program-terms	2026-07	Shopee and Meta expanded affiliate tools to Instagram in VN (Reels/Feed commission) in July 2026
