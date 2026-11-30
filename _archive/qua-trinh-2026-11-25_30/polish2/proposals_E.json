@@ -1,0 +1,226 @@
+{
+ "edits": [
+  {
+   "old": "Research khuyên mẫu Awin, tức ghi doanh thu",
+   "new": "Research khuyên dùng mẫu Awin, tức ghi doanh thu",
+   "kind": "prose",
+   "why": "Thiếu động từ"
+  },
+  {
+   "old": "  Bật trả trước từ ngày đầu, cộng với ghi sổ kiểu Admitad, là mức rủi ro",
+   "new": "  Bật Tài khoản trả trước từ ngày đầu, cộng với ghi sổ kiểu Admitad, là mức rủi ro",
+   "kind": "prose",
+   "why": "Dùng đúng thuật ngữ §3 thay cách gọi tắt"
+  },
+  {
+   "old": "nhiều khả năng nền tảng mất miễn trừ dành cho doanh nghiệp nhỏ [40]",
+   "new": "nhiều khả năng mất miễn trừ dành cho doanh nghiệp nhỏ [40]",
+   "kind": "prose",
+   "why": "Bỏ chủ ngữ lặp 'nền tảng'"
+  },
+  {
+   "old": "thu dấu vết thiết bị và mạng để chống gian lận có mục đích đồng ý riêng (FR-1).",
+   "new": "thu dấu vết thiết bị và mạng để chống gian lận có mục đích đồng ý riêng (FR-1);",
+   "kind": "structure",
+   "why": "Dấu kết mục danh sách đồng nhất với các mục trước (;)"
+  },
+  {
+   "old": "Điều khoản Nhà bán trực tiếp có điều khoản xử lý dữ liệu (FR-115).",
+   "new": "Điều khoản Nhà bán trực tiếp có phần xử lý dữ liệu (FR-115).",
+   "kind": "prose",
+   "why": "Tránh lặp 'điều khoản'"
+  },
+  {
+   "old": "phải kiểm tra advertiser và giấy tờ sản phẩm",
+   "new": "phải kiểm tra người quảng cáo và giấy tờ sản phẩm",
+   "kind": "prose",
+   "why": "Chữ tiếng Anh không cần thiết; 'người quảng cáo' là từ của Luật Quảng cáo"
+  },
+  {
+   "old": "Cờ cảnh báo với Nhà bán đã biết là cấm chỉ để thông tin.",
+   "new": "Với Nhà bán đã biết là cấm, cờ cảnh báo chỉ mang tính thông tin.",
+   "kind": "prose",
+   "why": "Câu lủng củng, dễ đọc nhầm 'cấm chỉ'"
+  },
+  {
+   "old": "Luật Quảng cáo 75/2025 Điều 15a coi bên chuyển tải quảng cáo phải chịu trách nhiệm về nội dung.",
+   "new": "Luật Quảng cáo 75/2025 Điều 15a buộc bên chuyển tải quảng cáo chịu trách nhiệm về nội dung.",
+   "kind": "prose",
+   "why": "Bỏ cấu trúc 'coi ... phải'"
+  },
+  {
+   "old": "| Ra mắt công khai | Chủ hệ thống, với luật sư | Mọi Nhà bán giữ ở Thử nghiệm nội bộ;",
+   "new": "| Ra mắt công khai | Chủ hệ thống, với luật sư | Mọi Nhà bán giữ ở *Thử nghiệm nội bộ*;",
+   "kind": "structure",
+   "why": "Trạng thái viết nghiêng như các chỗ khác (cùng ô đã có *Thử nghiệm nội bộ*)"
+  },
+  {
+   "old": "ĐK-12 là điều kiện để giữ công tắc bật; ý kiến bất lợi thì công tắc tắt (R-26).",
+   "new": "ĐK-12 là điều kiện để giữ công tắc bật; có ý kiến bất lợi thì công tắc tắt (R-26).",
+   "kind": "prose",
+   "why": "Thiếu động từ 'có'"
+  },
+  {
+   "old": "Các phần của Trụ cột 5 chưa đạt điều kiện ra mắt ở trạng thái tắt (ĐK-13 đến ĐK-15)",
+   "new": "Các phần của Trụ cột 5 chưa đạt điều kiện thì ra mắt ở trạng thái tắt (ĐK-13 đến ĐK-15)",
+   "kind": "prose",
+   "why": "Câu đọc như 'chưa đạt điều kiện ra mắt'; thêm 'thì' tách vế điều kiện"
+  },
+  {
+   "old": "Social Publisher đăng công khai là một Điều kiện ra mắt (§9.3 ĐK-8, §13 Q11)",
+   "new": "Social Publisher chỉ đăng công khai khi đạt Điều kiện ra mắt (§9.3 ĐK-8, §13 Q11)",
+   "kind": "prose",
+   "why": "Câu gốc nói tính năng 'là' Điều kiện ra mắt; đúng ra là bị chặn bởi ĐK-8 như bảng §9.3"
+  },
+  {
+   "old": "Anh chấp nhận rủi ro (quyết định 2026-11-26), lý do nguồn lực của hệ thống mới.",
+   "new": "Anh chấp nhận rủi ro (quyết định 2026-11-26), vì nguồn lực của hệ thống mới.",
+   "kind": "prose",
+   "why": "Thiếu từ nối; đồng nhất với cách nói ở §7"
+  },
+  {
+   "old": "phụ thuộc việc tích hợp nhà cung cấp eKYC (§13 Q32). Xem lại ở §13 Q32 |",
+   "new": "phụ thuộc việc tích hợp nhà cung cấp eKYC. Xem lại ở §13 Q32 |",
+   "kind": "prose",
+   "why": "Bỏ tham chiếu lặp liền nhau tới Q32 (vẫn còn một tham chiếu)"
+  },
+  {
+   "old": "**Anh chấp nhận rủi ro** (quyết định 2026-11-26). Bật trả trước từ ngày đầu,",
+   "new": "**Anh chấp nhận rủi ro** (quyết định 2026-11-26). Bật Tài khoản trả trước từ ngày đầu,",
+   "kind": "prose",
+   "why": "Dùng đúng thuật ngữ §3"
+  },
+  {
+   "old": "Ý kiến bất lợi cho Tài khoản trả trước thì tắt công tắc và chuyển Nhà bán sang Hợp đồng đối soát (FR-119).",
+   "new": "Ý kiến bất lợi cho Tài khoản trả trước thì tắt công tắc và chuyển Nhà bán trực tiếp sang Hợp đồng đối soát (FR-119).",
+   "kind": "prose",
+   "why": "Thuật ngữ đúng: Nhà bán trực tiếp"
+  },
+  {
+   "old": "*(Người phụ trách: Chủ hệ thống · xem lại khi AccessTrade hoặc mạng khác mở chiến dịch Tiki)*",
+   "new": "Người chịu trách nhiệm: Chủ hệ thống. Xem lại khi AccessTrade hoặc mạng khác mở chiến dịch Tiki.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Chủ hệ thống · xem lại khi chạy bộ kiểm thử attribution (§9.3))*",
+   "new": "Người chịu trách nhiệm: Chủ hệ thống. Xem lại khi chạy bộ kiểm thử attribution (§9.3).",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Kế toán · xem lại khi có tài khoản Shopee Affiliate)*",
+   "new": "Người chịu trách nhiệm: Kế toán. Xem lại khi có tài khoản Shopee Affiliate.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Chủ hệ thống · xem lại khi có nguồn Deal chính thức; hiện nhập tay trong CMS)*",
+   "new": "Người chịu trách nhiệm: Chủ hệ thống. Xem lại khi có nguồn Deal chính thức; hiện nhập tay trong CMS.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Chủ hệ thống, luật sư · xem lại trước khi bật Nhận định giá (FR-43) công khai)*",
+   "new": "Người chịu trách nhiệm: Chủ hệ thống, với luật sư. Xem lại trước khi bật Nhận định giá (FR-43) công khai.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Admin vận hành · xem lại khi TikTok xác nhận Content Posting API cho tài khoản VN)*",
+   "new": "Người chịu trách nhiệm: Admin vận hành. Xem lại khi TikTok xác nhận Content Posting API cho tài khoản VN.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Chủ hệ thống · xem lại khi tuyển Biên tập viên bên ngoài)*",
+   "new": "Người chịu trách nhiệm: Chủ hệ thống. Xem lại khi tuyển Biên tập viên bên ngoài.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Chủ hệ thống · xem lại khi đọc được điều khoản đầy đủ của từng Chương trình)*",
+   "new": "Người chịu trách nhiệm: Chủ hệ thống. Xem lại khi đọc được điều khoản đầy đủ của từng Chương trình.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Admin vận hành · xem lại khi có tài khoản AccessTrade)*",
+   "new": "Người chịu trách nhiệm: Admin vận hành. Xem lại khi có tài khoản AccessTrade.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Chủ hệ thống · xem lại mỗi quý bằng bảng so sánh FR-88)*",
+   "new": "Người chịu trách nhiệm: Chủ hệ thống. Xem lại mỗi quý bằng bảng so sánh FR-88.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Chủ hệ thống · xem lại trước khi mở Lĩnh vực Du lịch)*",
+   "new": "Người chịu trách nhiệm: Chủ hệ thống. Xem lại trước khi mở Lĩnh vực Du lịch.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "*(Người phụ trách: Chủ hệ thống, luật sư · xem lại trước khi mở Ngành hàng tour trọn gói)*",
+   "new": "Người chịu trách nhiệm: Chủ hệ thống, với luật sư. Xem lại trước khi mở Ngành hàng tour trọn gói.",
+   "kind": "structure",
+   "why": "Đồng nhất khuôn mục Q với đa số: 'Người chịu trách nhiệm: X. Xem lại ...' thay cho chú thích nghiêng 'Người phụ trách · xem lại'"
+  },
+  {
+   "old": "Ngưỡng nay là tham số chi trả, và Phí chuyển khoản là quy tắc phí, của Chính sách phí; cả hai giữ mặc định cũ (FR-94).",
+   "new": "Ngưỡng nay thuộc Chính sách phí dưới dạng tham số chi trả, Phí chuyển khoản dưới dạng quy tắc phí; cả hai giữ mặc định cũ (FR-94).",
+   "kind": "prose",
+   "why": "Cụm 'của Chính sách phí' chen ở cuối gây khó đọc"
+  },
+  {
+   "old": "công tắc Tài khoản trả trước bật từ ngày ra mắt, và tắt khi ý kiến bất lợi, §9.3 ĐK-12, R-26",
+   "new": "công tắc Tài khoản trả trước bật từ ngày ra mắt, và tắt khi có ý kiến bất lợi, §9.3 ĐK-12, R-26",
+   "kind": "prose",
+   "why": "Thiếu động từ 'có'"
+  },
+  {
+   "old": "- FR-109: Ngưỡng cảnh báo Số dư trả trước bằng Tổng Nhà bán trả của 7 ngày gần nhất. FR-119: khi tắt công tắc, phần còn dùng được được trừ dần",
+   "new": "- FR-109: Ngưỡng cảnh báo Số dư trả trước bằng Tổng Nhà bán trả của 7 ngày gần nhất.\r\n- FR-119: Khi tắt công tắc, phần còn dùng được sẽ được trừ dần",
+   "kind": "structure",
+   "why": "Tách hai FR thành hai mục chỉ mục như các mục khác; bỏ 'được được'. new chứa CRLF"
+  },
+  {
+   "old": "khoản nạp không được nhận được hoàn trong 5 ngày làm việc.",
+   "new": "khoản nạp không được phép nhận thì được hoàn trong 5 ngày làm việc.",
+   "kind": "prose",
+   "why": "Câu tối nghĩa; dùng đúng cụm 'không được phép nhận' của FR-109"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "§13 Q41",
+   "issue": "Q41 ghi việc cần làm: ghi quyết định 'bỏ hồ sơ đánh giá tác động khỏi Điều kiện ra mắt' vào memlog dạng (override) ở lần cập nhật PRD kế tiếp. .memlog.md hiện chưa có dòng override này. Đây là việc tồn đọng, không phải câu chữ; không sửa."
+  },
+  {
+   "where": "§13 Q29",
+   "issue": "Hai lần 'Gộp thêm:' trong cùng mục; có thể gộp, nhưng 'Gộp thêm' đánh dấu câu hỏi đã nhập từ chỗ khác nên giữ."
+  },
+  {
+   "where": "§13 Q9, Q11",
+   "issue": "Q9 không có Người chịu trách nhiệm/Xem lại (đã xử lý bằng cấu hình FR-2, có thể nên rời khỏi 'Câu hỏi còn mở'); Q11 thiếu câu 'Xem lại ...'. Bổ sung là thêm nội dung nên không sửa."
+  },
+  {
+   "where": "§10 R-33, §13 Q41",
+   "issue": "'NĐ 330' không ghi năm ban hành, trong khi các văn bản khác đều ghi số/năm. Không rõ năm nên không sửa."
+  },
+  {
+   "where": "§13 Q45",
+   "issue": "Câu 'Có đặt dư nợ tối đa sau khi Chiến dịch tự dừng mà nền tảng vẫn ghi Hoa hồng sale không?' khó hiểu. Không chắc nghĩa nên không sửa."
+  },
+  {
+   "where": "§7 Dữ liệu cá nhân",
+   "issue": "Danh sách con trộn mục ngắn kết thúc ';' với hai mục nhiều câu kết thúc '.' (dữ liệu Sale, dữ liệu người mua của Mạng trực tiếp). Đã đổi một dấu; hai mục cuối có thể tách thành tiểu mục riêng nếu muốn."
+  },
+  {
+   "where": "§10 R-12",
+   "issue": "Dùng 'claim' (tiếng Anh) nhiều lần; có thể thay bằng 'nhận định', nhưng có thể là thuật ngữ của bmad-deep-recon nên giữ."
+  }
+ ]
+}

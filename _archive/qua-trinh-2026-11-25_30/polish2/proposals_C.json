@@ -1,0 +1,168 @@
+{
+ "edits": [
+  {
+   "old": "Kiểm tra tích hợp xác nhận tích hợp chạy đúng trước khi mở.",
+   "new": "Kiểm tra tích hợp xác nhận cách ghi nhận chạy đúng trước khi Chương trình mở.",
+   "kind": "prose",
+   "why": "Bỏ lặp 'tích hợp'; nêu rõ cái được mở (FR-107: Chương trình sang Đang mở)."
+  },
+  {
+   "old": "- PRD nêu năng lực. Bộ trường postback, cách xác thực, cách lưu `click_id` theo từng nền tảng web nằm ở addendum §K.",
+   "new": "- PRD chỉ nêu năng lực. Bộ trường postback, cách xác thực và cách lưu `click_id` theo từng nền tảng web nằm ở addendum §K.",
+   "kind": "prose",
+   "why": "Nối liệt kê bằng 'và'; 'chỉ' làm rõ ranh giới PRD/addendum."
+  },
+  {
+   "old": "và là Chủ Nhà bán hoặc Kế toán Nhà bán (§4.4).",
+   "new": "và có vai trò Chủ Nhà bán hoặc Kế toán Nhà bán (§4.4).",
+   "kind": "prose",
+   "why": "Tài khoản không 'là' người; nêu đúng quan hệ tài khoản-vai trò."
+  },
+  {
+   "old": "khóa cũ còn hiệu lực 24 giờ để chuyển đổi `[ASSUMPTION]`.",
+   "new": "khóa cũ còn hiệu lực 24 giờ để Nhà bán chuyển sang khóa mới `[ASSUMPTION]`.",
+   "kind": "prose",
+   "why": "'chuyển đổi' trùng nghĩa với thuật ngữ Lượt chuyển đổi (§3)."
+  },
+  {
+   "old": "Hệ thống thông báo tới mọi Chủ Nhà bán và email đăng ký.",
+   "new": "Hệ thống thông báo tới mọi Chủ Nhà bán và tới email đăng ký.",
+   "kind": "prose",
+   "why": "Tránh đọc nhầm 'Chủ Nhà bán và email đăng ký' là một cụm."
+  },
+  {
+   "old": "Cổng Sale hiện nhãn này trên từng đơn đó.",
+   "new": "Cổng Sale hiện nhãn rủi ro này trên từng đơn đó.",
+   "kind": "prose",
+   "why": "'nhãn này' không có tiền ngữ; khớp cách gọi 'nhãn rủi ro của FR-99' ở FR-101."
+  },
+  {
+   "old": "thì Chiến dịch có phạm vi hẹp hơn thắng (Sản phẩm, rồi Ngành hàng, rồi cả website), rồi tới Chiến dịch tạo sau `[ASSUMPTION]`.",
+   "new": "thì Chiến dịch có phạm vi hẹp hơn thắng (Sản phẩm, rồi Ngành hàng, rồi cả website); cùng phạm vi thì Chiến dịch tạo sau thắng `[ASSUMPTION]`.",
+   "kind": "prose",
+   "why": "Hai chữ 'rồi' chồng nhau; tách rõ tiêu chí phụ."
+  },
+  {
+   "old": "\"lúc đăng ký làm Sale\". Đổi cấu hình không cần phát hành phiên bản mới, cần Owner thực hiện, và được ghi Nhật ký kiểm toán.",
+   "new": "\"lúc đăng ký làm Sale\". Đổi cấu hình này không cần phát hành phiên bản mới, do Owner thực hiện, và được ghi Nhật ký kiểm toán.",
+   "kind": "prose",
+   "why": "Bỏ lặp 'cần ... cần'."
+  },
+  {
+   "old": "trên mọi Sổ của cùng người (FR-96).",
+   "new": "trên mọi Sổ của cùng một người (FR-96).",
+   "kind": "prose",
+   "why": "Thiếu lượng từ."
+  },
+  {
+   "old": "Sale không tự khai thuộc tính này. Thuộc tính này chọn mẫu thuế 10% cho khoản từ 5 triệu đồng/lần (FR-96).",
+   "new": "Sale không tự khai thuộc tính này. Khi có thuộc tính này, hệ thống áp mẫu thuế 10% cho khoản từ 5 triệu đồng/lần (FR-96).",
+   "kind": "prose",
+   "why": "Thuộc tính không tự 'chọn'; nêu rõ chủ thể áp mẫu thuế."
+  },
+  {
+   "old": "Việc tích hợp nhà cung cấp eKYC làm khi bật (§9.2).",
+   "new": "Việc tích hợp nhà cung cấp eKYC được làm khi quyết định bật (§9.2).",
+   "kind": "prose",
+   "why": "Khớp R-25: tích hợp diễn ra giữa lúc quyết định bật và lúc bật được; 'làm khi bật' tự mâu thuẫn với điều kiện bật."
+  },
+  {
+   "old": "- Sale tự đóng Hồ sơ Sale thì dùng các lựa chọn của FR-4 cho Sổ hoa hồng sale.",
+   "new": "- Khi Sale tự đóng Hồ sơ Sale, Sổ hoa hồng sale được xử lý theo các lựa chọn của FR-4.",
+   "kind": "prose",
+   "why": "Câu thiếu chủ ngữ cho 'dùng'."
+  },
+  {
+   "old": "kèm \"Bạn nhận X\" (FR-95), lọc theo Lĩnh vực, Ngành hàng và Nhà bán.",
+   "new": "kèm \"Bạn nhận X\" (FR-95), và lọc được theo Lĩnh vực, Ngành hàng và Nhà bán.",
+   "kind": "prose",
+   "why": "Động từ 'lọc' dính vào cụm 'kèm', đọc như một phần của danh sách."
+  },
+  {
+   "old": "cho tới khi spike xác nhận cách khác.",
+   "new": "cho tới khi spike kỹ thuật xác nhận cách khác.",
+   "kind": "prose",
+   "why": "Thống nhất với cách gọi 'spike kỹ thuật' ở §13."
+  },
+  {
+   "old": "là giá trị muộn hơn giữa `event_time` và thời điểm click, và không sớm hơn thời điểm nhận postback đầu tiên của đơn quá 48 giờ `[ASSUMPTION]`.",
+   "new": "là giá trị muộn hơn giữa `event_time` và thời điểm click, nhưng không sớm hơn 48 giờ trước thời điểm nhận postback đầu tiên của đơn `[ASSUMPTION]`.",
+   "kind": "prose",
+   "why": "Cụm 'không sớm hơn ... quá 48 giờ' khó đọc; cùng nghĩa: cận dưới = postback đầu tiên trừ 48 giờ."
+  },
+  {
+   "old": "`channel` nên có; thiếu thì áp mặc định ở FR-102. Postback mang được mã băm số điện thoại người mua, tùy chọn, để phát hiện Đơn tự mua (FR-116).",
+   "new": "`channel` nên có; thiếu thì áp mặc định ở FR-102. Postback có thể mang thêm mã băm số điện thoại người mua (tùy chọn) để phát hiện Đơn tự mua (FR-116).",
+   "kind": "prose",
+   "why": "'tùy chọn' chen giữa câu làm câu đứt."
+  },
+  {
+   "old": "Postback sau của cùng mã đơn có dòng đơn thì thay dòng \"0\", không tạo Đơn ghi nhận mới.",
+   "new": "Postback sau của cùng mã đơn mà có dòng đơn thì thay thế dòng \"0\", không tạo Đơn ghi nhận mới.",
+   "kind": "prose",
+   "why": "'mà' tách định ngữ khỏi vị ngữ, tránh đọc 'mã đơn có dòng đơn' là một cụm."
+  },
+  {
+   "old": "- Sau khi đơn đã được quy, postback, nhập tay hoặc file đổi `click_id` hoặc Mã sale của đơn đó bị từ chối.",
+   "new": "- Sau khi đơn đã được quy, mọi postback, lần nhập tay hoặc file làm đổi `click_id` hoặc Mã sale của đơn đó đều bị từ chối.",
+   "kind": "prose",
+   "why": "Chuỗi dấu phẩy khiến 'postback' đọc như đồng vị với 'đơn đã được quy'."
+  },
+  {
+   "old": "Web nhỏ không dùng nền tảng có plugin, và không tự làm được postback, thì gắn",
+   "new": "Web nhỏ không dùng nền tảng có plugin và không tự làm được postback thì gắn",
+   "kind": "prose",
+   "why": "Dấu phẩy tách điều kiện khỏi chủ ngữ."
+  },
+  {
+   "old": "Đây là cách ghi nhận dự phòng, dùng được cùng mọi cách khác.",
+   "new": "Đây là cách ghi nhận dự phòng, dùng được song song với mọi cách khác.",
+   "kind": "prose",
+   "why": "'dùng được cùng' dễ đọc thành 'giống'."
+  },
+  {
+   "old": "- Nhập tay hoặc tải file vẫn chống trùng theo (Nhà bán, mã đơn của Nhà bán, mã dòng) (FR-21).",
+   "new": "- Nhập tay hoặc tải file vẫn chống trùng theo khóa (Nhà bán, mã đơn của Nhà bán, mã dòng), như FR-21.",
+   "kind": "prose",
+   "why": "Hai cặp ngoặc liền nhau; khớp cách viết 'Khóa là (...), như FR-21' ở FR-103."
+  },
+  {
+   "old": "trừ đơn chỉ có Mã sale (FR-102). Không có thì đơn không được quy cho Sale hay Thành viên nào.",
+   "new": "trừ đơn chỉ có Mã sale (FR-102). Không đạt thì đơn không được quy cho Sale hay Thành viên nào.",
+   "kind": "prose",
+   "why": "'Không có' chỉ khớp vế đầu; câu trước có hai điều kiện."
+  },
+  {
+   "old": "khi plugin có phiên bản mới, và định kỳ mỗi tháng với các bước tự động được (bước 1, 2), cùng chỉ số tỉ lệ đơn có `click_id` hợp lệ (FR-73) `[ASSUMPTION]`.",
+   "new": "khi plugin có phiên bản mới, và định kỳ mỗi tháng. Lần chạy định kỳ gồm các bước tự động được (bước 1, 2) và chỉ số tỉ lệ đơn có `click_id` hợp lệ (FR-73) `[ASSUMPTION]`.",
+   "kind": "prose",
+   "why": "Câu dài ba vế; tách phạm vi lần chạy định kỳ thành câu riêng, giữ nguyên nội dung và tag."
+  }
+ ],
+ "flagged": [
+  {
+   "where": "FR-104, Hệ quả gạch 1 ('Mỗi plugin có bộ kiểm thử hợp đồng...') và gạch 6 ('Phiên bản plugin mới phải đạt Kiểm tra tích hợp trên cửa hàng thử trước khi phát hành.')",
+   "issue": "Trùng ý: gạch 1 đã nói plugin chỉ phát hành khi đạt Kiểm tra tích hợp trên cửa hàng thử. Có thể gộp ('Mỗi plugin, và mỗi phiên bản mới, ...') rồi bỏ gạch 6. Cần xóa nguyên dòng nên không đưa vào edits một dòng."
+  },
+  {
+   "where": "FR-100, Điều khoản Sale: 'cấm đăng Mã sale lên trang coupon, cấm typosquatting và brand bidding, khi Chiến dịch cấm;'",
+   "issue": "Lặp 'cấm' ba lần và không rõ 'khi Chiến dịch cấm' áp cho cả ba hay chỉ brand bidding. Không sửa vì có thể đổi phạm vi điều khoản."
+  },
+  {
+   "where": "FR-102 tiêu đề '... và attribution'; FR-103 'Token không khớp `brand_id`'",
+   "issue": "'attribution' là chữ Anh nhưng dùng nhất quán 19 lần (bộ kiểm thử attribution, SM-3) nên giữ. `brand_id` là tên trường duy nhất xuất hiện ở đây trong khi phần mô tả gọi 'mã Nhà bán'; nên kiểm addendum §K xem tên trường có khớp không."
+  },
+  {
+   "where": "FR-99, danh sách khai: 'giới hạn nguồn traffic, ví dụ cấm brand bidding hay cấm trang coupon (mẫu M13)'",
+   "issue": "'mẫu M13' không được giải thích trong đoạn (có thể là mã mẫu trong research hoặc Thư viện mẫu); không rõ nên giữ nguyên."
+  },
+  {
+   "where": "FR-105 'khi trang đích nhận URL có click ID'",
+   "issue": "'click ID' viết khác `click_id`; có thể cố ý (nói chung về tham số click ID mà ITP nhận diện) nên không đổi."
+  },
+  {
+   "where": "FR-100 'Quản lý Nhà bán trực tiếp và Kiểm soát rủi ro tạm khóa và mở tạm khóa được Hồ sơ Sale.'",
+   "issue": "'mở tạm khóa' hơi gượng ('gỡ tạm khóa'), nhưng cũng là cách viết trong bảng quyền §4.2 dòng 469; đổi thì phải đổi cả hai nên để nguyên."
+  }
+ ]
+}

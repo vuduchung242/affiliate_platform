@@ -1,12 +1,12 @@
 ---
 title: Addendum — Nền tảng Săn Deal, So sánh giá & Hoàn tiền Affiliate
 created: 2026-11-17
-updated: 2026-11-18
+updated: 2026-11-26
 ---
 
 # Addendum cho PRD
 
-Tài liệu này giữ những chi tiết có giá trị cho các bước sau (kiến trúc, thiết kế giải pháp) nhưng không thuộc phần năng lực của [prd.md](prd.md). Các số `[n]` trỏ tới phụ lục nguồn của research kỹ thuật, `[D-n]` tới phụ lục nguồn của research domain (đường dẫn ở quy ước của §J). `R` kèm số không gạch nối (R1, R4…) là khuyến nghị của research kỹ thuật, khác với rủi ro `R-n` trong PRD §10.
+Tài liệu này giữ những chi tiết có giá trị cho các bước sau (kiến trúc, thiết kế giải pháp) nhưng không thuộc phần năng lực của [prd.md](prd.md). Các số `[n]` trỏ tới phụ lục nguồn của research kỹ thuật, `[D-n]` tới phụ lục nguồn của research domain (đường dẫn ở quy ước của §J), `[M-n]` tới phụ lục nguồn của research mạng affiliate trực tiếp (`market-mang-affiliate-truc-tiep-tai-viet-nam-2026-11-25`). `K` kèm số (K1–K13) là khuyến nghị của research mạng affiliate trực tiếp, khác với mục §K. `R` kèm số không gạch nối (R1, R4…) là khuyến nghị của research kỹ thuật, khác với rủi ro `R-n` trong PRD §10.
 
 ## A. Ngăn xếp công nghệ đề xuất trong plan.md
 
@@ -20,8 +20,8 @@ Tài liệu này giữ những chi tiết có giá trị cho các bước sau (k
 
 **Backend**
 - Node.js v24, Express, REST API, xác thực bằng JWT.
-- `axios` để lần theo redirect của link rút gọn.
-- `cheerio` để đọc HTML nhẹ.
+- `axios` để lần theo chuyển hướng (redirect) của link rút gọn.
+- `cheerio` để phân tích HTML gọn nhẹ.
 - Regex để tách ID shop và ID sản phẩm.
 
 **Cơ sở dữ liệu**
@@ -50,7 +50,7 @@ Tài liệu này giữ những chi tiết có giá trị cho các bước sau (k
 - Chuyển tab tức thì, không tải lại trang (PRD NFR-1: dưới 300 ms).
 - Vuốt và chạm mượt như app gốc.
 - Dùng toàn màn hình như app thật khi cài dạng PWA (chế độ standalone).
-- Phong cách Glassmorphic UI. Lưu ý: hiệu ứng kính mờ phải được kiểm độ tương phản đạt WCAG 2.1 AA (PRD NFR-8).
+- Phong cách Glassmorphic UI. Lưu ý: hiệu ứng kính mờ phải được kiểm tra để độ tương phản đạt WCAG 2.1 AA (PRD NFR-8).
 
 ## B. Tuyến dữ liệu theo từng Sàn TMĐT (theo research)
 
@@ -92,7 +92,7 @@ Endpoint, hạn mức và trạng thái bằng chứng chi tiết theo từng lu
 **Ghép Nhóm sản phẩm tương đương (cho FR-19, SM-8; theo research D6f)**
 1. Chặn ứng viên theo Ngành hàng và khoảng giá.
 2. Dùng LLM hoặc cross-encoder để xác minh từng cặp.
-3. Có người duyệt cho Sản phẩm nhiều traffic.
+3. Có người duyệt cho Sản phẩm có nhiều lượt truy cập.
 4. Ưu tiên ngành có thương hiệu và model rõ ràng.
 
 Không feed nào trả GTIN hay model; trường `brand` của AccessTrade thường trống. GPT-4o đạt 81,6 F1 zero-shot và 87,1 F1 khi fine-tune trên bộ có 80% ca khó; chưa có benchmark tiếng Việt. Muốn precision ≥95% thì phải đặt ngưỡng chặt và chấp nhận độ phủ thấp.
@@ -100,22 +100,22 @@ Không feed nào trả GTIN hay model; trường `brand` của AccessTrade thư�
 ## C. Cơ chế mở thẳng app Nhà bán (cho FR-9, FR-53)
 
 - **Plan đề xuất:** custom scheme `shopee://`, `snssdk1180://`, `lazada://`, `tiki://`, kèm `sub_id`.
-- **Research:** không tìm thấy bằng chứng custom scheme giữ được attribution. Shopee chỉ trả Hoa hồng cho link do hệ thống affiliate sinh, và dùng hạ tầng deep link riêng [46][53].
+- **Research:** không tìm thấy bằng chứng custom scheme giữ được attribution. Shopee chỉ trả Hoa hồng cho link do hệ thống affiliate sinh, và dùng hạ tầng deeplink riêng [46][53].
 - **Khuyến nghị R4:**
-  - Dùng short link affiliate. Short link này tự mở app qua Universal Link (iOS) hoặc App Link (Android).
+  - Dùng link rút gọn affiliate. Link này tự mở app qua Universal Link (iOS) hoặc App Link (Android).
   - Kiểm thử bằng đơn nhỏ trên Safari, Chrome, trình duyệt trong Zalo và trong Facebook.
   - Kiểm tra `utmContent` hoặc sub trong báo cáo đơn.
-- **Đếm click Bài đăng ở chế độ link (a) (PRD FR-53):** link ngắn của nền tảng chuyển hướng 302 phía máy chủ sang Link hoàn tiền, để đếm click. Cách này phải qua bộ kiểm thử attribution trước khi dùng (PRD FR-9).
-- **Cần xác minh:** cách chuyển hướng của từng short link (30x hay JS), bằng `curl -IL`. Với Shopee TH, link đi qua `an_redir?origin_link=` và URL sản phẩm kết thúc bằng `-i.<shopid>.<itemid>` [45]. Link `vt.tiktok.com` có thể phải mở bằng trình duyệt mới lấy được link gốc [50].
+- **Đếm click Bài đăng ở chế độ link (a) (PRD FR-53):** link rút gọn của nền tảng chuyển hướng 302 phía máy chủ sang Link hoàn tiền, để đếm click. Cách này phải qua bộ kiểm thử attribution trước khi dùng (PRD FR-9).
+- **Cần xác minh:** cách chuyển hướng của từng link rút gọn (30x hay JS) bằng `curl -IL`. Với Shopee TH, link đi qua `an_redir?origin_link=` và URL sản phẩm kết thúc bằng `-i.<shopid>.<itemid>` [45]. Link `vt.tiktok.com` có thể phải mở bằng trình duyệt mới lấy được link gốc [50].
 
 ## D. Sub_id (cho FR-8, FR-53, FR-56)
 
-- Shopee chưa công bố giới hạn độ dài và ký tự của sub_id. Vì vậy, mã hóa mã Thành viên thành chuỗi chữ-số ngắn, không chứa dữ liệu cá nhân.
+- Shopee chưa công bố giới hạn độ dài và ký tự của sub_id. Vì vậy, mã hóa mã Thành viên thành chuỗi chữ và số ngắn, không chứa dữ liệu cá nhân.
 - Gợi ý phân bổ:
   - Link của Thành viên: `sub1` = mã Thành viên, `sub2` = mã Lượt chuyển đổi, `sub3` = kênh (web hoặc pwa).
   - Link của Bài đăng: `sub1` = kênh (fb, ig hoặc tt), `sub2` = mã Bài đăng, `sub3` = mã Sản phẩm (theo plan).
   - Link của Khách: `sub1` = tiền tố loại khách, `sub2` = mã Lượt chuyển đổi (PRD FR-8).
-  - Cần một tiền tố để phân biệt ba loại link (Thành viên, Bài đăng, khách).
+  - Cần một tiền tố để phân biệt bốn loại link (Thành viên, Bài đăng, khách, Sale), khớp PRD §3.
 - Bài đăng ở chế độ link (b): link về trang Sản phẩm mang tham số mã Bài đăng. Lượt chuyển đổi sinh từ trang đó lưu Bài đăng nguồn, còn Sub_id vẫn là của Thành viên (PRD FR-8, FR-56).
 - Trang link Instagram (PRD FR-53): mỗi mục dùng Sub_id loại Bài đăng của Bài đăng Instagram tương ứng.
 
@@ -152,11 +152,11 @@ Không feed nào trả GTIN hay model; trường `brand` của AccessTrade thư�
 | Shopee (`productOfferV2`) | Lượng bán tích lũy, rating, % giảm, `categoryIds`; sắp theo lượt bán hoặc hoa hồng; tối đa 500 kết quả (theo wrapper [99]) | Tốc độ bán (phải tự lưu ảnh chụp); bảng xếp hạng ngành |
 | TikTok Shop (AccessTrade v2) | `units_sold` (bị ẩn nếu creator không cho chia sẻ), sắp BEST_SELLERS hoặc hoa hồng, `category_chains` 3 cấp | Rating; lọc theo ngành |
 | Lazada (AccessTrade `/v1/datafeeds`) | Giá, giá khuyến mại, % giảm, ngành, `update_time` | Lượng bán, rating, thương hiệu |
-| Mọi merchant AccessTrade (`/v1/top_products`) | Khoảng 50 sản phẩm bán chạy theo merchant | Không rõ căn cứ xếp hạng |
+| Mọi Nhà bán trên AccessTrade (`/v1/top_products`) | Khoảng 50 sản phẩm bán chạy theo Nhà bán | Không rõ căn cứ xếp hạng |
 | Tiki | Không có feed; chưa có Chương trình (PRD R-6) | — |
 | Mọi Nhà bán | Dữ liệu nội bộ: Lượt chuyển đổi, Đơn ghi nhận, Hoa hồng theo Sản phẩm và theo Bài đăng | Có sẵn sau khi nền tảng chạy một thời gian; lúc ra mắt gặp vấn đề khởi đầu nguội (chưa có dữ liệu) |
 
-Endpoint và giới hạn chi tiết: J-8.1 đến J-8.4.
+Endpoint và giới hạn chi tiết nằm ở §J.1, dòng J-8.1 đến J-8.4.
 
 Bảng xếp hạng ngay trên Sàn TMĐT không có kênh chính thức; muốn lấy phải cào, mà cào thì không được phép.
 
@@ -171,7 +171,7 @@ Bảng xếp hạng ngay trên Sàn TMĐT không có kênh chính thức; muốn
 
 ## G. Phương án phạm vi đã cân nhắc và các quyết định
 
-Mục này gồm khuyến nghị cắt phạm vi của research, các quyết định của anh Hung theo thứ tự thời gian, và bảng đối chiếu tên tính năng trong plan với thuật ngữ PRD. Bảng quyết định bổ sung ở cuối G.2 ghi rõ nó thay cho phần nào của các quyết định trước.
+Mục này gồm khuyến nghị cắt phạm vi của research, các quyết định của anh Hung theo thứ tự thời gian, và bảng đối chiếu tên tính năng trong plan với thuật ngữ PRD. Khi một quyết định thay cho quyết định trước, bảng ghi rõ phần bị thay, ở cột "Thay cho" hoặc trong ghi chú in nghiêng.
 
 ### G.1 Khuyến nghị của research
 
@@ -195,12 +195,16 @@ Mục này gồm khuyến nghị cắt phạm vi của research, các quyết đ
 
 ### G.2 Quyết định của anh Hung
 
-**Ngày 2026-11-17:**
+Các đợt quyết định xếp theo thứ tự thời gian, mỗi đợt một tiểu mục. Mã B1–B13 là của review ngày 2026-11-18; mã B1–B5 là của review ngày 2026-11-26. Ở các mục khác của addendum, mã B không ghi ngày là của review ngày 2026-11-18.
+
+#### Ngày 2026-11-17
+
 - Làm toàn bộ tính năng ngay từ bản đầu.
 - Không có ví: lưu Tài khoản nhận tiền, Chủ hệ thống chuyển khoản tay.
 - Giới thiệu dùng Dịch vụ chính sách cấu hình theo kỳ.
 
-**Ngày 2026-11-18:**
+#### Ngày 2026-11-18
+
 - Social Publisher trở thành Trụ cột 4.
 - Được dùng lại video của shop. Plan và research trước đó ghi "Không đăng lại video của shop".
 - Có gợi ý Sản phẩm xu hướng theo Ngành phụ trách của từng Biên tập viên.
@@ -208,7 +212,7 @@ Mục này gồm khuyến nghị cắt phạm vi của research, các quyết đ
 - Sản phẩm phải mở rộng ra mọi lĩnh vực (du lịch, e-learning…), không gói gọn trong TMĐT. Mọi trụ cột áp dụng cho mọi Lĩnh vực.
 - Theo quyết định này, PRD đổi khái niệm "Sàn" thành "Nhà bán" thuộc "Lĩnh vực". Bốn Sàn TMĐT là những Nhà bán đầu tiên. `[NOTE: quyết định B6 sau review (2026-11-18) bỏ Tiki khỏi dữ liệu khởi tạo; lúc ra mắt có ba Sàn TMĐT.]`
 
-**Ngày 2026-11-18, khi cập nhật PRD từ research làm mới**
+#### Ngày 2026-11-18, khi cập nhật PRD từ research làm mới
 
 | Chủ đề | Phương án đã cân nhắc | Anh chọn | Lý do và rủi ro chấp nhận |
 |---|---|---|---|
@@ -217,7 +221,7 @@ Mục này gồm khuyến nghị cắt phạm vi của research, các quyết đ
 | Khấu trừ thuế NĐ 253/2026 | (a) có sẵn khấu trừ, chờ kế toán; (b) giới hạn mỗi lần chi dưới 5 triệu; (c) chỉ xuất dữ liệu | (a) | (b) có thể bị coi là chia nhỏ để né thuế |
 | SM-8 | (a) precision cao trên nhóm hiển thị, độ phủ thấp; (b) hạ mục tiêu xuống khoảng 85%; (c) giữ ≥95% trên mọi nhóm | (a) | (c) nhiều khả năng không đạt được; (b) so sánh nhầm khoảng 1/7 |
 
-**Ngày 2026-11-18, sau review PRD** (nhóm B của `review-consolidated.md`)
+#### Ngày 2026-11-18, sau review PRD (nhóm B của `review-consolidated.md`)
 
 | Mã | Chủ đề | Anh chọn | Chỗ sửa trong PRD |
 |---|---|---|---|
@@ -235,7 +239,7 @@ Mục này gồm khuyến nghị cắt phạm vi của research, các quyết đ
 | B12 | Thẻ Deal | Hiện đủ Giá deal (kèm % giảm của sàn), Hoàn tiền dự kiến, Giá sau hoàn; không dùng "kịch sàn", "nhất" | §3, FR-12, §7 |
 | B13 | Thời điểm khai Tài khoản nhận tiền | Cấu hình "lúc đăng ký" (mặc định) hoặc "trước Yêu cầu chi trả đầu tiên" | FR-2, FR-28, Q9 |
 
-**Ngày 2026-11-18, quyết định bổ sung** (sau khi sửa PRD theo review)
+#### Ngày 2026-11-18, quyết định bổ sung sau khi sửa PRD theo review
 
 | Chủ đề | Anh chọn | Thay cho | Chỗ sửa trong PRD |
 |---|---|---|---|
@@ -243,6 +247,41 @@ Mục này gồm khuyến nghị cắt phạm vi của research, các quyết đ
 | Link gốc có tracking của bên thứ ba | Bỏ tham số tracking cũ rồi sinh Link hoàn tiền; mặc định bật; Admin vận hành tắt được theo Chương trình | Mặc định tắt chờ văn bản của kênh | FR-5, FR-85, R-1, Q1 |
 | Thưởng khuyến mại | Số tiền cố định mỗi Đơn ghi nhận (ví dụ +5.000đ), cấu hình theo đợt và phạm vi (Lĩnh vực, Nhà bán, Ngành hàng, Sản phẩm), cộng thêm ngoài việc tăng Tỉ lệ chia. Là tiền trợ giá, không bị giới hạn bởi Hoa hồng. Trần tiền ghi mỗi đơn chỉ áp cho Hoàn tiền đơn cộng Thưởng giới thiệu, cắt Thưởng giới thiệu trước. Bỏ phiên bản Chính sách "trợ giá" | Rào chặn tổng chi gồm cả Thưởng khuyến mại, có ngoại lệ "trợ giá" | §3, §4.2, FR-24, FR-32, FR-33, FR-35, FR-36 |
 | Chi trả | Tự động theo Kỳ chi trả tháng: chốt ngày 15, chi ngày 20 (cấu hình được). Hệ thống tự tạo Yêu cầu chi trả cho Thành viên có Số dư khả dụng từ ngưỡng; Thành viên không bấm rút tiền. Bút toán khả dụng khi Kế toán đã đánh dấu đơn là kênh đã trả, theo từng đơn. Trang Sổ hoàn tiền có lịch sử hoàn tiền theo từng đơn | Thành viên tự tạo Yêu cầu chi trả; khả dụng theo cả Kỳ đối soát | §1, §2.3 UJ-1 và UJ-6, §3, §4.1, §4.2, FR-2, FR-3, FR-4, FR-23, FR-25 đến FR-29, FR-57, FR-58, FR-63, FR-70, FR-72, FR-74, FR-89 đến FR-91, NFR-8, NFR-9, §9.3, R-9, R-19, R-22, SM-4, Q2, Q10 |
+
+#### Ngày 2026-11-25 và 2026-11-26: Mạng affiliate trực tiếp, Chính sách phí, Chính sách thuế
+
+Theo research `market-mang-affiliate-truc-tiep-tai-viet-nam-2026-11-25`, khuyến nghị K1–K13.
+
+| Chủ đề | Phương án đã cân nhắc | Anh chọn | Lý do và rủi ro chấp nhận | Chỗ sửa trong PRD |
+|---|---|---|---|---|
+| Phạm vi | (a) mạng cho Nhà bán có website riêng; (b) cả Shop trên Sàn TMĐT; (c) không làm, dựa vào AccessTrade | (a). Sàn TMĐT vẫn đi qua chương trình affiliate của sàn | Nhà bán có website mà chưa có chương trình affiliate là khoảng trống; sàn đã có kênh riêng | §1, §2, §3, §4, §5.19, §9.1 |
+| Ghi nhận đơn | (a) chỉ Postback S2S; (b) chỉ plugin; (c) bốn cách: S2S làm nền, plugin, Mã nhúng JS, xác nhận hoặc tải file làm dự phòng | (c), kèm Kiểm tra tích hợp. Mỗi cách là một loại Bộ kết nối; dùng lại khung FR-80 đến FR-88 | S2S tin cậy nhất [M-55][M-56]; plugin hạ rào cản tích hợp; Mã nhúng không giữ được cookie 30 ngày trên Safari [M-53] | FR-86, FR-102 đến FR-107 |
+| Thứ tự plugin | (a) WooCommerce trước; (b) Haravan trước; (c) theo K5: WooCommerce và Haravan, rồi Sapo, rồi Shopify | (c). Nhanh.vn và KiotViet không có plugin, dùng S2S hoặc tải file | Hai nguồn thị phần lệch nhau [M-50][M-51]; Nhanh.vn và KiotViet khó gắn `click_id` [M-44][M-46] | FR-104, Q37 |
+| Tracking | (a) cookie do JavaScript đặt; (b) cookie first-party do máy chủ đặt; (c) chỉ đọc `landing_site` | (b), ghi `click_id` vào thuộc tính đơn, dự phòng bằng (c). Cookie 30 ngày, trần 90; last click giữa các Sale; `channel` để khử trùng lặp giữa các mạng | Theo K6, K7 và Sản phẩm 4 [M-53][M-56][M-57] | FR-99, FR-102, FR-103 |
+| Xác thực postback | Token; HMAC; IP allowlist; Basic Auth | Token bắt buộc; HMAC khuyến nghị; IP allowlist tùy chọn | HMAC trên postback mới thấy ở bước revision của Admitad [M-69] | FR-86, FR-103, NFR-17 |
+| Thời hạn khóa đơn | (a) cố định 30 ngày; (b) thời hạn trả hàng + 7 ngày | (b), trần 90 ngày, tự duyệt khi hết hạn (Nhà bán bật hoặc tắt); sau khóa dùng Giao dịch bù trừ | Theo K10 [M-58][M-59][M-60] | FR-108 |
+| Thu tiền Nhà bán | (a) chỉ trả trước; (b) chỉ đối soát tháng; (c) cả hai song song; (d) thu qua đơn vị trung gian thanh toán có phép | (c). Tài khoản trả trước có công tắc riêng, tắt nếu ý kiến pháp lý về NĐ 52/2024 bất lợi; không gọi là ví; không rút, không chuyển; hóa đơn mỗi lần nạp. *Trạng thái lúc ra mắt chốt ở B1 bên dưới (bật). Phần "hóa đơn mỗi lần nạp" bị thay bởi B2: mỗi lần nạp có chứng từ nạp tiền, hóa đơn GTGT chỉ trên Doanh thu của nền tảng* | Rủi ro bị coi là thu hộ, chi hộ [M-86][M-87] được giảm theo K2; (d) để dự phòng | FR-91, FR-109 đến FR-111, §7, ĐK-12, R-26 |
+| Chi Hoa hồng sale | (a) chi khi đơn được duyệt; (b) chi khi đã nhận tiền của Nhà bán | (b), có trạng thái *Chờ nhãn hàng thanh toán* (K9) | Chủ hệ thống không ứng tiền thay Nhà bán [M-16] | FR-25, FR-113 |
+| Cách lấy phí | (a) cộng phí trên hoa hồng; (b) cắt từ hoa hồng; (c) phí cố định; (d) dịch vụ tính phí cấu hình động | (d): Chính sách phí là loại chính sách thứ tư trong Dịch vụ chính sách. Quy tắc gồm bên chịu, sự kiện, cách tính, cơ sở, giới hạn, phạm vi, cờ "hoàn được". Phí chuyển khoản và ngưỡng chi trả của app hoàn tiền chuyển vào khung chung, giữ mặc định cũ | Gồm được cả (a), (b), (c). Biểu khởi điểm 3% GMV hoặc 20% hoa hồng là suy luận từ mốc quốc tế [M-9][M-11][M-12][M-14] | FR-28, FR-29, FR-35, FR-94, FR-95 |
+| Thuế | (a) giữ FR-89 mặc định 10% từ 5 triệu đồng/lần; (b) bộ máy thuế có tham số, mặc định không khấu trừ (K1); (c) luôn khấu trừ thay 5% + 5% | (b): Chính sách thuế; mẫu khấu trừ thay và mẫu 10% có sẵn để bật khi cần. FR-89 giữ số cũ, viết lại thành phần thực thi; nội dung mới thay cho bản "Khấu trừ thuế TNCN khi chi trả" có mặc định 10% cho khoản từ 5 triệu đồng/lần | CV 7403 xếp thu nhập affiliate là thu nhập kinh doanh [M-90][M-91]; 10% chỉ cho tiền công [M-20]; khấu trừ thay chưa có nguồn [M-94] | FR-89, FR-96, §7, ĐK-5, ĐK-13, R-19 |
+| eKYC Sale | (a) eKYC bắt buộc trước khi cấp link (K3); (b) chưa làm, giữ sẵn chỗ gắn | (b). Anh chấp nhận rủi ro; không phải Điều kiện ra mắt | Nguồn lực của hệ thống mới; research cho rằng Điều 25 bắt buộc từ 01/07/2026 [M-82] | FR-91, FR-100, §7, §9.2, R-25, Q32 |
+| Tài khoản của Sale | (a) tài khoản Sale riêng; (b) dùng chung tài khoản Thành viên, đăng ký Hồ sơ Sale | (b) `[ASSUMPTION]` | Ít ma sát. Sổ hoa hồng sale tách khỏi Sổ hoàn tiền để áp thuế theo loại thu nhập (Q40) | §3, §4.1, FR-100, FR-113 |
+| Link sàn cho Sale | (a) không cho; (b) chỉ qua MCN, TAP hoặc chấp thuận của Lazada (K4); (c) cờ theo Chương trình, mặc định tắt, Owner bật khi có tư cách hoặc tự chấp nhận rủi ro | (c) | Link phát lại từ tài khoản của Chủ hệ thống có thể bị thu hồi hoa hồng hoặc khóa tài khoản, ảnh hưởng cả app hoàn tiền [M-106][M-110] | FR-85, FR-101, ĐK-14, R-29 |
+| Gian lận | (a) K11 nguyên bản, có "một eKYC một tài khoản"; (b) K11 bỏ phần eKYC | (b): thay bằng chống trùng số điện thoại và Tài khoản nhận tiền | Chưa có eKYC | FR-70, FR-116 |
+| Tuân thủ | — | Theo K12: sàng lọc Nhà bán theo Điều 25.1.b, quy trình gỡ link, đầu mối trả lời cơ quan TMĐT, Điều khoản Sale theo Điều 26 và Điều 15a Luật Quảng cáo | [M-82][M-83][M-102] | FR-97, FR-100, FR-115, §7 |
+| Điều kiện ra mắt | (a) đủ năm mục của K13; (b) bỏ eKYC và hồ sơ đánh giá tác động khỏi danh sách | (b): Tài khoản trả trước khi có ý kiến pháp lý; công văn hỏi thuế; cờ link sàn; Kiểm tra tích hợp cho từng plugin. *Phần Tài khoản trả trước bị thay bởi B1 bên dưới: ĐK-12 là điều kiện để giữ công tắc bật* | Theo nguyên tắc B5: phần chưa đạt ra mắt ở trạng thái tắt. Hồ sơ đánh giá tác động để ở Q41; anh chấp nhận rủi ro bị xử phạt (R-33) | §9.3 ĐK-12 đến ĐK-15, R-33 |
+
+#### Ngày 2026-11-26, sau review lần hai (nhóm B của `review-consolidated-2026-11-26.md`)
+
+Các quyết định này thay cho khuyến nghị của review khi khác nhau.
+
+| Mã | Chủ đề | Phương án đã cân nhắc | Anh chọn | Lý do và rủi ro chấp nhận | Chỗ sửa trong PRD |
+|---|---|---|---|---|---|
+| B1 | Công tắc Tài khoản trả trước lúc ra mắt | (a) tắt cho tới khi có ý kiến luật sư bằng văn bản (khuyến nghị của review và research K2); (b) bật từ ngày đầu, tắt khi có ý kiến bất lợi; (c) bật có giới hạn: chỉ Nhà bán ở *Thử nghiệm nội bộ*, hoặc có trần tiền nạp mỗi Nhà bán | (b). Ý kiến pháp lý không còn là điều kiện bật, mà là điều kiện để giữ công tắc bật. Ý kiến bất lợi thì tắt, và Nhà bán chuyển sang Hợp đồng đối soát theo quy trình đổi hình thức | Anh chấp nhận rủi ro giấy phép NHNN; R-26 nâng lên mức Nghiêm trọng. Nền tảng giữ tiền nạp của Nhà bán khi chưa có ý kiến pháp lý | §2.3 UJ-9, §3, §5.19, §7, §9.3 ĐK-12, R-26, Q30, FR-91, FR-97, FR-109, FR-119 |
+| B2 | Mẫu ghi sổ và cách xuất hóa đơn của Mạng trực tiếp | (a) kiểu Awin: ghi doanh thu trên tổng tiền, tự chi Sale theo hợp đồng riêng (khuyến nghị của review và research); (b) kiểu Admitad: chỉ ghi doanh thu và xuất hóa đơn GTGT trên Phí, Hoa hồng sale là khoản thu để chuyển cho Sale; (c) hoãn chọn, chỉ chạy *Thử nghiệm nội bộ* tới khi kế toán và luật sư trả lời | (b). Hoa hồng sale ghi vào Phải trả Sale, không ghi doanh thu, không có trên hóa đơn GTGT. Mỗi lần nạp có chứng từ nạp tiền thay cho hóa đơn | Thuế chỉ tính trên Phí. Research cảnh báo mẫu này gần thu hộ, chi hộ, và rủi ro áp cho cả Hợp đồng đối soát. Cộng với B1, đây là mức rủi ro giấy phép cao nhất; anh chấp nhận. Với đơn không có Sale, Hoa hồng gốc vẫn là doanh thu của nền tảng `[ASSUMPTION]` | §3, §4.3, §5.19, §7, §9.3 ĐK-13, R-26, Q30, Q31, NFR-4, FR-95, FR-109, FR-111, FR-113, §K.9 |
+| B3 | Sale mua qua Link sale hoặc Mã sale của chính mình | (a) chặn: đơn tính như Thành viên mua qua app; (b) cho phép, có Phí phía Sale riêng hoặc tỉ lệ thấp hơn; (c) cho phép, chỉ theo dõi | (a). Nhận diện bằng cùng tài khoản, cùng số điện thoại, hoặc cùng Tài khoản nhận tiền | Giữ biên lợi nhuận: ở ví dụ của FR-95, Chủ hệ thống giữ 25.000đ thay vì 10.000đ. Người mua vẫn được hoàn tiền nên không thấy bị phạt | §2.3 UJ-10, §3, §4.1, FR-100, FR-101, FR-103, FR-112, FR-116, R-28, §K.1, §K.7 |
+| B4 | Số CCCD hoặc mã số thuế của Sale cá nhân | (a) bắt buộc khai trước Yêu cầu chi trả đầu tiên, cấu hình đổi được như B13; (b) trường tùy chọn; (c) không thu | (a). Chỉ khai số, không eKYC. Ngưỡng thuế năm tính theo người | Bảng kê thuế đủ trường; một người dùng nhiều tài khoản không né được ngưỡng năm. Thêm dữ liệu nhạy cảm: mã hóa khi lưu, che khi hiển thị | §3, §7, NFR-5, FR-28, FR-70, FR-74, FR-89, FR-96, FR-100, Q29 |
+| B5 | Đơn từ Mã nhúng JavaScript | (a) không tự duyệt; chỉ khóa khi Nhà bán xác nhận; quá 90 ngày thì tự hủy; (b) giữ tự duyệt, gắn nhãn "chưa xác thực"; (c) giữ tự duyệt, chỉ thêm biện pháp kỹ thuật; (d) tắt Mã nhúng | (a). Nhà bán xác nhận trong Cổng Nhà bán: từng đơn, hàng loạt, hoặc bằng file khớp mã đơn | Mã của Mã nhúng không giữ kín được, chỉ Nhà bán biết đơn nào là thật. Nhà bán không bị trừ tiền cho đơn không có thật. Nhà bán lười xác nhận thì Sale mất đơn; nhắc việc và SM-C8 theo dõi | §3, FR-22, FR-86, FR-99, FR-105 đến FR-108, FR-116, R-28, §K.2, §K.7 |
 
 ### G.3 Đối chiếu tên tính năng trong plan với thuật ngữ PRD
 
@@ -321,7 +360,7 @@ Mục này liệt kê mọi hệ thống bên ngoài mà các luồng của PRD 
 | J-2.2 | 2. Sinh Link hoàn tiền (Lazada và chiến dịch AccessTrade khác) | AccessTrade VN API | Tạo link tracking, nhận `sub1`–`sub4` | FR-8, FR-53, FR-82 | Như J-1.3, cho từng chiến dịch | Độ tin cậy trung bình về sub1–sub4. Trang chính sách đối soát nhắc chiến dịch Shopee, Lazada, Tiki [29], nhưng mục lục tài liệu API không có Shopee [81] | ✔ | [56][29][81] |
 | J-2.3 | 2. Sinh Link hoàn tiền (TikTok Shop) | AccessTrade VN API v2 | Create link v2, nhận `sub1`–`sub4` | FR-8, FR-53 | Như J-1.4 | ? | ✔ | [80] |
 | J-2.4 | 2. Sinh Link hoàn tiền (TikTok Shop, dự phòng) | Ecomobi LinkShare / Non-account | Website tham gia mà không cần tài khoản TikTok (endpoint: ?) | FR-8, FR-53 | Tài khoản Ecomobi | Hoa hồng 5–20% tùy sản phẩm; cấm bán lại, spam, cookie dropping; không nói gì về cashback | ~ | [20] |
-| J-2.5 | 2. Deeplink mở app | Universal Link (iOS) / App Link (Android) của chính link rút gọn affiliate (không phải API) | Không có thao tác API. Shopee dùng hạ tầng deep link riêng để đưa người dùng từ link vào app | FR-9 | Không cần đăng ký. Cần đơn thử thật trên Safari iOS, Chrome Android, trình duyệt trong Zalo và trong Facebook, cho từng Nhà bán | Không có bằng chứng custom scheme (`shopee://`, `lazada://`) giữ được attribution | ✖ (với custom scheme) / ? (với Universal/App Link) | [46][53] |
+| J-2.5 | 2. Deeplink mở app | Universal Link (iOS) / App Link (Android) của chính link rút gọn affiliate (không phải API) | Không có thao tác API. Shopee dùng hạ tầng deeplink riêng để đưa người dùng từ link vào app | FR-9 | Không cần đăng ký. Cần đơn thử thật trên Safari iOS, Chrome Android, trình duyệt trong Zalo và trong Facebook, cho từng Nhà bán | Không có bằng chứng custom scheme (`shopee://`, `lazada://`) giữ được attribution | ✖ (với custom scheme) / ? (với Universal/App Link) | [46][53] |
 | J-3.1 | 3. Đồng bộ đơn (Shopee) | Shopee Affiliate Open API | `conversionReport`: sub_id trong `utmContent`, `orderStatus` (UNPAID/PENDING/COMPLETED/CANCELLED), `fraudStatus`, `itemTotalCommission`; mỗi dòng là một cặp đơn + sản phẩm | FR-20, FR-21, FR-22, FR-56 | Như J-1.1 | Tối đa 500 dòng mỗi trang; `scrollId` hết hạn sau 30 giây và chỉ dùng một lần; mã 10030 là lỗi giới hạn tần suất; **không có webhook**, chỉ polling | ✔ (sự tồn tại của báo cáo [28]) / ~ (chi tiết trường) | [1][28][30] |
 | J-3.2 | 3. Đối soát (Shopee) | Shopee Affiliate Open API | `validatedReport`: các dòng đã được duyệt để trả tiền | FR-22, FR-23, FR-25 | Như J-1.1 | Lịch trả tiền hằng tháng chỉ có nguồn blog. Cơ chế thu hồi sau khi đã trả cần xác minh trên dashboard [52] | ✔ / ~ | [1][28][52] |
 | J-3.3 | 3. Đồng bộ đơn (AccessTrade) | AccessTrade VN API | `/v1/transactions`: lọc theo `utm_*`, `status` (0 chờ, 1 duyệt, 2 hủy), `since`/`until`, `update_time_start`/`update_time_end` để đồng bộ tăng dần | FR-20, FR-21, FR-22, FR-23 | Như J-1.3 | 10 request/phút | ✔ | [25] |
@@ -346,7 +385,7 @@ Mục này liệt kê mọi hệ thống bên ngoài mà các luồng của PRD 
 | J-8.1 | 8. Tín hiệu xu hướng (Shopee) | Shopee Affiliate Open API | `productOfferV2`: lượng bán tích lũy, rating, % giảm, `categoryIds`; sắp theo lượt bán (`sortType=2`) hoặc hoa hồng (`sortType=5`) | FR-77, FR-79 | Như J-1.1 | Tối đa 500 kết quả (wrapper, endpoint Brazil); không có tốc độ bán (phải tự lưu snapshot); không có bảng xếp hạng ngành | ~ | [99][1] |
 | J-8.2 | 8. Tín hiệu xu hướng (TikTok Shop) | AccessTrade VN API v2 | `tiktokshop_product_feeds`: `units_sold`, sắp BEST_SELLERS hoặc HIGH_COMMISSION_RATE, `category_chains` | FR-77, FR-79 | Như J-1.4 | `units_sold` có thể bị ẩn; không có rating; không lọc theo ngành | ✔ | [79] |
 | J-8.3 | 8. Tín hiệu xu hướng (Lazada) | AccessTrade VN `/v1/datafeeds` | Giá, giá khuyến mại, % giảm, ngành, `update_time` | FR-77 | Như J-1.3 | Không có lượt bán, rating, thương hiệu | ✔ | [100] |
-| J-8.4 | 8. Tín hiệu xu hướng (mọi merchant AccessTrade) | AccessTrade VN API | `/v1/top_products`: khoảng 50 sản phẩm "bán chạy" theo merchant và khoảng ngày | FR-77 | Như J-1.3 | Không rõ căn cứ xếp hạng (nhiều khả năng là đơn trong mạng AccessTrade) | ✔ | [101] |
+| J-8.4 | 8. Tín hiệu xu hướng (mọi Nhà bán trên AccessTrade) | AccessTrade VN API | `/v1/top_products`: khoảng 50 sản phẩm "bán chạy" theo Nhà bán và khoảng ngày | FR-77 | Như J-1.3 | Không rõ căn cứ xếp hạng (nhiều khả năng là đơn trong mạng AccessTrade) | ✔ | [101] |
 | J-8.5 | 8. Media cho Bài đăng | Trường media trong feed/API của Sản phẩm | Có trả URL video không: ? | FR-49, FR-77, FR-78 | Như các API nguồn | Cần xác minh từng kênh (§E) | ? | — |
 | J-9.1 | 9. Social Publisher: Facebook Page | Meta Graph API v27.0 (Pages API) | Đăng bài link, bài ảnh; đặt lịch từ 10 phút tới 30 ngày; đọc tương tác. Quyền `pages_manage_posts`, `pages_read_engagement`, `pages_manage_engagement`, `pages_read_user_engagement`; thêm `publish_video` nếu đăng video | FR-55, FR-56, FR-62 | App trên Meta for Developers. Người cấp token phải có quyền tạo nội dung, quản lý và kiểm duyệt trên Page. Standard Access được cấp tự động cho người có vai trò trong app, không cần App Review; suy ra khi chỉ đăng Page của chính chủ thì có thể không cần App Review hay xác minh doanh nghiệp *(chưa xác minh)*. Phải dùng Fan Page, không dùng trang cá nhân (Lazada khoản 14) | Meta cấm đăng tự động với tần suất rất cao, cấm link gây hiểu lầm; không có con số ngưỡng tần suất | ✔ | [58][59][60][68][16] |
 | J-9.2 | 9. Social Publisher: Instagram | Instagram Content Publishing API | Ảnh JPEG, carousel tối đa 20 mục, Reels, Story | FR-55, FR-62 | Tài khoản Instagram Business hoặc Creator; dùng app Meta như J-9.1 | Tài liệu ghi lúc 100, lúc 50 bài/24 giờ; tính 50. Link trong caption không bấm được (nguồn bên thứ ba) | ✔ (API) / ~ (link) | [61][62] |
@@ -432,6 +471,153 @@ Cột "Chặn luồng tiền" đánh dấu những việc mà nếu chưa xong s
   1. chữ ký của mạng affiliate (HMAC hoặc tương đương) trên nội dung postback;
   2. token bí mật riêng cho từng Chương trình, đặt trong URL hoặc header;
   3. danh sách IP cho phép của mạng affiliate.
-- Bộ kết nối không khai cơ chế nào trong ba cơ chế trên thì không được bật nhận postback; Chương trình đó chỉ đồng bộ bằng kéo báo cáo.
+- Bộ kết nối không khai cơ chế nào ở trên thì không được bật nhận postback; Chương trình đó chỉ đồng bộ bằng kéo báo cáo.
 - Postback chỉ tạo hoặc cập nhật Đơn ghi nhận ở trạng thái chờ. Trạng thái Đã duyệt và việc chuyển Bút toán sang khả dụng luôn phải được xác nhận lại bằng báo cáo kéo từ kênh và bằng việc Chủ hệ thống đã nhận tiền (FR-22, FR-25).
 - File đối soát tải lên (Bộ kết nối chung) lưu nguyên bản, mã băm của file và người tải; người duyệt file phải khác người tải.
+- Postback của Mạng trực tiếp (Nhà bán trực tiếp gửi tới nền tảng) theo §K.2: token bắt buộc, HMAC khuyến nghị, IP allowlist tùy chọn. Mã nhúng JavaScript là ngoại lệ: mã công khai chỉ định danh Nhà bán, không phải xác thực (PRD FR-86, FR-105). Với Mạng trực tiếp, postback tạo, hủy và sửa đơn trước Thời hạn khóa đơn; trạng thái Đã duyệt đến từ việc khóa đơn (PRD FR-108), không từ báo cáo kéo.
+
+## K. Mạng affiliate trực tiếp — gợi ý kỹ thuật (cho PRD §5.19, FR-86, FR-94 đến FR-120)
+
+*Gợi ý cho kiến trúc, theo research `market-mang-affiliate-truc-tiep-tai-viet-nam-2026-11-25`. Chỗ ghi "(suy luận)" là suy luận của research hoặc của PRD, chưa có nguồn nói thẳng. PRD chỉ nêu năng lực và hệ quả kiểm thử được. Các chi tiết dưới đây là cơ chế gợi ý; kiến trúc được chọn cách làm khác, miễn giữ đúng các hệ quả đó.*
+
+### K.1 Bộ trường postback (cho FR-103)
+
+Bộ trường dựa trên Awin [M-56], thêm trường trạng thái theo cách Impact sửa action [M-58]. Cột "Bắt buộc": ✔ là luôn bắt buộc; ◐ là bắt buộc có điều kiện, điều kiện ghi ở cột "Ý nghĩa" hoặc ngay trong ô.
+
+| Trường | Ý nghĩa | Bắt buộc | Mẫu tham chiếu |
+|---|---|---|---|
+| `brand_id` | mã Nhà bán trực tiếp | ✔ | `merchant` (Awin) |
+| `campaign_id` | mã Chiến dịch | ✔ | |
+| `click_id` | mã lượt click; bắt buộc khi không có `voucher_code` | ◐ | `cks` (Awin) |
+| `order_id` | mã đơn, duy nhất theo Nhà bán, tối đa 50 ký tự; khóa khử trùng lặp | ✔ | `ref` |
+| `items` | dòng đơn: mã Sản phẩm, số lượng, giá trị, mã dòng | ◐ bắt buộc khi Chiến dịch có quy tắc theo Ngành hàng hoặc Sản phẩm; thiếu thì cả đơn là một dòng mã "0" (PRD FR-103) | `bd[n]` |
+| `amount` | giá trị hàng ròng (Giá trị thuần) | ✔ | `amount` |
+| `currency` | ISO 4217; bản đầu chỉ nhận `VND` (PRD FR-103) | ✔ | `cr` |
+| `commission_group` | nhóm hoa hồng, ví dụ theo Ngành hàng. Chỉ tham khảo: Ngành hàng lấy từ ánh xạ mã Sản phẩm của nền tảng | tùy chọn | `parts` |
+| `voucher_code` | Mã sale hoặc mã giảm giá đã dùng | tùy chọn | `vc` |
+| `buyer_phone_hash` | mã băm số điện thoại người mua, dùng khóa bí mật do nền tảng cấp; không gửi số gốc. Dùng để phát hiện Đơn tự mua (PRD FR-116) | tùy chọn | (suy luận) |
+| `channel` | kênh last click theo ghi nhận của Nhà bán | tùy chọn, nên có; thiếu thì áp mặc định ở PRD FR-102 | `ch` [M-57] |
+| `status` | `pending`, `approved`, `cancelled`, `refunded`, `partially_refunded`. `approved` khóa đơn ngay, trừ đơn từ Mã nhúng (PRD FR-103) | ✔ | Impact [M-58] |
+| `event_time` | Thời điểm đặt đơn, hoặc thời điểm đổi trạng thái | ✔ | |
+| `sent_at` | thời điểm gửi | ✔ | |
+| `test` | cờ thử nghiệm, chỉ dùng cho Kiểm tra tích hợp | tùy chọn | `testmode` |
+| `signature` | chữ ký HMAC, khi Nhà bán bật | ◐ | (suy luận) |
+
+Khi xét ưu tiên giữa các phương thức tracking, Awin không tính lời gọi S2S đến muộn hơn 3 phút so với request phía client, và khuyên gửi trong 2 phút đầu [M-56]. Mạng trực tiếp chỉ dùng một phương thức chính cho mỗi Nhà bán, nên không cần luật ưu tiên này, nhưng plugin nên gửi ngay khi đơn được tạo (suy luận).
+
+### K.2 Cơ chế xác thực (cho FR-86, FR-103, NFR-17)
+
+- **Token bí mật theo Nhà bán**, bắt buộc. Chỉ nhận qua header, không nhận trên URL, để token không lộ qua log. Thiếu hoặc sai token, hoặc token không khớp `brand_id` của postback, thì từ chối [M-63][M-64][M-68].
+- **HMAC-SHA256**, khuyến nghị, trên toàn bộ phần thân postback đã chuẩn hóa, gồm cả `status`, `channel`, `event_time`, `voucher_code`, `items` và `campaign_id`. Từ chối khi `sent_at` lệch quá 15 phút (PRD NFR-17) (suy luận). Tiền lệ gần nhất: Admitad ký HMAC-SHA1 ở bước revision [M-69]; Haravan và KiotViet ký HMAC-SHA256 cho webhook [M-23][M-46]. Chưa thấy mạng nào ký HMAC trên postback.
+- **IP allowlist**, tùy chọn theo Nhà bán, mặc định tắt. Nhà bán có IP động thì dùng token [M-63][M-65].
+- **Mã nhúng JavaScript:** Mã nhúng chạy trên trình duyệt người mua, nên mã của nó là công khai. Mã này chỉ định danh Nhà bán, không dùng để xác thực. Điểm nhận đơn của Mã nhúng: mỗi `click_id` tạo tối đa một đơn; giới hạn tần suất theo `click_id` và IP; đơn không tự duyệt và chỉ khóa khi Nhà bán xác nhận (PRD FR-105, quyết định B5 ngày 2026-11-26).
+- Phần xác thực chạy đồng bộ trước khi trả phản hồi; phần nghiệp vụ chạy sau (PRD NFR-17).
+- **API gửi lô đơn:** khóa API hoặc HTTP Basic Auth, như Impact và Partnerize [M-62][M-67].
+- **Webhook của nền tảng web** (plugin nhận): xác minh `X-Haravan-Hmacsha256` của Haravan [M-23], chữ ký băm bằng secret của WooCommerce [M-35], `X-Hub-Signature` của KiotViet [M-46]. Sapo: không thấy chữ ký, nên gọi lại Order API để đối chiếu trước khi gửi postback [M-30][M-31] (suy luận).
+- Plugin phản hồi webhook dưới 5 giây và theo dõi trạng thái đăng ký webhook. Haravan gửi lại 19 lần trong 48 giờ rồi xóa đăng ký [M-23].
+- Khóa đổi được (xoay khóa); sau khi đổi, khóa cũ còn hiệu lực 24 giờ (PRD FR-98).
+
+### K.3 Điểm nhận click và cách lưu `click_id` (cho FR-102)
+
+- Điểm nhận click chuyển hướng 302, gắn `click_id` vào một tham số có tên riêng. Không dùng tên phổ biến như `gclid` hay `fbclid`, vì Safari đang gỡ các tham số theo dõi phổ biến [M-54] (suy luận).
+- Cookie lưu `click_id` do máy chủ của Nhà bán, hoặc plugin chạy phía máy chủ, đặt qua header HTTP, có cờ HttpOnly và Secure [M-56]. Không đặt bằng JavaScript, vì Safari ITP xóa cookie do script đặt sau 7 ngày không tương tác, và chỉ giữ 24 giờ khi URL có click ID [M-53]. Không dùng CNAME trỏ về IP của nền tảng, vì sẽ bị giới hạn 7 ngày [M-53].
+- Nhà bán lưu thêm cookie first-party `source` ghi nguồn last click, để gửi `channel` [M-57].
+- Hạn cookie đặt bằng cookie window của Chiến dịch. Nền tảng vẫn tự kiểm cookie window phía máy chủ khi nhận đơn, bằng thời điểm click lưu theo `click_id` (PRD FR-102).
+- Điểm nhận click đọc phiên đăng nhập của web cho Thành viên, nếu có, để phát hiện Sale tự bấm Link sale của mình (PRD FR-116) (suy luận).
+
+| Nền tảng | Đặt cookie | Ghi `click_id` vào đơn | Dự phòng | Nguồn |
+|---|---|---|---|---|
+| WooCommerce | plugin PHP đặt cookie qua header | `meta_data` của Order | — | [M-36][M-56] |
+| Haravan | ứng dụng OAuth; cách đặt cookie phía máy chủ chưa rõ, ScriptTag chỉ có `display_scope: all` | `note_attributes` | tách từ `landing_site` hoặc `landing_site_ref` (chưa kiểm chứng giữ được qua nhiều phiên) | [M-24][M-25] |
+| Sapo | như Haravan; ScriptTag chỉ có `onload` trên storefront | `note_attributes` | tách từ `landing_site` (chưa kiểm chứng) | [M-31][M-32] |
+| Shopify | web pixel chạy trong sandbox; chưa rõ đọc được cookie không | `attributes` trong sự kiện `checkout_completed` | `customer_visit` thay cho `landing_site` (độ tin cậy thấp) | [M-38][M-42][M-43] |
+| KiotViet | không áp dụng (POS) | chỉ thấy `description`, `saleChannelId` | tải file hoặc xác nhận trong Cổng Nhà bán | [M-46] |
+| Nhanh.vn | ? | ? | Postback S2S từ hệ thống của Nhà bán, hoặc tải file | [M-44][M-45] |
+| Mã nhúng JavaScript | cookie do script đặt (bị ITP giới hạn) | gửi từ trang cảm ơn | — | [M-53] |
+
+Câu hỏi còn mở về Haravan, Sapo, Shopify nằm ở PRD §13 Q33, Q34. Cho tới khi có kết quả thử nghiệm kỹ thuật (spike), cookie window thực tế của ứng dụng Haravan, Sapo và Shopify trên Safari có thể chỉ còn 24 giờ hoặc 7 ngày [M-53]. Cổng Nhà bán và Cổng Sale hiển thị cookie window thực tế của từng Bộ kết nối (PRD FR-102, FR-104).
+
+### K.4 Nền tảng web × khả năng tích hợp (cho FR-104; theo research Sản phẩm 2)
+
+| Nền tảng | Kho app | Webhook đơn, hoàn tiền | API đơn | Chèn script ở checkout | Thuộc tính đơn tùy chỉnh | Công sức ước tính (suy luận) | Thị phần |
+|---|---|---|---|---|---|---|---|
+| Haravan | Có partner portal, có dấu hiệu duyệt app; chưa rõ điều kiện và phí [M-27] | Có, ký HMAC-SHA256; topic đơn và hoàn tiền không công khai [M-23] | Có; `financial_status` refunded, mảng `refunds` [M-24] | ? ScriptTag chỉ có `all` [M-25] | `note_attributes`, `landing_site_ref` [M-24] | Trung bình: app OAuth, xác minh HMAC, chờ duyệt app | 10,62% [M-50] hoặc 14,1% [M-51]; khoảng 33,8 nghìn site, 85% ở VN [M-29] |
+| Sapo Web | Có Sapo App [M-30]; có ứng dụng riêng [M-33] | `orders/*` và `refunds/create`; không thấy HMAC [M-30] | Có [M-31] | ? ScriptTag `onload` trên storefront [M-32] | `note_attributes`, `landing_site`; không có `landing_site_ref` [M-31] | Trung bình: thêm bước đối chiếu qua API vì không thấy chữ ký | 11,86% [M-50] |
+| WooCommerce | Thư mục plugin wordpress.org [M-21] | `order.created`, `order.updated`, `order.deleted`, `order.restored`, có băm secret; không thấy topic hoàn tiền riêng [M-35][M-37] | REST v3 [M-36] | ? (hook PHP chưa kiểm chứng) | `meta_data` [M-36] | Thấp đến trung bình: plugin PHP, máy chủ tự đặt cookie | 58,9% [M-50] hoặc 74,2% [M-51] |
+| Shopify | ? | ? | GraphQL Admin; REST là legacy [M-41] | Không có script ở trang Thank you [M-39]; thay bằng web pixel `checkout_completed` [M-38][M-42] | `attributes` trong pixel [M-42] | Cao: web pixel extension, GraphQL, duyệt app | 3,70% [M-50] |
+| KiotViet (Retail) | API trả phí [M-48] | `order.update`, ký HMAC; bản F&B không có webhook đơn [M-46][M-47] | Có [M-46] | Không áp dụng (POS) | chỉ thấy `description`, `saleChannelId` [M-46] | Trung bình; khó gắn `click_id`, nên dùng file hoặc Cổng Nhà bán | ? |
+| Nhanh.vn | ? | Chỉ cho đơn do hệ thống ngoài đẩy vào [M-44] | Open API v3 [M-45] | ? | ? | Cao, hoặc không khả thi qua webhook | ? |
+
+Hai nguồn thị phần đều chỉ đọc được qua đoạn trích tìm kiếm, độ tin cậy thấp [M-50][M-51].
+
+### K.5 Thứ tự plugin (cho FR-104)
+
+1. **Đợt 1: WooCommerce và Haravan.** WooCommerce có thị phần lớn nhất theo cả hai nguồn, và plugin PHP tự đặt được cookie phía máy chủ. Haravan có webhook ký HMAC và trường `note_attributes`, `landing_site_ref` [M-23][M-24][M-50][M-51].
+2. **Đợt 2: Sapo.** Tương tự Haravan nhưng không thấy chữ ký webhook, nên cần thêm bước đối chiếu qua API [M-30][M-31].
+3. **Đợt 3: Shopify.** Thị phần nhỏ ở VN, công sức cao: web pixel, GraphQL, duyệt app [M-39][M-41][M-42].
+4. **Không làm plugin:** Nhanh.vn, KiotViet. Dùng Postback S2S hoặc tải file [M-44][M-46].
+
+Độ tin cậy của thứ tự này: thấp đến trung bình (research K5). Xem lại theo PRD §13 Q37.
+
+### K.6 Mốc phí quốc tế và biểu phí khởi điểm (cho FR-94)
+
+| Mạng | Cách thu phí nhãn hàng | Hình thức thanh toán | Nguồn |
+|---|---|---|---|
+| Awin | £99/tháng + 3,5% mỗi giao dịch, hoặc £199 + 2,5%; Mỹ $99 hoặc $199; có ví dụ 20% trên hoa hồng | Trả trước với tài khoản từ ShareASale: mỗi lần nạp sinh một hóa đơn; phí lập hóa đơn tháng | [M-9][M-10][M-11] |
+| Impact | Starter $30/tháng + 2,5%; Essentials $500/tháng; triển khai $250/giờ; hợp đồng 12 tháng | Thẻ, ACH; Net 30 cho tài khoản được duyệt | [M-12] |
+| Refersion | $39 + 3%, hoặc $199 + 2% | Thuê bao | [M-14] |
+| Tapfiliate | $89–179/tháng, không lấy %; tính thêm khi vượt hạn mức | Thuê bao | [M-13] |
+| Everflow | Báo giá riêng, cam kết 6 tháng | ? | [M-15] |
+| Admitad | ? | Trả trước bằng số dư chương trình; thiếu số dư thì hoa hồng publisher ở "Awaiting advertiser payment" | [M-16] |
+| Involve Asia | Phí kích hoạt + thuê bao tháng; năm 2018 có thêm % giao dịch | ? | [M-6][M-7] |
+| AccessTrade, MasOffer, Ecomobi (VN) | Không công khai | Không công khai | [M-1][M-4][M-19] |
+
+Cách các mạng ở VN trả tiền cho publisher: AccessTrade trả ngày 18 và 25, ngưỡng 200.000đ, cần CCCD, MST và hợp đồng điện tử [M-1]; MasOffer trả ngày 20–25 [M-4]. Không thấy phí rút tiền ở trang chính thức [M-1][M-4].
+
+**Biểu phí khởi điểm** (suy luận của research, PRD gắn `[ASSUMPTION]`): Phí dịch vụ 3% GMV, nằm giữa mức 2–3,5% của Awin, Impact, Refersion, hoặc 20% Hoa hồng gốc theo ví dụ của Awin; thuê bao 0đ cho gói khởi điểm, gói tăng trưởng có thuê bao để đổi lấy % thấp hơn; phí mở tài khoản 0đ cho tự phục vụ, tích hợp riêng tính theo giờ; Phí phía Sale 0đ; ngưỡng chi trả của Sale 200.000đ [M-9][M-11][M-12][M-14][M-1][M-5].
+
+### K.7 Bộ quy tắc gian lận khởi điểm (cho FR-116; theo research Sản phẩm 5)
+
+| Kiểu gian lận | Tín hiệu | Biện pháp | Trong PRD | Nguồn |
+|---|---|---|---|---|
+| Coupon poaching (chèn click ngay trước checkout) | CTC (thời gian từ click tới chuyển đổi) dưới 5 giây; mức nền của TMĐT là 10–30 phút | Ngưỡng CTC tối thiểu để gắn cờ | FR-116 | [M-75] |
+| Bot, chuyển đổi tự động | CTC dưới 15 giây; có chuyển đổi mà thiếu sự kiện phễu | CTC tối thiểu 15 giây (điểm rủi ro); so phễu theo Sale | FR-116 (CTC) | [M-75][M-76] |
+| Click stuffing, cookie stuffing | Trên 30% chuyển đổi đến sau 24 giờ kể từ click | Cảnh báo tỉ lệ đơn trễ | FR-116 | [M-75][M-76] |
+| Proxy, IP ẩn danh | Tỉ lệ click gắn cờ proxy cao; có dương tính giả | Gắn cờ 1–2 tuần rồi mới chặn | FR-116 | [M-75] |
+| Đơn ảo, tăng đột biến | CVR (tỉ lệ chuyển đổi) vượt chuẩn kênh: mạng xã hội 1–3%, coupon 5–15%, email 10–25% | Cảnh báo CVR theo loại kênh; PRD lấy cận trên làm ngưỡng | FR-116 | [M-75] |
+| Tự mua, tỉ lệ hoàn và hủy cao | Hoàn tiền dồn vào vài Sale, nhất là sau khuyến mãi | Rà hằng tuần; Thời hạn khóa đơn dài hơn thời hạn trả hàng | FR-116, FR-108 | [M-75][M-60] |
+| Đơn tự mua (Sale mua để lấy hoa hồng, không hủy) | Click từ phiên đăng nhập của chính Sale; mã băm số điện thoại người mua trùng số của Sale; người mua cùng Tài khoản nhận tiền với Sale | Đơn tính như Thành viên mua qua app, không tính Hoa hồng sale (quyết định B3 ngày 2026-11-26) | FR-112, FR-116 | (suy luận) |
+| Thông đồng Sale với Nhà bán (Mạng trực tiếp hoặc link sàn) | Đơn do Sale và Nhà bán hoặc Shop phối hợp tạo | Cấm trong Điều khoản Sale; đơn không hợp lệ bị hủy, hoặc Hoa hồng sale bị đảo | FR-100, FR-112 | [M-106] |
+| Nhiều tài khoản một người | Nhiều tài khoản trên một thiết bị | Research: một danh tính eKYC một tài khoản. PRD: chống trùng số điện thoại và Tài khoản nhận tiền, vì chưa có eKYC | FR-70, FR-116 | [M-110][M-82] |
+| Postback giả mạo | Postback từ IP lạ hoặc thiếu token | Token, IP allowlist, HMAC | FR-103 | [M-63][M-64][M-65][M-69] |
+| Đơn giả gửi từ trình duyệt qua Mã nhúng | Sale tự bấm Link sale để lấy `click_id`, rồi gửi đơn bịa tới điểm nhận đơn; mã của Mã nhúng là công khai | Đơn từ Mã nhúng không tự duyệt, chỉ khóa khi Nhà bán xác nhận, quá 90 ngày thì tự hủy (quyết định B5 ngày 2026-11-26); một đơn mỗi `click_id`; giới hạn tần suất theo IP; cờ khi Giá trị thuần lệch datafeed | FR-105, FR-108, FR-116 | (suy luận) |
+| Nhà bán khai thiếu hoặc khai sai đơn | Tỉ lệ `channel` mạng khác cao; `event_time` sớm hơn postback đầu tiên quá 48 giờ; tỉ lệ đơn trên click thấp; hủy "trả hàng" cao; `commission_group` lệch ánh xạ | Quy tắc phía Nhà bán, Quản lý Nhà bán trực tiếp rà (PRD R-32) | FR-102, FR-103, FR-116 | (suy luận) |
+| Extension trình duyệt cướp attribution | Chưa có tín hiệu cụ thể | Bắt khai báo extension; trạng thái "Soft Click" | Điều khoản Sale buộc khai báo (FR-100); chưa có biện pháp kỹ thuật (R-28) | [M-72] |
+| Brand bidding, typosquatting, rò mã | Không có nguồn | Cấm trong Điều khoản Sale và giới hạn nguồn traffic của Chiến dịch (suy luận); cảnh báo khi đơn theo một Mã sale tăng đột biến | FR-99, FR-100, FR-116 | ? |
+
+Các trang của Everflow nêu ngưỡng CTC không thống nhất (5 giây và 15 giây); mọi ngưỡng đều do nhà cung cấp tự nêu [M-75][M-76]. PRD đã dùng tín hiệu mã băm số điện thoại người mua trong postback cho quy tắc tự mua (PRD FR-116, §K.1) (suy luận).
+
+### K.8 Thời hạn khóa đơn: mốc tham chiếu (cho FR-108)
+
+- Awin gọi là AVP: quá hạn mà nhãn hàng chưa xử lý thì đơn tự duyệt; Awin khuyên AVP = thời hạn trả hàng + 7 ngày [M-60]. Trần AVP mâu thuẫn: 67 ngày ở gói Access [M-60], 60 ngày ở một bài khác [M-61].
+- Impact chỉ cho sửa hoặc đảo action trước ngày khóa (locking date); sau đó bù bằng giao dịch make-good [M-58]. Khóa tối đa 90 ngày, theo số ngày hoặc theo tháng [M-59].
+- Chiến dịch lớn ở VN đối soát mất 2–3 tháng [M-1], sát trần 90 ngày (suy luận).
+
+### K.9 Tài khoản trả trước, hóa đơn và ghi sổ (cho FR-109 đến FR-111, FR-117 đến FR-120)
+
+- **Mẫu đã chọn: Admitad** (quyết định B2, ngày 2026-11-26). Nhãn hàng trả tiền cho mạng; hoa hồng publisher chờ nhãn hàng trả [M-16]. Nền tảng chỉ ghi doanh thu và xuất hóa đơn GTGT trên Doanh thu của nền tảng (PRD FR-95). Hoa hồng sale ghi vào Phải trả Sale, không qua doanh thu. Research khuyên mẫu Awin, tức ghi doanh thu trên tổng tiền rồi tự chi Sale [M-11], vì mẫu Admitad gần với định nghĩa thu hộ, chi hộ hơn [M-87] (suy luận, chưa có nguồn pháp lý xác nhận). Anh chấp nhận rủi ro này (PRD R-26).
+- VietQR: nội dung chuyển khoản chứa Mã nạp, hoặc mã hóa đơn với Hợp đồng đối soát. Khớp qua sao kê đã duyệt của tài khoản nhận tiền nạp (PRD FR-117), cùng cách với §F.
+- Bút toán gợi ý ở Sổ cái Chủ hệ thống (kế toán xác nhận cách hạch toán, nhất là phần chia cho Thành viên của đơn không có Sale):
+  - nạp tiền đã khớp: Nợ Tiền gửi ngân hàng / Có Tiền trả trước của Nhà bán trực tiếp (còn dùng được). Tiền chưa khớp hoặc chờ hoàn trả: Có Tiền chưa xác định;
+  - đơn mới: chuyển từ phần còn dùng được sang phần tạm giữ, gồm cả thuế GTGT tạm tính; phần thiếu ghi Nợ Phải thu Nhà bán trực tiếp (dự tính). Đồng thời ghi Có Phải trả Sale (chờ duyệt) hoặc Phải trả Thành viên (chờ duyệt), đối ứng với Bút toán chờ duyệt của đơn;
+  - đơn Đã duyệt: Nợ Tiền trả trước (tạm giữ) hoặc Phải thu Nhà bán trực tiếp / Có Phải trả Sale (sang *Chờ nhãn hàng thanh toán* hoặc khả dụng), Có Phải trả Thành viên, Có Doanh thu Phí, Có Doanh thu giữ lại, Có Thuế GTGT đầu ra phải nộp;
+  - đơn bị hủy: chuyển từ phần tạm giữ về phần còn dùng được; đảo Phải trả Sale hoặc Phải trả Thành viên (chờ duyệt);
+  - Hợp đồng đối soát: Nợ Phải thu Nhà bán trực tiếp / Có Phải trả Sale, Có Phải trả Thành viên, Có Doanh thu Phí, Có Doanh thu giữ lại, Có Thuế GTGT đầu ra phải nộp. Khi Nhà bán thanh toán: Nợ Tiền gửi ngân hàng / Có Phải thu Nhà bán trực tiếp; phần trả thừa: Có Tiền Nhà bán trả thừa;
+  - Phí không gắn đơn: Nợ Tiền trả trước (còn dùng được) hoặc Phải thu Nhà bán trực tiếp / Có Doanh thu Phí, Có Thuế GTGT đầu ra phải nộp;
+  - hoàn cho Nhà bán (PRD FR-118): Nợ Tiền trả trước, Phải trả Nhà bán trực tiếp, Tiền Nhà bán trả thừa hoặc Tiền chưa xác định / Có Tiền gửi ngân hàng;
+  - chi Hoa hồng sale: Nợ Phải trả Sale (đang khóa chi) / Có Tiền gửi ngân hàng.
+- Mỗi bút toán có khóa chống ghi trùng (idempotency key) theo cặp (đơn, phiên bản sự kiện), vì một đơn có thể bị sửa giá trị nhiều lần (PRD FR-109).
+- Hóa đơn: hóa đơn GTGT chỉ trên Doanh thu của nền tảng, không trên Hoa hồng sale. Mỗi lần nạp có chứng từ nạp tiền, không phải hóa đơn GTGT. Hóa đơn GTGT của Tài khoản trả trước xuất theo bảng kê tháng `[ASSUMPTION]` (PRD FR-111). Thời điểm xuất và thuế suất chờ kế toán (PRD §13 Q31).
+- Hoàn Số dư trả trước không cần hóa đơn điều chỉnh. Giao dịch bù trừ hoàn Phí đã xuất hóa đơn thì có hóa đơn điều chỉnh giảm (PRD FR-111).
+- Khóa kỳ hằng tháng; điều chỉnh của kỳ cũ ghi vào kỳ hiện tại (PRD NFR-4).
+- Với Chương trình sàn khai "kênh trả thẳng cho Sale" (MCN), Shopee tự đối soát và trả cho đơn vị thứ cấp theo bản diễn giải điều khoản [M-110]; nền tảng chỉ cấp Link sale và báo cáo.

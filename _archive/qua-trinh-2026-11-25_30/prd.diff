@@ -1,0 +1,1111 @@
+diff --git a/_bmad-output/planning-artifacts/prds/prd-Affiliate-2026-11-17/prd.md b/_bmad-output/planning-artifacts/prds/prd-Affiliate-2026-11-17/prd.md
+index 74fe2bd..770089f 100644
+--- a/_bmad-output/planning-artifacts/prds/prd-Affiliate-2026-11-17/prd.md
++++ b/_bmad-output/planning-artifacts/prds/prd-Affiliate-2026-11-17/prd.md
+@@ -2,5 +2,5 @@
+ title: Nền tảng Săn Deal, So sánh giá & Hoàn tiền Affiliate
+-status: final
++status: draft
+ created: 2026-11-17
+-updated: 2026-11-18
++updated: 2026-11-26
+ ---
+@@ -20,4 +20,8 @@ Mọi thuật ngữ nghiệp vụ được định nghĩa một lần ở §3 Th
+ - [research domain](../../research/domain-khung-mo-rong-hoan-tien-affiliate-da-lin-2026-11-18/research.md): khung mở rộng ra mọi Lĩnh vực, ngày 2026-11-18. Tham chiếu tới tài liệu này ghi dạng `[D-n]`.
++- [research mạng affiliate trực tiếp](../../research/market-mang-affiliate-truc-tiep-tai-viet-nam-2026-11-25/research.md): thị trường, tích hợp nền tảng web, tracking, pháp lý và thuế của Mạng trực tiếp, ngày 2026-11-25. Tham chiếu tới tài liệu này ghi dạng `[M-n]`.
+ 
+-Các số tham chiếu nguồn dạng `[n]` trong tài liệu này trỏ tới phụ lục nguồn của research.md.
++Quy ước trích nguồn:
++- `[n]` trỏ tới phụ lục nguồn của research.md (research kỹ thuật).
++- `[D-n]` trỏ tới phụ lục nguồn của research domain.
++- `[M-n]` trỏ tới phụ lục nguồn của research mạng affiliate trực tiếp.
+ 
+@@ -29,3 +33,3 @@ Người mua ở Việt Nam đang chọn giữa nhiều nơi bán: Shopee, TikTo
+ 
+-Nền tảng trả lại cho người mua một phần hoa hồng đó và giúp họ chọn đúng nơi mua, qua bốn trụ cột:
++Nền tảng trả lại cho người mua một phần hoa hồng đó và giúp họ chọn đúng nơi mua, qua năm trụ cột:
+ - **Dán link, nhận hoàn tiền:** dán link sản phẩm, biết ngay mua qua link này được hoàn bao nhiêu.
+@@ -34,8 +38,9 @@ Nền tảng trả lại cho người mua một phần hoa hồng đó và giúp
+ - **Social Publisher:** Biên tập viên được gợi ý Sản phẩm xu hướng trong ngành mình phụ trách, viết review với AI hỗ trợ, rồi đăng lên Fan Page và Instagram sau khi được duyệt, để kéo người mua từ mạng xã hội về.
++- **Mạng affiliate trực tiếp:** Nhà bán có website riêng mà chưa có chương trình affiliate đăng ký thẳng với nền tảng. Sale lấy link để bán hàng và nhận hoa hồng, còn Sản phẩm của Nhà bán đó hiện trong app để người mua được hoàn tiền (§5.19).
+ 
+-Lúc ra mắt, nền tảng bắt đầu với TMĐT: Shopee, TikTok Shop và Lazada (§9.1). Nhưng nền tảng **không gắn cứng vào lĩnh vực nào**. Lĩnh vực, Nhà bán và Chương trình đều là dữ liệu khai báo trong CMS. Khi một ngành mới có chương trình affiliate, đội vận hành khai báo ngành đó rồi nối với hệ thống của Nhà bán qua một Bộ kết nối là đưa lên được. Nếu Nhà bán đi qua một Mạng affiliate đã có Bộ kết nối, việc này không cần phát hành phiên bản mới (§5.16, NFR-11). Cả bốn trụ cột áp dụng cho mọi Lĩnh vực, trong phạm vi Năng lực Nhà bán cho phép.
++Lúc ra mắt, nền tảng bắt đầu với TMĐT: Shopee, TikTok Shop và Lazada (§9.1). Nhưng nền tảng **không gắn cứng vào lĩnh vực nào**. Lĩnh vực, Nhà bán và Chương trình đều là dữ liệu khai báo trong CMS. Khi một ngành mới có chương trình affiliate, đội vận hành khai báo ngành đó rồi nối với hệ thống của Nhà bán qua một Bộ kết nối là đưa lên được. Nếu Nhà bán đi qua một Mạng affiliate đã có Bộ kết nối, việc này không cần phát hành phiên bản mới (§5.16, NFR-11). Cả năm trụ cột áp dụng cho mọi Lĩnh vực, trong phạm vi Năng lực Nhà bán cho phép.
+ 
+-Doanh thu đến từ hoa hồng affiliate mà Chủ hệ thống nhận được qua các tài khoản affiliate của mình. Một phần hoa hồng, xác định theo Chính sách có hiệu lực, được ghi vào Sổ hoàn tiền của Thành viên. Chủ hệ thống chuyển khoản trực tiếp số tiền đó tới Tài khoản nhận tiền của Thành viên, hằng tháng theo Kỳ chi trả. Nền tảng **không phải ví điện tử**: Thành viên không nạp tiền, không chuyển tiền cho nhau, không thanh toán qua nền tảng.
++Doanh thu đến từ hoa hồng affiliate mà Chủ hệ thống nhận được qua các tài khoản affiliate của mình, và từ Phí của Mạng trực tiếp (FR-94). Một phần hoa hồng, xác định theo Chính sách có hiệu lực, được ghi vào Sổ hoàn tiền của Thành viên. Chủ hệ thống chuyển khoản trực tiếp số tiền đó tới Tài khoản nhận tiền của Thành viên, hằng tháng theo Kỳ chi trả. Nền tảng **không phải ví điện tử**: Thành viên không nạp tiền, không chuyển tiền cho nhau, không thanh toán qua nền tảng. Tài khoản trả trước của Nhà bán trực tiếp là phí dịch vụ trả trước cho chính nền tảng, không rút và không chuyển được (FR-109).
+ 
+-Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều người. Có CMS đa vai trò cho nội dung, deal, bài mạng xã hội, đối soát và chi trả. Có Dịch vụ chính sách riêng để thay đổi tỉ lệ hoàn tiền và thưởng giới thiệu theo từng kỳ mà không phải sửa code. Mọi thao tác chạm tới tiền hoặc nội dung công khai đều cần người duyệt và được ghi vào Nhật ký kiểm toán.
++Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều người. Có CMS đa vai trò cho nội dung, deal, bài mạng xã hội, đối soát và chi trả. Có Dịch vụ chính sách riêng để thay đổi tỉ lệ hoàn tiền, thưởng giới thiệu, Phí và quy tắc thuế theo từng kỳ mà không phải sửa code. Mọi thao tác chạm tới tiền hoặc nội dung công khai đều cần người duyệt và được ghi vào Nhật ký kiểm toán.
+ 
+@@ -55,2 +60,7 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+   - Tôi muốn được thưởng khi rủ bạn bè dùng nền tảng, theo luật rõ ràng tôi đọc được.
++- **Nhà bán trực tiếp (shop có website riêng):**
++  - Tôi muốn có Sale bán hàng cho mình và chỉ trả tiền khi có đơn thật, mà không phải tự xây hệ thống affiliate.
++  - Tôi muốn biết mỗi đơn tốn bao nhiêu, chọn trả trước hay trả theo tháng, và có hóa đơn.
++- **Sale:**
++  - Tôi muốn lấy link Sản phẩm để bán, thấy đơn của mình, và biết chắc mỗi đơn tôi nhận bao nhiêu, ngày nào được chi.
+ - **Đội vận hành (Chủ hệ thống và các vai trò CMS):**
+@@ -62,5 +72,5 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ 
+-- Người bán hoặc Shop trên sàn muốn đăng sản phẩm lên nền tảng. Nền tảng không có cổng cho người bán.
++- Shop trên Sàn TMĐT muốn đăng sản phẩm lên nền tảng. Cổng Nhà bán chỉ dành cho Nhà bán trực tiếp có website riêng (§5.19).
+ - Người muốn dùng nền tảng như ví hoặc kênh thanh toán: nạp tiền, chuyển tiền cho người khác, thanh toán đơn.
+-- Affiliate/KOL bên ngoài muốn tạo link affiliate **dưới tài khoản của chính họ**. Mọi link đều mang mã tracking của Chủ hệ thống.
++- Affiliate/KOL bên ngoài muốn tạo link affiliate **dưới tài khoản của chính họ**. Mọi link đều mang mã tracking của Chủ hệ thống. Sale lấy Link sale dưới Mạng trực tiếp của nền tảng (§5.19), không dưới tài khoản riêng.
+ - Người mua ngoài Việt Nam, hoặc mua ở Nhà bán chưa được cấu hình trên nền tảng.
+@@ -160,2 +170,24 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ 
++- **UJ-9. Chị Mai mở Mạng trực tiếp cho shop trà trên Haravan.**
++  - **Bối cảnh:** chị Mai bán trà trên website riêng chạy Haravan, chưa có chương trình affiliate.
++  - **Phụ thuộc:** ứng dụng Haravan của nền tảng đã phát hành (FR-104, §9.3 ĐK-15).
++  - **Diễn biến:**
++    - Chị Mai đăng ký Cổng Nhà bán, khai website, giấy đăng ký kinh doanh và Ngành hàng. Quản lý Nhà bán trực tiếp sàng lọc, rồi Owner duyệt mở (FR-97).
++    - Chị cài ứng dụng của nền tảng trên Haravan và chạy Kiểm tra tích hợp: click thử, đơn thử, hủy đơn thử. Mọi bước đều đạt (FR-107).
++    - Chị tạo Chiến dịch: hoa hồng 10% Giá trị thuần, cookie window 30 ngày, thời hạn trả hàng 7 ngày nên Thời hạn khóa đơn là 14 ngày, bật tự duyệt (FR-99, FR-108).
++    - Chị chọn Tài khoản trả trước và quét VietQR nạp 5.000.000đ. Số dư trả trước cập nhật khi khoản nạp được khớp theo Mã nạp, và Cổng Nhà bán có hóa đơn của lần nạp (FR-109, FR-111).
++  - **Cao trào:** một đơn 500.000đ đến qua Link sale. Cổng Nhà bán hiện "Tổng chi phí đơn này: 60.000đ = hoa hồng 50.000đ + phí dịch vụ 10.000đ". Số tiền này được tạm giữ (FR-95, FR-109).
++  - **Kết thúc:** hết 14 ngày không có hủy, đơn tự duyệt, và 60.000đ được trừ khỏi Số dư trả trước.
++  - **Ngoại lệ:** Số dư trả trước xuống dưới ngưỡng cảnh báo, chị Mai nhận cảnh báo. Chị chưa nạp thêm, số dư còn dùng được về 0, và Chiến dịch tự dừng. Link sale vẫn đưa người mua tới shop, nhưng click mới không được tính hoa hồng cho tới khi chị nạp tiền (FR-99, FR-109).
++
++- **UJ-10. Vy làm Sale cho shop trà của chị Mai.**
++  - **Bối cảnh:** Vy đã là Thành viên, có kênh TikTok review đồ uống.
++  - **Diễn biến:**
++    - Vy bấm "Đăng ký làm Sale" và khai Hồ sơ Sale: họ tên, kênh bán hàng là kênh TikTok, loại Sale cá nhân, Tài khoản nhận tiền dùng lại tài khoản đã khai. Vy đồng ý Điều khoản Sale (FR-100).
++    - Trong Cổng Sale, Vy chọn một hộp trà 500.000đ và thấy "Bạn nhận 50.000đ mỗi đơn". Vy lấy Link sale và gắn vào video (FR-101).
++    - Người xem bấm link, đi qua Điểm nhận click tới website của shop, rồi đặt hàng (FR-102).
++  - **Cao trào:** Vy thấy đơn mới trong Cổng Sale ở trạng thái chờ duyệt, kèm ngày khóa đơn (FR-101, FR-113).
++  - **Kết thúc:** đơn tự duyệt và được trừ vào Số dư trả trước của shop, nên Hoa hồng sale của Vy khả dụng ngay. Tới thời điểm chốt của Kỳ chi trả, Sổ hoa hồng sale của Vy có 260.000đ Số dư khả dụng, từ ngưỡng 200.000đ trở lên, nên hệ thống tự tạo Yêu cầu chi trả (FR-28, FR-113).
++  - **Ngoại lệ:** nếu shop dùng Hợp đồng đối soát và chưa trả hóa đơn tháng, Hoa hồng sale của Vy hiện *Chờ nhãn hàng thanh toán* và chưa vào Kỳ chi trả nào (FR-110, FR-113).
++
+ ## 3. Thuật ngữ
+@@ -169,6 +201,6 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ - **Nhà bán** — doanh nghiệp bán Sản phẩm mà nền tảng có kênh affiliate để hoàn tiền. Mỗi Nhà bán thuộc một hoặc nhiều Lĩnh vực và có một hoặc nhiều Chương trình. Ví dụ: Shopee (TMĐT), Agoda (Du lịch), một nền tảng e-learning (Giáo dục). Nhà bán được thêm bằng cấu hình (FR-80).
+-- **Chương trình** — một Nhà bán đi qua một kênh affiliate cụ thể. Ví dụ: Trip.com trực tiếp và Trip.com qua Awin là hai Chương trình. Mỗi Chương trình có điều khoản, Quyền hoàn tiền, quy tắc hoa hồng, cookie, thời gian duyệt và Năng lực riêng, và trỏ tới đúng một Bộ kết nối (FR-85). Mọi cấu hình gắn với kênh affiliate (quy tắc hoa hồng, Trần hoa hồng, ánh xạ trạng thái, Tỉ giá quy đổi, thời hạn thu hồi) nằm ở Chương trình.
+-- **kênh affiliate** — Mạng affiliate, hoặc chương trình affiliate trực tiếp của một Nhà bán, nơi Chủ hệ thống có tài khoản publisher và nhận Hoa hồng. kênh affiliate không mang cấu hình riêng; mọi cấu hình nằm ở Chương trình.
++- **Chương trình** — một Nhà bán đi qua một kênh affiliate cụ thể. Ví dụ: Trip.com trực tiếp và Trip.com qua Awin là hai Chương trình. Chương trình của Nhà bán trực tiếp thuộc Mạng trực tiếp và có thêm Chiến dịch (FR-99). Mỗi Chương trình có điều khoản, Quyền hoàn tiền, quy tắc hoa hồng, cookie, thời gian duyệt và Năng lực riêng, và trỏ tới đúng một Bộ kết nối (FR-85). Mọi cấu hình gắn với kênh affiliate (quy tắc hoa hồng, Trần hoa hồng, ánh xạ trạng thái, Tỉ giá quy đổi, thời hạn thu hồi) nằm ở Chương trình.
++- **kênh affiliate** — Mạng affiliate, hoặc chương trình affiliate trực tiếp của một Nhà bán, nơi Chủ hệ thống có tài khoản publisher và nhận Hoa hồng. Mạng trực tiếp cũng là một kênh affiliate; ở đó chính Chủ hệ thống vận hành mạng (§5.19). kênh affiliate không mang cấu hình riêng; mọi cấu hình nằm ở Chương trình.
+ - **Quyền hoàn tiền** — trạng thái của một Chương trình về việc được chia Hoa hồng cho người mua: *Cho phép* hoặc *Cấm*, kèm bằng chứng nếu có. Chương trình mới tạo mặc định *Cho phép*: đăng ký được làm affiliate của Chương trình là bật được hoàn tiền, không cần văn bản cho phép cashback. Admin vận hành đặt *Cấm* khi điều khoản của Chương trình cấm rõ. Chỉ *Cho phép* mới bật hoàn tiền (FR-85).
+-- **Bộ kết nối** — phần tích hợp với hệ thống của một kênh affiliate hoặc Nhà bán, theo giao diện chuẩn (FR-86). Có ba loại: Bộ kết nối Mạng affiliate (dùng chung cho mọi Nhà bán trên mạng đó), Bộ kết nối riêng của Nhà bán, và Bộ kết nối chung (chỉ cấu hình, không cần code).
++- **Bộ kết nối** — phần tích hợp với hệ thống của một kênh affiliate hoặc Nhà bán, theo giao diện chuẩn (FR-86). Có ba loại: Bộ kết nối Mạng affiliate (dùng chung cho mọi Nhà bán trên mạng đó), Bộ kết nối riêng của Nhà bán, và Bộ kết nối chung (chỉ cấu hình, không cần code). Mạng trực tiếp có thêm bốn loại Bộ kết nối, mỗi loại là một cách ghi nhận đơn: Postback S2S, plugin nền tảng web, Mã nhúng JavaScript, và xác nhận trong Cổng Nhà bán hoặc tải file (FR-86).
+ - **Sàn TMĐT** — Nhà bán thuộc Lĩnh vực TMĐT, có nhiều Shop bán trên đó. Dữ liệu khởi tạo lúc ra mắt có ba Sàn TMĐT: Shopee, TikTok Shop, Lazada. Tiki là Nhà bán ứng viên: chỉ được cấu hình khi có Chương trình (§13 Q5).
+@@ -181,5 +213,5 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ - **Link hoàn tiền** — link affiliate do hệ thống sinh qua tài khoản affiliate của Chủ hệ thống. Link gắn Sub_id và mở được app Nhà bán nếu thiết bị đã cài app.
+-- **Sub_id** — mã ẩn danh gắn vào Link hoàn tiền để quy một đơn hàng về đúng Thành viên hoặc Bài đăng. Sub_id không chứa dữ liệu cá nhân. Có ba loại Sub_id: Thành viên, Bài đăng, và khách (link của Khách, FR-8).
++- **Sub_id** — mã ẩn danh gắn vào Link hoàn tiền để quy một đơn hàng về đúng Thành viên hoặc Bài đăng. Sub_id không chứa dữ liệu cá nhân. Có bốn loại Sub_id: Thành viên, Bài đăng, khách (link của Khách, FR-8), và Sale (Link sale, FR-101).
+ - **Lượt chuyển đổi** — một lần hệ thống sinh Link hoàn tiền. Mỗi Lượt chuyển đổi lưu: ai, Sản phẩm nào, Chương trình nào, lúc nào, kênh truy cập nào, và Bài đăng nguồn nếu người dùng đến từ một Bài đăng (FR-8). Lượt chuyển đổi không phải đơn hàng; đơn hàng là Đơn ghi nhận.
+-- **Mạng affiliate** — bên trung gian cung cấp API sản phẩm, sinh link và báo cáo đơn cho một hoặc nhiều Nhà bán, thường ở nhiều Lĩnh vực. Ví dụ: AccessTrade, Ecomobi, Involve Asia, Impact, CJ, Partnerize, Awin, Indoleads. Shopee Affiliate Open API và chương trình riêng của Nhà bán (ví dụ Agoda) được coi là kênh affiliate trực tiếp.
++- **Mạng affiliate** — bên trung gian cung cấp API sản phẩm, sinh link và báo cáo đơn cho một hoặc nhiều Nhà bán, thường ở nhiều Lĩnh vực. Ví dụ: AccessTrade, Ecomobi, Involve Asia, Impact, CJ, Partnerize, Awin, Indoleads. Shopee Affiliate Open API và chương trình riêng của Nhà bán (ví dụ Agoda) được coi là kênh affiliate trực tiếp. Kênh affiliate trực tiếp khác Mạng trực tiếp: Mạng trực tiếp là mạng do chính nền tảng vận hành (§5.19).
+ - **Nguồn dữ liệu** — một nguồn cấu hình được để lấy thông tin Sản phẩm, giá, Deal hoặc Voucher cho một Nhà bán. Mỗi Nguồn dữ liệu có trạng thái sức khỏe, loại (API chính thức / feed / không chính thức) và trạng thái điều khoản kèm bằng chứng (NFR-12).
+@@ -187,3 +219,3 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ **Hoa hồng và hoàn tiền**
+-- **Hoa hồng** — tiền Nhà bán hoặc Mạng affiliate trả cho Chủ hệ thống cho một Đơn ghi nhận.
++- **Hoa hồng** — tiền Nhà bán hoặc Mạng affiliate trả cho Chủ hệ thống cho một Đơn ghi nhận. Với Nhà bán trực tiếp, Hoa hồng là Hoa hồng gốc, không gồm Phí (FR-95).
+ - **Hoa hồng thực tế** — số Hoa hồng mà kênh affiliate báo cho một Đơn ghi nhận, theo tiền tệ gốc và quy đổi VND (FR-21). Bút toán Hoàn tiền đơn tính từ con số này (FR-24).
+@@ -198,3 +230,3 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ - **Giá sau hoàn** — Giá bán (hoặc Giá deal khi Sản phẩm đang là Deal) trừ Hoàn tiền dự kiến. Đây là thuật ngữ nghiệp vụ. Nhãn hiển thị do UX chọn, nhưng không dùng từ tuyệt đối như "kịch sàn" hay "nhất" (§7).
+-- **Đơn ghi nhận** — một Hành động chuyển đổi (dòng đơn hàng, đặt chỗ, đăng ký…) mà Nhà bán hoặc Mạng affiliate báo về và hệ thống quy được cho một Thành viên hoặc Bài đăng qua Sub_id.
++- **Đơn ghi nhận** — một Hành động chuyển đổi (dòng đơn hàng, đặt chỗ, đăng ký…) mà Nhà bán hoặc Mạng affiliate báo về và hệ thống quy được cho một Thành viên, Bài đăng hoặc Sale qua Sub_id. Với Mạng trực tiếp, Sub_id đi qua `click_id` hoặc Mã sale (FR-112).
+ - **Đơn chưa quy được** — dòng đơn kênh affiliate báo về mà hệ thống không quy được cho Thành viên hay Bài đăng nào, hoặc có Hành động chuyển đổi ngoài tập Chương trình trả (FR-21, FR-85). Đơn chưa quy được nằm trong danh sách để Kế toán xem.
+@@ -209,4 +241,4 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ - **Bút toán** — một dòng trong Sổ hoàn tiền. Bút toán không bao giờ bị sửa hay xóa (NFR-4). Mỗi Bút toán tham chiếu nguồn của nó (Đơn ghi nhận, Chính sách, Yêu cầu chi trả, Bút toán gốc).
+-  - **Loại Bút toán ghi có (số dương):** Hoàn tiền đơn, Thưởng giới thiệu, Thưởng khuyến mại, Điều chỉnh dương.
+-  - **Loại Bút toán ghi nợ (số âm):** Điều chỉnh âm, Khóa chi, Chi trả, Khấu trừ thuế, Phí chuyển khoản. *Xóa nợ* là Bút toán dương bù một số dư âm (FR-26).
++  - **Loại Bút toán ghi có (số dương):** Hoàn tiền đơn, Thưởng giới thiệu, Thưởng khuyến mại, Điều chỉnh dương; Hoa hồng sale, chỉ ở Sổ hoa hồng sale (FR-113).
++  - **Loại Bút toán ghi nợ (số âm):** Điều chỉnh âm, Khóa chi, Chi trả, Khấu trừ thuế, Phí chuyển khoản; Phí Sale, chỉ ở Sổ hoa hồng sale, cho Phí phía Sale không trừ thẳng vào Hoa hồng sale của một đơn, ví dụ phí gói nâng cấp (FR-94). *Xóa nợ* là Bút toán dương bù một số dư âm (FR-26).
+   - **Khóa chi** — Bút toán âm sinh khi hệ thống tạo Yêu cầu chi trả ở thời điểm chốt của Kỳ chi trả, để số tiền yêu cầu ra khỏi Số dư khả dụng (FR-28). Kiến trúc được chọn cách biểu diễn tương đương.
+@@ -221,4 +253,4 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ - **Tỉ giá quy đổi** — tỉ giá dùng để quy Hoa hồng bằng ngoại tệ sang VND. Tỉ giá có phiên bản, có nguồn cấu hình theo Chương trình, và do Kế toán quản lý (FR-24).
+-- **Sổ cái Chủ hệ thống** — sổ kép của Chủ hệ thống, đối ứng với mọi Bút toán của Thành viên, có các tài khoản Phải thu kênh, Phải trả Thành viên, Phải thu Thành viên, Thuế khấu trừ phải nộp, Doanh thu giữ lại, Chi phí thưởng và Tổn thất (NFR-4).
+-- **Tài khoản nhận tiền** — thông tin ngân hàng Thành viên khai báo: tên ngân hàng, số tài khoản, tên chủ tài khoản. Đây là dữ liệu cá nhân nhạy cảm.
++- **Sổ cái Chủ hệ thống** — sổ kép của Chủ hệ thống, đối ứng với mọi Bút toán của Thành viên, có các tài khoản Phải thu kênh, Phải trả Thành viên, Phải thu Thành viên, Thuế khấu trừ phải nộp, Doanh thu giữ lại, Chi phí thưởng và Tổn thất (NFR-4). Mạng trực tiếp thêm các tài khoản Tiền trả trước của Nhà bán trực tiếp, Phải thu Nhà bán trực tiếp, Phải trả Sale và Doanh thu Phí.
++- **Tài khoản nhận tiền** — thông tin ngân hàng Thành viên khai báo: tên ngân hàng, số tài khoản, tên chủ tài khoản. Đây là dữ liệu cá nhân nhạy cảm. Sale khai Tài khoản nhận tiền riêng trong Hồ sơ Sale, mặc định dùng lại tài khoản của Thành viên (FR-100).
+ - **Kỳ chi trả** — chu kỳ chi tiền cho Thành viên, cấu hình được; mặc định hằng tháng, **ngày chốt** là ngày 15 và **ngày chi** là ngày 20. **Thời điểm chốt** là cuối ngày chốt. Kỳ chi ngày 20 gồm các Bút toán đã khả dụng tính tới thời điểm chốt (FR-28).
+@@ -231,3 +263,3 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ **Chính sách và giới thiệu**
+-- **Chính sách** — bộ quy tắc có phiên bản, có Kỳ hiệu lực, quyết định tiền ghi cho Thành viên. Có hai loại: **Chính sách hoàn tiền** và **Chính sách giới thiệu**.
++- **Chính sách** — bộ quy tắc có phiên bản, có Kỳ hiệu lực, quyết định tiền ghi cho Thành viên và Sale, Phí thu của Nhà bán trực tiếp và Sale, và thuế khấu trừ khi chi trả. Dịch vụ chính sách quản lý năm loại: **Chính sách hoàn tiền**, quy tắc Thưởng khuyến mại (FR-32), **Chính sách giới thiệu**, **Chính sách phí** và **Chính sách thuế**. Cả năm loại dùng chung phiên bản, Kỳ hiệu lực, mô phỏng và phê duyệt (FR-34 đến FR-36).
+ - **Kỳ hiệu lực** — khoảng thời gian `[bắt đầu, kết thúc)` mà một phiên bản Chính sách được áp dụng.
+@@ -242,2 +274,37 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ - **Trần tiền ghi mỗi đơn** — quy tắc: với mỗi Đơn ghi nhận, Hoàn tiền đơn cộng Thưởng giới thiệu không vượt Hoa hồng thực tế của đơn. Thưởng khuyến mại nằm ngoài trần này (FR-24).
++- **Chính sách phí** — loại Chính sách quy định Phí mà nền tảng thu của Nhà bán trực tiếp và của Sale, cùng ngưỡng chi trả và Phí chuyển khoản của mọi Yêu cầu chi trả. Mỗi quy tắc phí khai bên chịu phí, sự kiện tính phí, cách tính, cơ sở tính, giới hạn, phạm vi và cờ "hoàn được" (FR-94).
++- **Phí** — một khoản tiền tính theo một quy tắc của Chính sách phí. *Phí phía Nhà bán* cộng vào số Nhà bán trực tiếp trả. *Phí phía Sale* trừ vào Hoa hồng gốc khi tính Hoa hồng sale, hoặc ghi bằng Bút toán Phí Sale. Phí chuyển khoản là Phí của sự kiện chi trả (FR-29, FR-94).
++- **Chính sách thuế** — loại Chính sách quy định khấu trừ thuế khi chi trả, theo Loại người nhận, loại thuế, tỉ lệ, ngưỡng, cơ sở tính và Kỳ hiệu lực. Mặc định không khấu trừ (FR-96).
++- **Loại người nhận** — phân loại người nhận tiền dùng trong Chính sách thuế: Thành viên, Sale cá nhân, Sale hộ kinh doanh, Sale doanh nghiệp (FR-96).
++
++**Mạng affiliate trực tiếp**
++- **Mạng trực tiếp** — kênh affiliate do chính nền tảng vận hành, tên đầy đủ là "Mạng trực tiếp của nền tảng". Nhà bán trực tiếp trả Hoa hồng gốc và Phí cho Chủ hệ thống. Chủ hệ thống chi Hoa hồng sale cho Sale, hoặc chia tiền hoàn cho Thành viên theo Chính sách hoàn tiền (§5.19).
++- **Nhà bán trực tiếp** — Nhà bán có website riêng, chưa có chương trình affiliate, đăng ký thẳng với nền tảng qua Cổng Nhà bán. Mỗi Nhà bán trực tiếp là một Nhà bán (FR-80) và có một Chương trình thuộc Mạng trực tiếp (FR-97). Nhà bán trực tiếp không phải Shop.
++- **Cổng Nhà bán** — ứng dụng web cho người dùng của Nhà bán trực tiếp: tích hợp, Chiến dịch, đơn, Tài khoản trả trước hoặc Hợp đồng đối soát, hóa đơn (FR-98).
++- **Tài khoản Cổng Nhà bán** — tài khoản đăng nhập Cổng Nhà bán, thuộc đúng một Nhà bán trực tiếp, tách khỏi tài khoản Thành viên và Tài khoản quản trị (§4.4, FR-98).
++- **Chiến dịch** — phần đang chạy của Chương trình của một Nhà bán trực tiếp: Sản phẩm hoặc Ngành hàng tham gia, quy tắc hoa hồng, cookie window, thời hạn trả hàng, Kỳ hiệu lực, Sale được tham gia. Một Chương trình có một hoặc nhiều Chiến dịch (FR-99).
++- **Sale** — Thành viên có Hồ sơ Sale đã được duyệt, quảng bá Sản phẩm của Nhà bán trực tiếp bằng Link sale hoặc Mã sale để nhận Hoa hồng sale. Sale là trạng thái của Thành viên và dùng chung tài khoản Thành viên, không phải loại tài khoản riêng `[ASSUMPTION]` (FR-100).
++- **Hồ sơ Sale** — thông tin Thành viên khai để làm Sale: họ tên, liên hệ, loại Sale (cá nhân, hộ kinh doanh, doanh nghiệp), kênh bán hàng, Tài khoản nhận tiền của Sale, đồng ý Điều khoản Sale. Hồ sơ Sale có sẵn trường trạng thái eKYC, mặc định không dùng (FR-100).
++- **Hạng sale** — nhóm Sale do Quản lý Nhà bán trực tiếp gán, dùng làm phạm vi của Chính sách phí và của Chiến dịch (FR-94, FR-99, FR-100).
++- **Cổng Sale** — khu vực trong web cho Thành viên dành cho Sale: lấy Link sale và Mã sale, xem lượt click và đơn, xem Sổ hoa hồng sale (FR-101).
++- **Link sale** — link hệ thống sinh cho một Sale tới một Sản phẩm hoặc trang của Nhà bán trực tiếp, hoặc tới Sản phẩm của một Chương trình có cờ "Cho Sale lấy link" (FR-85). Link sale mang Sub_id loại Sale (FR-101).
++- **Mã sale** — mã giảm giá do Nhà bán trực tiếp tạo trên website của mình và gán cho đúng một Sale trong Cổng Nhà bán. Đơn dùng Mã sale được quy về Sale đó (FR-101, FR-102).
++- **Điểm nhận click** — địa chỉ của nền tảng mà mọi Link sale và Link hoàn tiền tới Nhà bán trực tiếp đi qua. Điểm nhận click ghi lượt click, cấp `click_id`, rồi chuyển hướng 302 tới trang của Nhà bán (FR-102).
++- **`click_id`** — mã duy nhất của một lượt click qua Điểm nhận click, gắn vào URL trang đích. Từ `click_id`, hệ thống truy ra Sub_id, Chiến dịch, Sản phẩm và thời điểm click. `click_id` không chứa dữ liệu cá nhân (FR-102).
++- **Cookie window** — số ngày tối đa từ lượt click tới Thời điểm đặt đơn để đơn được tính Hoa hồng gốc. Khai theo Chiến dịch; mặc định 30 ngày, trần 90 ngày (FR-99, FR-102).
++- **Postback** — lời gọi từ máy chủ tới máy chủ, báo một Hành động chuyển đổi hoặc một thay đổi của đơn, kèm mã đơn và `click_id` hoặc Sub_id. Mọi postback phải được xác thực (FR-86, FR-103).
++- **Kiểm tra tích hợp** — công cụ trong Cổng Nhà bán chạy lượt click thử, đơn thử và đổi trạng thái thử qua đúng cách ghi nhận đơn đang dùng, rồi báo từng bước đạt hay không (FR-107).
++- **Thời hạn khóa đơn** — số ngày từ Thời điểm đặt đơn tới khi một Đơn ghi nhận của Mạng trực tiếp bị khóa. Mặc định bằng thời hạn trả hàng của Chiến dịch cộng 7 ngày, trần 90 ngày. Trước khi khóa, Nhà bán trực tiếp hủy hoặc sửa được đơn; sau khi khóa, chỉ điều chỉnh bằng Giao dịch bù trừ (FR-108).
++- **Giao dịch bù trừ** — khoản điều chỉnh riêng cho một đơn đã khóa, có người duyệt. Giao dịch bù trừ đổi số Nhà bán trực tiếp phải trả, và khi cần thì sinh Bút toán Điều chỉnh cho Sale hoặc Thành viên (FR-108).
++- **Hoa hồng gốc** — số tiền Nhà bán trực tiếp trả cho một Đơn ghi nhận theo quy tắc hoa hồng của Chiến dịch, chưa gồm Phí. Hoa hồng gốc là Hoa hồng thực tế của đơn Mạng trực tiếp (FR-95).
++- **Tổng Nhà bán trả** — Hoa hồng gốc cộng Phí phía Nhà bán của một đơn. Đây là "tổng chi phí mỗi đơn" mà Nhà bán trực tiếp thấy (FR-95).
++- **Hoa hồng sale** — Hoa hồng gốc trừ Phí phía Sale, tức số Sale nhận ròng cho một đơn. Hoa hồng sale không bao giờ âm và được ghi thành Bút toán Hoa hồng sale (FR-95, FR-113).
++- **Sổ hoa hồng sale** — sổ Bút toán của một Sale, tách khỏi Sổ hoàn tiền của cùng Thành viên vì khác loại thu nhập và khác Chính sách thuế `[ASSUMPTION]`. Sổ hoa hồng sale theo đúng quy tắc của Sổ hoàn tiền: Bút toán, Số dư chờ duyệt, Số dư khả dụng, Khóa chi, Yêu cầu chi trả, Kỳ chi trả. Ở §5.7, các quy tắc viết cho Thành viên và Sổ hoàn tiền cũng áp cho Sale và Sổ hoa hồng sale, trừ khi ghi khác (FR-113).
++- ***Chờ nhãn hàng thanh toán*** — trạng thái hiển thị của Bút toán Hoa hồng sale khi đơn đã Đã duyệt nhưng Chủ hệ thống chưa nhận tiền của Nhà bán trực tiếp cho đơn đó. Tên trạng thái giữ theo quyết định ngày 2026-11-26; "nhãn hàng" ở đây là Nhà bán trực tiếp (FR-113).
++- **Tài khoản trả trước** — tiền Nhà bán trực tiếp trả trước cho dịch vụ của chính nền tảng, nạp bằng chuyển khoản hoặc VietQR có Mã nạp. Mỗi lần nạp có hóa đơn. Tiền này không rút được, không chuyển được cho bên khác, chỉ được hoàn khi chấm dứt hợp đồng. Không gọi là "ví" (FR-109).
++- **Số dư trả trước** — số tiền còn lại của Tài khoản trả trước, gồm phần *tạm giữ* cho đơn chưa khóa và phần *còn dùng được* (FR-109).
++- **Mã nạp** — mã riêng của mỗi Nhà bán trực tiếp, ghi trong nội dung chuyển khoản để hệ thống tự khớp khoản nạp (FR-109).
++- **Hợp đồng đối soát** — hình thức thu tiền trả sau: hằng tháng hệ thống lập hóa đơn cho các đơn đã khóa, Nhà bán trực tiếp thanh toán trong hạn (FR-110).
++- **Hạn mức công nợ** — số tiền tối đa mà Nhà bán trực tiếp dùng Hợp đồng đối soát được nợ, gồm hóa đơn chưa thanh toán và đơn chưa lập hóa đơn. Vượt hạn mức thì Chiến dịch tự dừng (FR-110).
++- **Phải thu Nhà bán trực tiếp** — số tiền Nhà bán trực tiếp còn nợ Chủ hệ thống: hóa đơn chưa thanh toán, Phí chưa thu, và phần đơn Đã duyệt mà Số dư trả trước không đủ để trừ (FR-109, FR-110).
+ 
+@@ -282,4 +349,5 @@ Ngay từ đầu, đây là một hệ thống vận hành bởi nhiều ngườ
+ 
+-Hệ thống có ba nhóm tác nhân:
++Hệ thống có bốn nhóm tác nhân:
+ - **Người dùng cuối** dùng web và PWA.
++- **Người dùng Cổng Nhà bán** làm việc cho một Nhà bán trực tiếp (§4.4).
+ - **Tài khoản quản trị** làm việc trong CMS, mỗi tài khoản giữ một hoặc nhiều Vai trò.
+@@ -294,2 +362,3 @@ Hệ thống có ba nhóm tác nhân:
+ | **Người giới thiệu** | Thành viên có ít nhất một Người được giới thiệu. Đây là trạng thái của Thành viên, không phải loại tài khoản riêng | Xem danh sách Người được giới thiệu (ẩn danh một phần), Thưởng giới thiệu, và Chính sách giới thiệu đang áp dụng | Xem đơn chi tiết hoặc dữ liệu cá nhân của Người được giới thiệu |
++| **Sale** | Thành viên có Hồ sơ Sale đã được duyệt (FR-100). Đây là trạng thái của Thành viên, không phải loại tài khoản riêng `[ASSUMPTION]` | Mọi quyền của Thành viên; lấy Link sale và Mã sale của Chiến dịch đang chạy; xem lượt click, đơn và Hoa hồng sale của mình; nhận chi Hoa hồng sale tự động theo Kỳ chi trả (FR-101, FR-113) | Xem dữ liệu cá nhân người mua; lấy link của Chương trình sàn khi cờ "Cho Sale lấy link" tắt (FR-85); tự tạo Yêu cầu chi trả |
+ | **Khán giả MXH** | Người xem Bài đăng trên Facebook, Instagram hoặc TikTok mà không vào web | Bấm link trong Bài đăng (đi thẳng sang Nhà bán, hoặc về trang Sản phẩm trên web) | — (không có tài khoản) |
+@@ -311,2 +380,4 @@ CMS hỗ trợ nhiều Tài khoản quản trị làm việc cùng lúc. Một n
+ | **Người xem báo cáo** | Chỉ xem dashboard và báo cáo, đã ẩn dữ liệu cá nhân | Dành cho cố vấn hoặc nhà đầu tư |
++| **Quản lý Nhà bán trực tiếp** `[ASSUMPTION: vai trò mới cho §5.19]` | Sàng lọc và đề xuất mở Nhà bán trực tiếp; rà Chiến dịch; duyệt Hồ sơ Sale và gán Hạng sale; hỗ trợ Kiểm tra tích hợp; xử lý tranh chấp đơn giữa Sale và Nhà bán trực tiếp; đề xuất Giao dịch bù trừ; gỡ Link sale | Không thao tác tiền của Tài khoản trả trước hay hóa đơn. Mở Nhà bán vẫn cần Owner duyệt (FR-88) |
++| **Kế toán công nợ** `[ASSUMPTION: vai trò mới cho §5.19]` | Khớp khoản nạp và thanh toán của Nhà bán trực tiếp; lập và gửi hóa đơn; theo dõi Phải thu Nhà bán trực tiếp; đề xuất Hạn mức công nợ và hoàn Số dư trả trước khi chấm dứt hợp đồng | Có thể giao cho cùng người giữ Vai trò Kế toán khi đội còn nhỏ. Tài khoản đề xuất không tự duyệt đề xuất của mình |
+ 
+@@ -324,3 +395,3 @@ CMS hỗ trợ nhiều Tài khoản quản trị làm việc cùng lúc. Một n
+ | Bật Nguồn dữ liệu không chính thức (NFR-12) | ✔ | | | | | | | | |
+-| Đề xuất thay đổi cấu hình tài chính (§4.2) | | | ◐ ánh xạ trạng thái | | ◐ quy tắc hoa hồng, tỉ lệ nhập tay, Trần hoa hồng, Tỉ giá quy đổi, quy tắc thuế, ngưỡng chi trả và Điều chỉnh, lịch Kỳ chi trả, thời hạn thu hồi | ◐ quy tắc hoa hồng | | | |
++| Đề xuất thay đổi cấu hình tài chính (§4.2) | | | ◐ ánh xạ trạng thái | | ◐ quy tắc hoa hồng, tỉ lệ nhập tay, Trần hoa hồng, Tỉ giá quy đổi, ngưỡng tự duyệt Điều chỉnh, lịch Kỳ chi trả, thời hạn thu hồi | ◐ quy tắc hoa hồng | | | |
+ | Duyệt thay đổi cấu hình tài chính (§4.2) | ◐ không duyệt đề xuất của chính tài khoản mình | | | | | | | | |
+@@ -338,3 +409,3 @@ CMS hỗ trợ nhiều Tài khoản quản trị làm việc cùng lúc. Một n
+ | Xử lý Yêu cầu gỡ | ✔ | | ✔ | | | | | | |
+-| Soạn Chính sách | ✔ | | | | | ✔ | | | |
++| Soạn Chính sách (trừ Chính sách thuế, xem ma trận bổ sung) | ✔ | | | | | ✔ | | | |
+ | Phê duyệt Chính sách; Dừng khẩn cấp, Hủy lịch (FR-34) | ✔ | | | | | | | | |
+@@ -361,2 +432,26 @@ CMS hỗ trợ nhiều Tài khoản quản trị làm việc cùng lúc. Một n
+ 
++**Ma trận Quyền bổ sung cho Mạng trực tiếp** (§5.19). Hai Vai trò Quản lý Nhà bán trực tiếp và Kế toán công nợ không có Quyền nào ở ma trận trên `[ASSUMPTION]`; Quyền của họ chỉ nằm ở bảng này.
++
++| Quyền | Owner | Super Admin | Admin VH | Kế toán | QL chính sách | KS rủi ro | QL Nhà bán TT | KT công nợ |
++|---|---|---|---|---|---|---|---|---|
++| Sàng lọc Nhà bán trực tiếp và đề xuất mở (FR-97) | ✔ | | ✔ | | | | ✔ | |
++| Duyệt mở Nhà bán trực tiếp (FR-88, FR-97) | ✔ | | | | | | | |
++| Rà, tạm dừng Chiến dịch; xử lý tranh chấp đơn (FR-99, FR-106) | ✔ | | | | | | ✔ | |
++| Duyệt Hồ sơ Sale có cờ, gán Hạng sale (FR-100) | ✔ | | | | | | ✔ | |
++| Khóa Sale (FR-100) | ✔ | | | | | ✔ | ✔ | |
++| Bật, tắt cờ "Cho Sale lấy link" của Chương trình (FR-85) | ✔ | | | | | | | |
++| Đề xuất Giao dịch bù trừ (FR-108) | | | | | | | ✔ | |
++| Duyệt Giao dịch bù trừ (FR-108) | ◐ không duyệt đề xuất của chính tài khoản mình | | | | | | | ◐ dưới ngưỡng tự duyệt Điều chỉnh (§4.2) |
++| Khớp tay khoản nạp và thanh toán; xác nhận khớp tay (FR-109, FR-111) | ◐ xác nhận | | | | | | | ◐ khớp tay; xác nhận khoản do tài khoản khác khớp |
++| Lập, gửi hóa đơn (FR-111) | ✔ | | | | | | | ✔ |
++| Đề xuất Hạn mức công nợ; đề xuất hoàn Số dư trả trước (FR-109, FR-110) | | | | | | | | ✔ |
++| Duyệt Hạn mức công nợ; duyệt hoàn Số dư trả trước (FR-109, FR-110) | ◐ không duyệt đề xuất của chính tài khoản mình | | | | | | | |
++| Soạn Chính sách phí (FR-94) | ✔ | | | | ✔ | | | |
++| Soạn Chính sách thuế (FR-96) | ✔ | | | ✔ | | | | |
++| Gỡ Link sale, Mã sale, Chiến dịch theo Yêu cầu gỡ (FR-65, FR-115) | ✔ | | ✔ | | | | ✔ | |
++| Cấu hình quy tắc gian lận của Mạng trực tiếp (FR-116) | | | | | | ✔ | | |
++| Xuất thông tin cho cơ quan quản lý TMĐT (FR-115) | ✔ | | | | | | | |
++| Bật, tắt công tắc Tài khoản trả trước và eKYC Sale (FR-91) | ✔ | | | | | | | |
++| Xem dashboard và báo cáo Mạng trực tiếp (FR-73, FR-74) | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
++
+ **Nguyên tắc tách quyền (áp dụng cho cả Vai trò tùy chỉnh):**
+@@ -370,3 +465,4 @@ CMS hỗ trợ nhiều Tài khoản quản trị làm việc cùng lúc. Một n
+   - Chế độ đội nhỏ chỉ áp dụng cho Chính sách. Chế độ này không áp dụng cho chi trả, Bút toán Điều chỉnh hay thay đổi cấu hình tài chính.
+-- **Thay đổi cấu hình tài chính** gồm: bảng ánh xạ trạng thái (FR-22), quy tắc hoa hồng và tỉ lệ nhập tay (FR-69, FR-87), Trần hoa hồng, Tỉ giá quy đổi, quy tắc thuế (FR-89), ngưỡng chi trả và lịch Kỳ chi trả (FR-28) `[ASSUMPTION]`, ngưỡng tự duyệt Điều chỉnh, thời hạn thu hồi tối đa (FR-85).
++  - Chế độ đội nhỏ không áp dụng cho Chính sách thuế `[ASSUMPTION]`.
++- **Thay đổi cấu hình tài chính** gồm: bảng ánh xạ trạng thái (FR-22), quy tắc hoa hồng và tỉ lệ nhập tay (FR-69, FR-87), Trần hoa hồng, Tỉ giá quy đổi, lịch Kỳ chi trả (FR-28) `[ASSUMPTION]`, ngưỡng tự duyệt Điều chỉnh, thời hạn thu hồi tối đa (FR-85), Hạn mức công nợ (FR-110). Quy tắc thuế, ngưỡng chi trả và Phí chuyển khoản nay nằm trong Chính sách thuế và Chính sách phí, nên đi qua phê duyệt Chính sách (FR-36, FR-94, FR-96).
+   - Mỗi thay đổi do một Tài khoản quản trị đề xuất và một tài khoản Owner khác duyệt.
+@@ -375,2 +471,3 @@ CMS hỗ trợ nhiều Tài khoản quản trị làm việc cùng lúc. Một n
+ - Tài khoản quản trị đã gỡ cờ gian lận của một Thành viên không xác minh được Yêu cầu chi trả kế tiếp của Thành viên đó (FR-72).
++- Với Mạng trực tiếp: tài khoản đề xuất Giao dịch bù trừ, Hạn mức công nợ hoặc hoàn Số dư trả trước không duyệt chính đề xuất đó. Khoản nạp hoặc thanh toán khớp tay cần một tài khoản khác xác nhận (FR-108 đến FR-111).
+ - Ngưỡng tự duyệt Điều chỉnh của Kế toán là 200.000đ mỗi Bút toán và 500.000đ cộng dồn cho một Thành viên trong 30 ngày, tính riêng cho Điều chỉnh dương và Điều chỉnh âm `[ASSUMPTION]`. Vượt ngưỡng thì cần Owner duyệt.
+@@ -394,2 +491,13 @@ Danh mục API bên ngoài theo từng luồng nghiệp vụ nằm ở addendum
+ | **Ngân hàng của Chủ hệ thống** | Thanh toán (thao tác tay) | Kế toán chuyển khoản ngoài hệ thống. Nền tảng cung cấp thông tin chuyển khoản, file lô và mã QR; nhận lại tên chủ tài khoản ngân hàng trả về và mã giao dịch do Kế toán nhập (FR-29); nhận sao kê tài khoản chi để đối chiếu (FR-90) | `[ASSUMPTION: bản đầu không tích hợp API ngân hàng]` |
++| **Haravan** | Nền tảng web của Nhà bán trực tiếp | Ứng dụng của nền tảng: nhận webhook đơn, đọc Order API, ghi `click_id` vào `note_attributes` (FR-104) | Webhook ký HMAC-SHA256; danh sách topic đơn chỉ có trong partner portal; có quy trình duyệt app [M-23][M-24][M-27] |
++| **Sapo Web** | Nền tảng web của Nhà bán trực tiếp | Ứng dụng của nền tảng: webhook `orders/*` và `refunds/create`, Order API (FR-104) | Không thấy chữ ký HMAC trên webhook, nên đối chiếu lại qua Order API [M-30][M-31] |
++| **WooCommerce** | Nền tảng web của Nhà bán trực tiếp | Plugin chạy phía máy chủ: đặt cookie first-party, ghi `click_id` vào `meta_data` của đơn, gửi đơn (FR-104) | Thị phần lớn nhất, nhưng hai nguồn cho số lệch nhau [M-35][M-36][M-50][M-51] |
++| **Shopify** | Nền tảng web của Nhà bán trực tiếp | Ứng dụng đợt 3: web pixel `checkout_completed`, GraphQL Admin API (FR-104) | Đã bỏ script ở trang Thank you; REST Admin API là legacy [M-39][M-41][M-42] |
++| **Nhanh.vn** | Nền tảng web của Nhà bán trực tiếp | Không có plugin; Nhà bán gửi Postback S2S hoặc tải file (FR-103, FR-106) | Webhook chỉ gửi cho đơn do hệ thống ngoài đẩy vào [M-44] |
++| **KiotViet** | Nền tảng bán hàng của Nhà bán trực tiếp | Không có plugin; Nhà bán gửi Postback S2S hoặc tải file (FR-103, FR-106) | API là tính năng trả phí; không thấy trường tùy chỉnh để gắn `click_id` [M-46][M-48] |
++| **Hệ thống riêng của Nhà bán trực tiếp** | Nền tảng web tự xây | Postback S2S, hoặc Mã nhúng JavaScript (FR-103, FR-105) | Nhà bán tự lập trình theo đặc tả ở addendum §K |
++| **Ngân hàng nhận tiền nạp của Chủ hệ thống** | Thanh toán (nhận) | Nhận chuyển khoản và VietQR có Mã nạp hoặc mã hóa đơn; sao kê được nhập để khớp khoản nạp và thanh toán (FR-109, FR-111) | `[ASSUMPTION: bản đầu nhập sao kê, không tích hợp API ngân hàng]` |
++| **Nhà cung cấp hóa đơn điện tử** | Hóa đơn | Xuất hóa đơn cho mỗi lần nạp và hóa đơn đối soát tháng (FR-111) | `[ASSUMPTION]`; chưa rõ xuất trên tổng tiền hay chỉ trên Phí (§13 Q31) |
++| **Nhà cung cấp eKYC** | Định danh | Chưa tích hợp. Hồ sơ Sale có chỗ gắn, Công tắc eKYC Sale mặc định tắt (FR-100) | Research cho rằng Điều 25 Luật 122/2025 bắt buộc eKYC Sale [M-82] (R-25) |
++| **Shopee MCN, TikTok Shop TAP, Lazada Bên Liên Kết Thứ Cấp** | Tư cách phát link sàn cho Sale | Căn cứ để bật cờ "Cho Sale lấy link" của Chương trình sàn (FR-85) | MCN chỉ dành cho doanh nghiệp hoặc hộ kinh doanh; theo bản diễn giải, Shopee tự trả cho đơn vị thứ cấp; Lazada cần chấp thuận bằng văn bản [M-106][M-110][M-118] |
+ | **Google** | Định danh | Đăng nhập bằng Google | — |
+@@ -406,2 +514,11 @@ Danh mục API bên ngoài theo từng luồng nghiệp vụ nằm ở addendum
+ 
++### 4.4 Người dùng Cổng Nhà bán
++
++Mỗi Nhà bán trực tiếp có một hoặc nhiều Tài khoản Cổng Nhà bán. Tài khoản này tách khỏi tài khoản Thành viên và Tài khoản quản trị (FR-98).
++
++| Tác nhân | Làm được | Không làm được |
++|---|---|---|
++| **Chủ Nhà bán** | Mọi thao tác của Nhà bán trực tiếp trong Cổng Nhà bán: tạo và khóa Tài khoản Cổng Nhà bán khác; khai và đổi Chiến dịch; cài tích hợp, chạy Kiểm tra tích hợp, xoay khóa postback; xác nhận, hủy, sửa đơn trước khi khóa; đề xuất Giao dịch bù trừ; duyệt Sale tham gia Chiến dịch; gán Mã sale; nạp tiền; xem hóa đơn; ký Hợp đồng đối soát | Xem dữ liệu cá nhân của Sale ngoài tên hiển thị và kênh bán hàng; sửa đơn đã khóa (chỉ đề xuất Giao dịch bù trừ, FR-108); rút hoặc chuyển Số dư trả trước |
++| **Kế toán Nhà bán** | Nạp tiền; xem và tải hóa đơn, Số dư trả trước, công nợ; xác nhận, hủy, sửa đơn trước khi khóa; tải file đơn (FR-106) | Đổi Chiến dịch, tích hợp, khóa postback; tạo Tài khoản Cổng Nhà bán |
++
+ ## 5. Tính năng
+@@ -419,3 +536,3 @@ Danh mục API bên ngoài theo từng luồng nghiệp vụ nằm ở addendum
+ | §5.7 Sổ hoàn tiền & chi trả | FR-24 đến FR-30, FR-89, FR-90 |
+-| §5.8 Dịch vụ chính sách | FR-31 đến FR-37 |
++| §5.8 Dịch vụ chính sách | FR-31 đến FR-33, FR-94 đến FR-96, FR-34 đến FR-37 |
+ | §5.9 Giới thiệu bạn bè | FR-38 đến FR-40 |
+@@ -428,4 +545,5 @@ Danh mục API bên ngoài theo từng luồng nghiệp vụ nằm ở addendum
+ | §5.16 Khung Lĩnh vực động | FR-84, FR-80, FR-85, FR-86, FR-87, FR-81, FR-88, FR-92, FR-91, FR-68, FR-69 |
+-| §5.17 Chống gian lận | FR-70 đến FR-72 |
++| §5.17 Chống gian lận | FR-70 đến FR-72, FR-116 |
+ | §5.18 Báo cáo & Nhật ký kiểm toán | FR-73 đến FR-75 |
++| §5.19 Mạng affiliate trực tiếp | FR-97 đến FR-115 |
+ 
+@@ -980,3 +1098,3 @@ Hệ thống thống kê click, Đơn ghi nhận và Hoa hồng theo Bài đăng
+ - Hệ thống định kỳ kéo báo cáo đơn từ mọi kênh affiliate, và nhận postback đã xác thực ở Chương trình nào có hỗ trợ (FR-86).
+-- Đơn được quy về Thành viên hoặc Bài đăng qua Sub_id.
++- Đơn được quy về Thành viên, Bài đăng hoặc Sale qua Sub_id.
+ - Hệ thống cập nhật Trạng thái đơn theo dữ liệu của kênh affiliate.
+@@ -1015,2 +1133,3 @@ Hệ thống quy mỗi dòng đơn về đúng Thành viên (hoặc Bài đăng)
+ - Đơn có số tiền hoàn bằng 0 (ví dụ Hoa hồng thực tế bằng 0) vẫn hiện cho Thành viên kèm lý do, nhưng không sinh Bút toán.
++- Với Mạng trực tiếp, Sub_id lấy từ `click_id` hoặc Mã sale trong postback. Đơn có Sub_id loại Sale được quy cho Sale (FR-102, FR-112).
+ 
+@@ -1023,6 +1142,6 @@ Hệ thống ánh xạ trạng thái riêng của từng kênh affiliate sang Tr
+ | (đơn mới) | Chờ duyệt | Kênh affiliate báo đơn, kể cả đơn có trạng thái lạ chưa có trong bảng ánh xạ (kèm cờ cảnh báo) |
+-| (đơn mới), Chờ duyệt, Đã duyệt | Bị gắn cờ | Kênh affiliate gắn cờ gian lận |
++| (đơn mới), Chờ duyệt, Đã duyệt | Bị gắn cờ | Kênh affiliate gắn cờ gian lận; với Mạng trực tiếp, cả quy tắc gian lận của FR-116 |
+ | Bị gắn cờ | trạng thái theo kênh | Kiểm soát rủi ro xác nhận gỡ cờ sau khi kênh gỡ cờ |
+ | Bị gắn cờ | Đã hủy | Kiểm soát rủi ro xác nhận gian lận, hoặc kênh hủy đơn |
+-| Chờ duyệt | Đã duyệt | Kênh affiliate duyệt. Với Chương trình có API báo cáo, trạng thái Đã duyệt phải được xác nhận bằng báo cáo kéo từ kênh; postback chỉ tạo hoặc cập nhật Chờ duyệt (FR-86) |
++| Chờ duyệt | Đã duyệt | Kênh affiliate duyệt. Với Chương trình có API báo cáo, trạng thái Đã duyệt phải được xác nhận bằng báo cáo kéo từ kênh; postback chỉ tạo hoặc cập nhật Chờ duyệt (FR-86). Với Chương trình thuộc Mạng trực tiếp, đơn sang Đã duyệt khi bị khóa (FR-108) |
+ | Chờ duyệt | Đã hủy | Kênh affiliate hủy |
+@@ -1038,2 +1157,3 @@ Hệ thống ánh xạ trạng thái riêng của từng kênh affiliate sang Tr
+ - Thời gian duyệt dự kiến hiển thị cho Thành viên tính từ mốc ngày mà Mẫu vòng đời đơn quy định, ví dụ từ ngày trả phòng chứ không từ ngày đặt.
++- Với Mạng trực tiếp, postback của Nhà bán trực tiếp tạo đơn, hủy đơn hoặc sửa giá trị đơn trước Thời hạn khóa đơn. Sau khi khóa, mọi thay đổi đi qua Giao dịch bù trừ (FR-103, FR-108).
+ 
+@@ -1063,4 +1183,5 @@ Mỗi lần kênh affiliate thanh toán cho một Chương trình được ghi t
+ - Nền tảng không giữ tiền thật và không có chức năng nạp hay chuyển tiền giữa Thành viên.
++- Sale được chi Hoa hồng sale theo cùng luồng, từ Sổ hoa hồng sale, tới Tài khoản nhận tiền của Hồ sơ Sale (FR-113).
+ 
+-Phục vụ UJ-1, UJ-4, UJ-6.
++Phục vụ UJ-1, UJ-4, UJ-6, UJ-10.
+ 
+@@ -1098,2 +1219,3 @@ Bút toán có Đơn ghi nhận nguồn chuyển từ chờ duyệt sang khả d
+ - Đơn ghi nhận tạo từ file đối soát tải lên mang nhãn nguồn. Nhãn này hiện khi Kế toán xác minh Yêu cầu chi trả (FR-29, FR-86).
++- Với Mạng trực tiếp, Chủ hệ thống đã nhận tiền cho một đơn khi: đơn đã được trừ đủ khỏi Số dư trả trước lúc Đã duyệt (FR-109), hoặc hóa đơn đối soát chứa đơn đã được ghi nhận là thanh toán (FR-110, FR-111). Hệ thống tự đánh dấu; Kế toán không phải đánh dấu tay trong Kỳ đối soát. Chưa đạt thì Bút toán Hoa hồng sale hiện *Chờ nhãn hàng thanh toán* (FR-113).
+ 
+@@ -1141,3 +1263,3 @@ Nhãn hiển thị do UX chọn, ví dụ "chờ sàn duyệt" cho Sàn TMĐT.
+ 
+-Ở thời điểm chốt của mỗi Kỳ chi trả, hệ thống tự tạo một Yêu cầu chi trả cho mỗi Thành viên có Số dư khả dụng từ ngưỡng tối thiểu cấu hình trở lên (mặc định 50.000đ `[ASSUMPTION]`). Số tiền yêu cầu là toàn bộ Số dư khả dụng tại thời điểm chốt. Thành viên không tạo Yêu cầu chi trả và không bấm rút tiền.
++Ở thời điểm chốt của mỗi Kỳ chi trả, hệ thống tự tạo một Yêu cầu chi trả cho mỗi Thành viên có Số dư khả dụng từ ngưỡng tối thiểu trở lên. Ngưỡng là quy tắc của Chính sách phí (FR-94); mặc định 50.000đ cho Thành viên `[ASSUMPTION]` và 200.000đ cho Sale `[ASSUMPTION]`. Số tiền yêu cầu là toàn bộ Số dư khả dụng tại thời điểm chốt. Thành viên không tạo Yêu cầu chi trả và không bấm rút tiền.
+ 
+@@ -1148,4 +1270,4 @@ Kỳ chi trả cấu hình được. Mặc định hằng tháng: ngày chốt l
+ - Số dư khả dụng dưới ngưỡng tối thiểu thì kỳ đó không có Yêu cầu chi trả. Số dư được cộng dồn sang kỳ sau.
+-- Mỗi Thành viên có tối đa một Yêu cầu chi trả cho mỗi Kỳ chi trả, và tối đa một Yêu cầu chi trả đang mở. Yêu cầu của kỳ trước chưa kết thúc thì kỳ này không tạo yêu cầu mới cho Thành viên đó; số dư được cộng dồn sang kỳ sau `[ASSUMPTION]`.
+-- Tác vụ chốt idempotent theo cặp (Thành viên, Kỳ chi trả): chạy lại không tạo yêu cầu thứ hai. Kiểm tra điều kiện và khóa số tiền là một thao tác nguyên tử.
++- Mỗi Sổ hoàn tiền, và mỗi Sổ hoa hồng sale, có tối đa một Yêu cầu chi trả cho mỗi Kỳ chi trả, và tối đa một Yêu cầu chi trả đang mở. Yêu cầu của kỳ trước chưa kết thúc thì kỳ này không tạo yêu cầu mới cho Thành viên đó; số dư được cộng dồn sang kỳ sau `[ASSUMPTION]`.
++- Tác vụ chốt idempotent theo cặp (Sổ, Kỳ chi trả): chạy lại không tạo yêu cầu thứ hai. Kiểm tra điều kiện và khóa số tiền là một thao tác nguyên tử.
+ - Số tiền yêu cầu được khóa lại khỏi Số dư khả dụng ngay khi yêu cầu được tạo, bằng Bút toán Khóa chi.
+@@ -1163,3 +1285,4 @@ Kỳ chi trả cấu hình được. Mặc định hằng tháng: ngày chốt l
+ - Bút toán âm sinh sau khi đã chi (thu hồi, Điều chỉnh âm) trừ vào Số dư khả dụng, nên trừ vào Yêu cầu chi trả của kỳ sau (FR-26).
+-- Ngưỡng tối thiểu và lịch Kỳ chi trả là thay đổi cấu hình tài chính (§4.2). Lịch mới chỉ áp từ kỳ chưa tới thời điểm chốt.
++- Lịch Kỳ chi trả là thay đổi cấu hình tài chính (§4.2). Ngưỡng tối thiểu là quy tắc của Chính sách phí, đổi qua phê duyệt Chính sách (FR-36, FR-94). Lịch hoặc ngưỡng mới chỉ áp từ kỳ chưa tới thời điểm chốt.
++- Với Sale, Yêu cầu chi trả của Sổ hoa hồng sale chi tới Tài khoản nhận tiền của Hồ sơ Sale, và áp Chính sách thuế theo loại Sale (FR-89, FR-113).
+ 
+@@ -1197,3 +1320,3 @@ Lô chi trả có các trạng thái *Đang soạn*, *Chờ phê duyệt*, *Đã
+ - Lỗi chuyển do vận hành (sai người nhận, sai số tiền) được ghi thành Sự cố chi trả, có người chịu trách nhiệm và số tổn thất. Thành viên vẫn được chi đúng số tiền đã yêu cầu. Tiền chi thừa được thu hồi bằng Bút toán Điều chỉnh âm có người duyệt.
+-- Phí chuyển khoản: nếu Thành viên chịu, phí được trừ bằng Bút toán Phí chuyển khoản và hiện cho Thành viên trên trang Sổ hoàn tiền trước thời điểm chốt (FR-27); nếu Chủ hệ thống chịu, phí được ghi chi phí ở Sổ cái Chủ hệ thống. Mặc định Chủ hệ thống chịu `[ASSUMPTION]` (§13 Q10).
++- Phí chuyển khoản là quy tắc của Chính sách phí với sự kiện chi trả (FR-94). Nếu người nhận chịu, phí được trừ bằng Bút toán Phí chuyển khoản và hiện trên trang Sổ hoàn tiền hoặc Cổng Sale trước thời điểm chốt (FR-27, FR-101); nếu Chủ hệ thống chịu, phí được ghi chi phí ở Sổ cái Chủ hệ thống. Mặc định Chủ hệ thống chịu, tức Phí chuyển khoản 0đ cho Thành viên và Sale `[ASSUMPTION]` (§13 Q10).
+ - Khi yêu cầu chuyển sang Cần xác minh lại, yêu cầu bị gỡ khỏi Lô chi trả, và file hoặc mã QR đã xuất cho yêu cầu đó bị vô hiệu (FR-30).
+@@ -1220,15 +1343,15 @@ Với Lô chi trả đã phê duyệt, hệ thống cung cấp:
+ 
+-#### FR-89: Khấu trừ thuế TNCN khi chi trả
++#### FR-89: Thực thi Chính sách thuế khi chi trả
+ 
+-Kế toán cấu hình quy tắc khấu trừ thuế cho Yêu cầu chi trả: bật hoặc tắt, ngưỡng mỗi lần chi (mặc định 5.000.000đ), tỉ lệ (mặc định 10%), Kỳ hiệu lực và căn cứ. Các giá trị mặc định lấy theo NĐ 253/2026 [44][98].
++Khi tạo Yêu cầu chi trả, hệ thống áp Chính sách thuế (FR-96) theo Loại người nhận của Sổ được chi: Thành viên với Sổ hoàn tiền, loại Sale trong Hồ sơ Sale với Sổ hoa hồng sale. FR-89 giữ số cũ. Nội dung này thay cho bản "Khấu trừ thuế TNCN khi chi trả" có mặc định 10% cho khoản từ 5 triệu đồng/lần (quyết định của anh ngày 2026-11-26).
+ 
+ **Hệ quả (kiểm thử được):**
+-- Quy tắc mặc định **tắt**, cho tới khi kế toán hoặc luật sư xác nhận tiền hoàn là khoản thu nhập phải khấu trừ (§13 Q2). Bật, tắt hay đổi quy tắc đều cần Owner duyệt và được ghi Nhật ký kiểm toán.
+-- Khi quy tắc bật, khấu trừ tính trên mỗi Yêu cầu chi trả của kỳ. Với yêu cầu từ ngưỡng trở lên, hệ thống tính số tiền khấu trừ và số tiền thực chuyển lúc tạo yêu cầu. Thành viên thấy cả hai con số từ lúc yêu cầu được tạo (FR-27, FR-58).
+-- Yêu cầu chi trả lưu số khấu trừ và phiên bản quy tắc đã áp dụng. File chuyển khoản và mã QR (FR-30) dùng số tiền thực chuyển.
+-- Khi có khấu trừ, lúc yêu cầu sang Đã chuyển hệ thống sinh hai Bút toán: Chi trả (số thực chuyển) và Khấu trừ thuế. Tổng hai Bút toán bằng số tiền yêu cầu.
+-- Quy tắc thuế áp theo phiên bản có hiệu lực lúc Owner phê duyệt Lô chi trả. Nếu số khấu trừ khác số đã tính lúc tạo yêu cầu, yêu cầu bị gỡ khỏi lô, hệ thống tính lại, yêu cầu chuyển sang Cần xác minh lại, và Thành viên nhận thông báo số mới. Thành viên không phải xác nhận.
+-- Hệ thống không tự chia một Yêu cầu chi trả thành nhiều lệnh dưới ngưỡng. Mỗi Thành viên có tối đa một Yêu cầu chi trả mỗi Kỳ chi trả (FR-28), nên không có nhiều yêu cầu trong cùng một kỳ để gộp.
++- Với Chính sách thuế mặc định, số khấu trừ bằng 0 và số tiền thực chuyển bằng số tiền yêu cầu. Yêu cầu chi trả vẫn lưu phiên bản Chính sách thuế đã áp, và vẫn vào bảng kê chi trả (FR-74).
++- Khi có quy tắc khấu trừ khớp, hệ thống tính số khấu trừ theo từng loại thuế và số tiền thực chuyển ngay lúc tạo yêu cầu. Người nhận thấy cả hai con số từ lúc yêu cầu được tạo (FR-27, FR-58).
++- Yêu cầu chi trả lưu số khấu trừ theo từng loại thuế và phiên bản Chính sách thuế đã áp. File chuyển khoản và mã QR (FR-30) dùng số tiền thực chuyển.
++- Khi có khấu trừ, lúc yêu cầu sang Đã chuyển, hệ thống sinh Bút toán Chi trả (số thực chuyển) và một Bút toán Khấu trừ thuế cho mỗi loại thuế. Tổng các Bút toán bằng số tiền yêu cầu.
++- Chính sách thuế áp theo phiên bản có hiệu lực lúc Owner phê duyệt Lô chi trả. Nếu số khấu trừ khác số đã tính lúc tạo yêu cầu, yêu cầu bị gỡ khỏi lô, hệ thống tính lại, yêu cầu chuyển sang Cần xác minh lại, và người nhận được báo số mới. Người nhận không phải xác nhận.
++- Hệ thống không tự chia một Yêu cầu chi trả thành nhiều lệnh dưới ngưỡng. Mỗi Sổ có tối đa một Yêu cầu chi trả mỗi Kỳ chi trả (FR-28). Với cơ sở cộng dồn năm, ngưỡng tính trên tổng năm của người nhận.
+ - Thuế đã khấu trừ không hoàn lại khi thu hồi. Thu hồi trừ theo số tiền gộp đã ghi.
+-- FR-74 xuất được danh sách khấu trừ theo tháng và theo năm, phục vụ kê khai và quyết toán.
++- FR-74 xuất được bảng kê chi trả và danh sách khấu trừ theo tháng, theo năm và theo Loại người nhận, phục vụ kê khai và quyết toán.
+ 
+@@ -1254,5 +1377,5 @@ Kế toán nhập sao kê của tài khoản ngân hàng chi trả theo Kỳ chi
+ **Mô tả:**
+-- Mọi quy tắc quyết định tiền ghi cho Thành viên nằm trong Dịch vụ chính sách, không viết cứng trong code, gồm: Tỉ lệ chia, Thưởng khuyến mại, Thưởng giới thiệu.
++- Mọi quy tắc quyết định tiền ghi cho Thành viên và Sale, Phí và thuế nằm trong Dịch vụ chính sách, không viết cứng trong code, gồm: Tỉ lệ chia, Thưởng khuyến mại, Thưởng giới thiệu, Phí (Chính sách phí) và khấu trừ thuế (Chính sách thuế).
+ - Mỗi Chính sách có phiên bản và Kỳ hiệu lực.
+-- Quản lý chính sách soạn, mô phỏng rồi gửi duyệt. Chủ hệ thống phê duyệt.
++- Quản lý chính sách soạn, mô phỏng rồi gửi duyệt; Kế toán soạn Chính sách thuế. Chủ hệ thống phê duyệt.
+ - Phiên bản đã phê duyệt tự có hiệu lực và tự hết hiệu lực đúng giờ.
+@@ -1260,3 +1383,3 @@ Kế toán nhập sao kê của tài khoản ngân hàng chi trả theo Kỳ chi
+ 
+-Phục vụ UJ-4, UJ-7.
++Phục vụ UJ-4, UJ-7, UJ-9.
+ 
+@@ -1321,2 +1444,98 @@ Quản lý chính sách định nghĩa Chính sách giới thiệu từ các lo
+ 
++#### FR-94: Chính sách phí
++
++Quản lý chính sách định nghĩa Chính sách phí bằng các quy tắc phí. Chính sách phí là loại Chính sách thứ tư của Dịch vụ chính sách, sau Chính sách hoàn tiền, Thưởng khuyến mại và Chính sách giới thiệu. Nó dùng chung phiên bản, Kỳ hiệu lực, lớp nền và lớp theo kỳ, mô phỏng và phê duyệt (FR-34 đến FR-36). Mỗi quy tắc phí khai bảy trường:
++- **bên chịu phí:** Nhà bán trực tiếp, Sale, hoặc cả hai. Với sự kiện chi trả, bên chịu còn có thể là Thành viên, để giữ Phí chuyển khoản của FR-29;
++- **sự kiện tính phí:** đơn Đã duyệt, nạp tiền, chi trả, định kỳ (hằng tháng), một lần, quá hạn thanh toán, quảng bá;
++- **cách tính:** phần trăm, số tiền cố định, theo bậc, hoặc kết hợp;
++- **cơ sở tính:** Hoa hồng gốc, giá trị đơn (GMV, tức Giá trị thuần của đơn), số tiền nạp, số tiền chi;
++- **giới hạn:** mức tối thiểu và tối đa mỗi lần tính, mức tối thiểu tháng, miễn hoặc giảm theo đợt;
++- **phạm vi**, từ chung tới cụ thể: mặc định → Lĩnh vực → Nhà bán trực tiếp hoặc Hợp đồng đối soát → Ngành hàng → Sản phẩm → Hạng sale hoặc từng Sale. Quy tắc ở cấp cụ thể hơn thắng;
++- **cờ "hoàn được":** Phí đã thu có được hoàn khi khoản nguồn bị hủy hoặc bị đảo hay không.
++
++Chính sách phí còn giữ **ngưỡng chi trả** và **Phí chuyển khoản** của mọi Yêu cầu chi trả (FR-28, FR-29). Trước đây hai giá trị này là cấu hình riêng của app hoàn tiền. Mặc định cũ được giữ: ngưỡng 50.000đ và Phí chuyển khoản 0đ cho Thành viên `[ASSUMPTION]`.
++
++**Loại Phí có sẵn khi ra mắt** (bổ sung sau khi cần):
++
++| Bên chịu | Loại Phí | Sự kiện | Ghi chú |
++|---|---|---|---|
++| Nhà bán trực tiếp | Phí dịch vụ | đơn Đã duyệt | % Hoa hồng gốc hoặc % GMV; mỗi Nhà bán trực tiếp hoặc Hợp đồng chọn một cơ sở |
++| Nhà bán trực tiếp | Phí cố định mỗi đơn | đơn Đã duyệt | |
++| Nhà bán trực tiếp | Thuê bao | định kỳ | |
++| Nhà bán trực tiếp | Phí mở tài khoản hoặc tích hợp | một lần | Tích hợp riêng có thể tính theo giờ |
++| Nhà bán trực tiếp | Phí nạp tiền | nạp tiền | Trừ vào khoản nạp (FR-109) |
++| Nhà bán trực tiếp | Phí tối thiểu tháng | định kỳ | Bù phần thiếu khi tổng Phí của tháng thấp hơn mức này |
++| Nhà bán trực tiếp | Phí trả chậm | quá hạn thanh toán | Chỉ với Hợp đồng đối soát (FR-110) |
++| Nhà bán trực tiếp | Phí hiển thị nổi bật | quảng bá | Ví dụ Sản phẩm nổi bật trong app (FR-93, FR-114) |
++| Sale | Phí nền tảng | đơn Đã duyệt | Trừ vào Hoa hồng gốc khi tính Hoa hồng sale |
++| Sale | Phí chi trả | chi trả | Ghi bằng Bút toán Phí chuyển khoản (FR-29) |
++| Sale | Phí gói nâng cấp | định kỳ | Ghi bằng Bút toán Phí Sale (FR-113) |
++| Thành viên | Phí chuyển khoản | chi trả | Giữ từ FR-29; mặc định 0đ |
++
++**Biểu phí khởi điểm** `[ASSUMPTION]`, theo research K8 [M-9][M-11][M-12][M-14]: Phí dịch vụ 3% GMV hoặc 20% Hoa hồng gốc; thuê bao 0đ; Phí phía Sale 0đ; ngưỡng chi trả của Sale 200.000đ [M-1][M-5]. Mốc phí quốc tế ở addendum §K.
++
++**Hệ quả (kiểm thử được):**
++- Quy tắc phí thiếu một trong bảy trường thì không lưu được.
++- Hai quy tắc cùng cấp phạm vi, cùng bên chịu, cùng sự kiện và cùng khớp một đối tượng thì phiên bản chứa chúng không phê duyệt được (như FR-31).
++- Quy tắc theo bậc khai các ngưỡng và kỳ tính bậc. Quy tắc kết hợp khai cách kết hợp như mẫu M8 (FR-87).
++- Mức tối thiểu và tối đa áp cho mỗi lần tính. Mức tối thiểu tháng áp ở hóa đơn tháng (FR-111).
++- Miễn hoặc giảm theo đợt dùng lớp theo kỳ (FR-34). Hết đợt thì Phí quay về lớp nền.
++- Đổi Chính sách phí không áp ngược. Phí trên đơn chốt theo phiên bản có hiệu lực tại Thời điểm đặt đơn (FR-95); Phí của sự kiện khác chốt theo thời điểm của sự kiện đó.
++- Chính sách phí phải có quy tắc ngưỡng chi trả cho Thành viên và cho Sale. Phiên bản thiếu một trong hai không phê duyệt được.
++- Nhà bán trực tiếp và Sale xem được bản mô tả dễ hiểu của các quy tắc đang áp cho mình, như FR-37.
++
++#### FR-95: Tính Phí trên đơn và hiển thị
++
++Với mỗi Đơn ghi nhận của Mạng trực tiếp, hệ thống tính theo đúng thứ tự:
++1. **Hoa hồng gốc**, theo quy tắc hoa hồng của Chiến dịch (FR-99);
++2. **Phí phía Nhà bán** của sự kiện đơn Đã duyệt;
++3. **Tổng Nhà bán trả** = Hoa hồng gốc + Phí phía Nhà bán;
++4. **Phí phía Sale**, khi đơn được quy cho một Sale;
++5. **Hoa hồng sale** = Hoa hồng gốc − Phí phía Sale.
++
++Khi đơn không có Sale, không có bước 4 và 5. Hoa hồng gốc về Chủ hệ thống, rồi Chính sách hoàn tiền chia cho Thành viên như với Sàn TMĐT (FR-112).
++
++**Hệ quả (kiểm thử được):**
++- Hoa hồng sale không bao giờ âm. Phí phía Sale tính ra lớn hơn Hoa hồng gốc thì bị cắt bằng Hoa hồng gốc, và việc cắt được ghi lại.
++- Mọi Phí trên đơn chốt theo phiên bản Chính sách phí có hiệu lực tại Thời điểm đặt đơn. Phê duyệt phiên bản mới sau đó không đổi số đã tính.
++- Hệ thống tạm tính các con số khi đơn được ghi nhận, và chốt khi đơn Đã duyệt. Giá trị đơn đổi trước khi khóa thì tính lại theo cùng phiên bản (FR-108).
++- Đơn bị hủy trước khi khóa thì không thu Phí trên đơn. Đơn đã khóa mà bị đảo bằng Giao dịch bù trừ thì Phí chỉ được hoàn khi quy tắc có cờ "hoàn được" (FR-108).
++- Cổng Nhà bán hiện Tổng Nhà bán trả của mỗi đơn, tách Hoa hồng gốc và từng Phí. Ví dụ: "Tổng chi phí đơn này: 60.000đ = hoa hồng 50.000đ + phí dịch vụ 10.000đ".
++- Cổng Sale chỉ hiện "Bạn nhận X" cho mỗi Sản phẩm và mỗi đơn, không hiện Phí phía Nhà bán. Số X trên Sản phẩm là ước tính, làm tròn xuống như FR-7.
++- Mỗi Đơn ghi nhận lưu phiên bản Chính sách phí, phiên bản quy tắc hoa hồng, và bốn con số: Nhà bán trực tiếp trả, Sale nhận, Thành viên được hoàn, Chủ hệ thống giữ lại.
++- Chủ hệ thống giữ lại = Tổng Nhà bán trả − Hoa hồng sale − tiền ghi cho Thành viên (Hoàn tiền đơn, Thưởng giới thiệu, Thưởng khuyến mại). Trần tiền ghi mỗi đơn của FR-24 tính trên Hoa hồng gốc.
++- Ví dụ có lời giải. Đơn 500.000đ, hoa hồng 10%, Phí dịch vụ 20% Hoa hồng gốc, Phí phía Sale 0đ, Tỉ lệ chia 70%:
++  1. **Có Sale:** Hoa hồng gốc 50.000đ; Phí phía Nhà bán 10.000đ; Tổng Nhà bán trả 60.000đ; Sale nhận 50.000đ; Thành viên được hoàn 0đ; Chủ hệ thống giữ lại 10.000đ.
++  2. **Thành viên tự mua qua Link hoàn tiền, không có Sale:** Hoa hồng gốc 50.000đ; Tổng Nhà bán trả 60.000đ; Sale nhận 0đ; Hoàn tiền đơn 35.000đ; Chủ hệ thống giữ lại 25.000đ.
++  3. **Như ví dụ 1, nhưng Phí dịch vụ là 3% GMV:** Phí phía Nhà bán 15.000đ; Tổng Nhà bán trả 65.000đ; Sale nhận 50.000đ; Chủ hệ thống giữ lại 15.000đ.
++
++#### FR-96: Chính sách thuế
++
++Kế toán định nghĩa Chính sách thuế bằng các quy tắc khấu trừ. Chính sách thuế là một loại Chính sách của Dịch vụ chính sách, dùng chung phiên bản, Kỳ hiệu lực, mô phỏng và phê duyệt (FR-34 đến FR-36). Mỗi quy tắc khai:
++- Loại người nhận: Thành viên, Sale cá nhân, Sale hộ kinh doanh, hoặc Sale doanh nghiệp;
++- loại thuế: TNCN hoặc GTGT;
++- tỉ lệ;
++- ngưỡng;
++- cơ sở tính: mỗi lần chi, hoặc cộng dồn năm dương lịch;
++- Kỳ hiệu lực và căn cứ pháp lý.
++
++Căn cứ hiện có:
++- CV 7403/CT-TMĐT xếp thu nhập affiliate của cá nhân không có hợp đồng lao động là thu nhập kinh doanh, TNCN 5% [M-90][M-91].
++- Mức 10% cho khoản từ 5 triệu đồng/lần của NĐ 253/2026 chỉ áp cho tiền công vãng lai [M-20].
++- Nghĩa vụ khấu trừ thay chỉ thấy gắn với nền tảng có cả chức năng đặt hàng và chức năng thanh toán. Chưa có nguồn nào nói mạng affiliate độc lập phải khấu trừ thay [M-94].
++- Tiền hoàn cho Thành viên chưa có hướng dẫn (§13 Q2).
++
++**Hệ quả (kiểm thử được):**
++- **Mặc định không khấu trừ** cho mọi Loại người nhận. Hệ thống vẫn lưu bảng kê chi trả và chứng từ chuyển khoản của mọi Yêu cầu chi trả (FR-74, FR-89).
++- Có hai mẫu dựng sẵn, mặc định không áp cho Loại người nhận nào:
++  - **"Khấu trừ thay 5% GTGT + 5% TNCN"**, cho Sale cá nhân và Sale hộ kinh doanh [M-93][M-94];
++  - **"10% cho khoản từ 5 triệu đồng/lần (tiền công)"**, cho người nhận có quan hệ tiền công [M-20].
++- Bật một mẫu là tạo một phiên bản Chính sách thuế mới: Kế toán soạn, Owner phê duyệt. Mẫu khấu trừ thay ra mắt ở trạng thái tắt cho tới khi có trả lời công văn của cơ quan thuế (§9.3 ĐK-13). Owner chỉ bật trước đó khi kế toán yêu cầu, kèm lý do ghi Nhật ký kiểm toán.
++- Sale doanh nghiệp không bị khấu trừ. Yêu cầu chi trả của Sale doanh nghiệp mang nhãn "cần hóa đơn đầu vào" `[ASSUMPTION]`.
++- Với cơ sở cộng dồn năm, ngưỡng so với tổng đã chi cho người nhận đó trong năm dương lịch, tính cả Yêu cầu chi trả đang tạo.
++- Một Sale có tổng được chi trong năm vượt 1 tỷ đồng thì Kế toán và Sale nhận cảnh báo rằng Sale phải dùng hóa đơn [M-92]. Hệ thống cũng cảnh báo khi Sale đạt 80% mức này. Cảnh báo không chặn chi `[ASSUMPTION]`.
++- Mọi khoản chi cho Sale đi bằng chuyển khoản, không có tiền mặt [M-92].
++- Chính sách thuế được thực thi lúc chi trả theo FR-89.
++- Chế độ đội nhỏ không áp cho Chính sách thuế (§4.2).
++
+ #### FR-34: Phiên bản và Kỳ hiệu lực
+@@ -1344,2 +1563,4 @@ Trước khi gửi duyệt, Quản lý chính sách chạy mô phỏng một phi
+ - Kết quả mô phỏng được đính vào yêu cầu duyệt để Chủ hệ thống xem.
++- Với đơn của Mạng trực tiếp và với mọi phiên bản Chính sách phí, mô phỏng hiện đủ bốn con số cho từng đơn và cho tổng: Nhà bán trực tiếp trả, Sale nhận, Thành viên được hoàn, Chủ hệ thống giữ lại (FR-95).
++- Với Chính sách thuế, mô phỏng chạy trên Yêu cầu chi trả của một Kỳ chi trả đã qua, và hiện số khấu trừ theo Loại người nhận (FR-96).
+ 
+@@ -1619,2 +1840,3 @@ Admin vận hành ghi nhận một Yêu cầu gỡ (người yêu cầu, căn c
+ - Với Bài đăng được đăng tay (TikTok, Story Instagram), hệ thống tạo nhiệm vụ gỡ tay giao cho Admin vận hành, có theo dõi trạng thái tới khi người gỡ nhập xác nhận.
++- Yêu cầu gỡ áp được cho Link sale, Mã sale, Chiến dịch và Sản phẩm của Nhà bán trực tiếp. Link sale bị gỡ thì Điểm nhận click ngừng chuyển hướng qua link đó, và Sale nhận thông báo kèm lý do (FR-115).
+ 
+@@ -1652,2 +1874,3 @@ CSKH tiếp nhận và phân loại Khiếu nại, tra cứu Lượt chuyển đ
+ - Mở một Lĩnh vực hay Nhà bán mới đi qua một quy trình có checklist và người duyệt (FR-88). Thứ tự mở Lĩnh vực là quyết định vận hành, không cố định trong PRD.
++- Mạng trực tiếp (§5.19) dùng chính khung này: mỗi Nhà bán trực tiếp là một Nhà bán, có một Chương trình thuộc Mạng trực tiếp, nối qua Bộ kết nối Mạng trực tiếp.
+ 
+@@ -1661,2 +1884,4 @@ CSKH tiếp nhận và phân loại Khiếu nại, tra cứu Lượt chuyển đ
+ | Thêm Nhà bán hoặc Mạng affiliate chỉ có API riêng | | ✔ một Bộ kết nối mới; luồng lõi không đổi |
++| Thêm Nhà bán trực tiếp dùng Postback S2S, plugin đã có, Mã nhúng JavaScript hoặc tải file | ✔ (Bộ kết nối Mạng trực tiếp) | |
++| Plugin cho một nền tảng web mới | | ✔ một Bộ kết nối Mạng trực tiếp mới; luồng lõi không đổi |
+ | Quy tắc hoa hồng theo mẫu có trong thư viện | ✔ | |
+@@ -1725,3 +1950,4 @@ Mỗi Chương trình gắn một Nhà bán với một kênh affiliate và tr
+ - tham số Sub_id; bảng ánh xạ trạng thái của kênh sang Trạng thái đơn và mốc ngày (FR-22); cơ chế xác thực postback (FR-86);
+-- Năng lực (FR-81).
++- Năng lực (FR-81);
++- cờ **"Cho Sale lấy link"**, mặc định tắt (xem hệ quả).
+ 
+@@ -1739,2 +1965,7 @@ Mỗi Chương trình gắn một Nhà bán với một kênh affiliate và tr
+ - Các trường Trần hoa hồng, nguồn tỉ giá, thời hạn thu hồi và bảng ánh xạ trạng thái là thay đổi cấu hình tài chính (§4.2). Quyền hoàn tiền không phải thay đổi cấu hình tài chính; quyền đổi nó ghi ở ma trận §4.2.
++- Cờ "Cho Sale lấy link" mặc định tắt cho mọi Chương trình không thuộc Mạng trực tiếp. Chỉ Owner bật được, và phải đính kèm một trong các căn cứ: tư cách MCN của Shopee, tư cách TAP của TikTok Shop, văn bản chấp thuận Bên Liên Kết Thứ Cấp của Lazada, hoặc ghi chú "Owner chấp nhận rủi ro" (§9.3 ĐK-14). Mỗi lần bật, tắt được ghi Nhật ký kiểm toán.
++- Khi cờ bật, Sale lấy được Link sale cho Sản phẩm của Chương trình đó (FR-101). Owner phải khai quy tắc phí phía Sale cho Chương trình trước khi bật; chưa có quy tắc thì không bật được `[ASSUMPTION]`.
++- Chương trình khai được "kênh trả thẳng cho Sale", ví dụ khi đi qua MCN mà Shopee tự trả cho đơn vị thứ cấp [M-110]. Khi đó nền tảng chỉ cấp Link sale và báo cáo, không ghi Hoa hồng sale `[ASSUMPTION]`.
++- Link sàn phát lại từ tài khoản của Chủ hệ thống có thể làm kênh thu hồi Hoa hồng hoặc khóa tài khoản, và việc đó ảnh hưởng cả app hoàn tiền [M-106][M-110] (R-29).
++- Chương trình thuộc Mạng trực tiếp luôn cho Sale lấy link; cờ không áp dụng.
+ 
+@@ -1751,3 +1982,3 @@ Mọi trao đổi với hệ thống bên ngoài của kênh affiliate hoặc Nh
+ 
+-Mỗi Bộ kết nối khai báo thao tác nào nó hỗ trợ. Có ba loại:
++Mỗi Bộ kết nối khai báo thao tác nào nó hỗ trợ. Có ba loại cho kênh affiliate bên ngoài, và một nhóm bốn loại cho Mạng trực tiếp:
+ - **Bộ kết nối Mạng affiliate:** làm một lần cho mỗi mạng (AccessTrade, Ecomobi, Involve Asia, Impact, CJ, Partnerize, Awin, Indoleads…). Mọi Nhà bán và mọi Lĩnh vực trên mạng đó dùng chung.
+@@ -1755,2 +1986,3 @@ Mỗi Bộ kết nối khai báo thao tác nào nó hỗ trợ. Có ba loại:
+ - **Bộ kết nối chung:** chỉ cấu hình, không cần code. Gồm: link mẫu có chỗ chèn Sub_id; URL nhận postback chung với bảng ánh xạ trường; nhập file đối soát CSV hoặc Excel theo bảng ánh xạ cột; đọc datafeed Sản phẩm CSV hoặc XML theo bảng ánh xạ sang lược đồ thuộc tính của Lĩnh vực.
++- **Bộ kết nối Mạng trực tiếp:** cho Chương trình thuộc Mạng trực tiếp (§5.19). Có bốn loại, mỗi loại là một cách ghi nhận đơn: (1) **Postback S2S**, là nền (FR-103); (2) **plugin nền tảng web**, mỗi nền tảng một Bộ kết nối (FR-104); (3) **Mã nhúng JavaScript** cho web nhỏ (FR-105); (4) **xác nhận trong Cổng Nhà bán hoặc tải file**, làm dự phòng (FR-106). Mỗi Nhà bán trực tiếp dùng một loại chính trong ba loại đầu, và luôn có loại (4).
+ 
+@@ -1760,5 +1992,6 @@ Mỗi Bộ kết nối khai báo thao tác nào nó hỗ trợ. Có ba loại:
+ - Mỗi Bộ kết nối có bộ kiểm thử hợp đồng. Bộ kết nối chưa đạt thì không gắn được vào Chương trình đang bật.
+-- Mọi postback được xác thực theo cơ chế Bộ kết nối khai báo: chữ ký, token bí mật, hoặc danh sách IP cho phép (addendum §J). Postback không xác thực bị từ chối và ghi log.
++- Mọi postback được xác thực theo cơ chế Bộ kết nối khai báo: chữ ký, token bí mật, hoặc danh sách IP cho phép (addendum §J). Postback không xác thực bị từ chối và ghi log. Với Bộ kết nối Mạng trực tiếp, token bí mật là bắt buộc, chữ ký HMAC là khuyến nghị, danh sách IP cho phép là tùy chọn (FR-103, addendum §K).
+ - Với Chương trình dùng nhập file, Kế toán tải file lên. Hệ thống báo dòng lỗi và không tạo Đơn ghi nhận trùng khi tải lại cùng file.
+ - Mỗi file đối soát tải lên ở trạng thái Chờ duyệt. Người duyệt là một Tài khoản quản trị khác người tải lên. Đơn ghi nhận tạo từ file mang nhãn nguồn, và nhãn này hiện khi xác minh chi trả (FR-29).
++- Bộ kết nối Mạng trực tiếp phải đạt Kiểm tra tích hợp với từng Nhà bán trực tiếp trước khi Chương trình của Nhà bán đó mở (FR-107). Bộ kiểm thử hợp đồng của plugin chạy lại khi nền tảng web đổi API (R-30).
+ 
+@@ -1845,2 +2078,3 @@ Lĩnh vực, Nhà bán và Chương trình có vòng đời: *Nháp → Đang r
+ - Chuyển sang *Đang mở*, kể cả từ *Tạm dừng*, cần Owner duyệt. Mọi lần chuyển trạng thái được ghi vào Nhật ký kiểm toán, kèm bằng chứng của checklist.
++- Với Nhà bán trực tiếp: mục 1 gồm sàng lọc theo FR-97; mục 9 là Kiểm tra tích hợp đạt cho Bộ kết nối Mạng trực tiếp đang dùng (FR-107).
+ - CMS có bảng so sánh các Lĩnh vực và Nhà bán ứng viên theo cùng một bộ tiêu chí: T1 rủi ro pháp lý; T2 Quyền hoàn tiền; T3 đã có Bộ kết nối chưa; T4 năng lực dữ liệu; T5 thời gian duyệt, tạm giữ, ngưỡng thanh toán và tiền tệ; T6 đối thủ đã có chưa và mức hoàn hiển thị có hấp dẫn không. Ứng viên không qua T1 không được chấm tiếp. Bảng này hỗ trợ Owner chọn thứ tự mở. Hệ thống không cố định thứ tự đó.
+@@ -1867,3 +2101,3 @@ Khi một Chương trình chuyển sang *Tạm dừng* hoặc *Đã đóng*, ho
+ 
+-Owner hoặc Super Admin bật, tắt từng tính năng trên toàn hệ thống, theo Lĩnh vực hoặc theo Nhà bán. Danh sách tối thiểu: Yêu cầu chi trả, Social Publisher đăng công khai, Cảnh báo giá, ghép Nhóm sản phẩm tương đương, Deal, Lịch sử giá, Kho Voucher, Sản phẩm nổi bật.
++Owner hoặc Super Admin bật, tắt từng tính năng trên toàn hệ thống, theo Lĩnh vực hoặc theo Nhà bán. Danh sách tối thiểu: Yêu cầu chi trả, Social Publisher đăng công khai, Cảnh báo giá, ghép Nhóm sản phẩm tương đương, Deal, Lịch sử giá, Kho Voucher, Sản phẩm nổi bật, Mạng trực tiếp, Tài khoản trả trước (FR-109), Mã nhúng JavaScript (FR-105), eKYC Sale (FR-100, mặc định tắt).
+ 
+@@ -1874,2 +2108,4 @@ Owner hoặc Super Admin bật, tắt từng tính năng trên toàn hệ thốn
+ - Công tắc là cơ chế để một phần chưa đạt Điều kiện ra mắt được ra mắt ở trạng thái tắt (§9.3).
++- Khi công tắc Tài khoản trả trước tắt, hệ thống không nhận khoản nạp mới, và Nhà bán trực tiếp đang dùng Tài khoản trả trước được chuyển sang Hợp đồng đối soát theo FR-109.
++- Bật hoặc tắt công tắc Tài khoản trả trước và eKYC Sale chỉ Owner làm được (§4.2).
+ - Giới thiệu bạn bè không có công tắc riêng ở bản đầu (quyết định ngày 2026-11-18, §13 Q21).
+@@ -1912,2 +2148,3 @@ Hệ thống phát hiện và gắn cờ các nhóm Thành viên dùng chung Tà
+ - Đăng ký mới, hoặc khai Tài khoản nhận tiền, trùng danh sách chặn dạng băm (FR-72) thì bị gắn cờ chặn chi.
++- Áp cho cả Sale: Hồ sơ Sale trùng số điện thoại hoặc Tài khoản nhận tiền với một Sale khác bị gắn cờ chặn chi. Đây là biện pháp thay cho quy tắc "một eKYC một tài khoản" của research, vì chưa có eKYC (FR-100, FR-116, R-25).
+ 
+@@ -1939,2 +2176,18 @@ Kiểm soát rủi ro, Admin vận hành hoặc Chủ hệ thống tạm khóa m
+ 
++#### FR-116: Quy tắc gian lận của Mạng trực tiếp
++
++Kiểm soát rủi ro cấu hình thêm các quy tắc cho Mạng trực tiếp, theo research K11 [M-75][M-76]. Bộ quy tắc khởi tạo, với ngưỡng mặc định `[ASSUMPTION]`:
++- **CTC tối thiểu:** đơn có thời gian từ lượt click tới đơn dưới 5 giây bị gắn cờ (*Bị gắn cờ*). Dưới 15 giây thì cộng điểm rủi ro cho Sale.
++- **Đơn trễ:** cảnh báo khi trên 30% đơn của một Sale trong 30 ngày đến sau hơn 24 giờ kể từ lượt click, là dấu hiệu click stuffing.
++- **CVR theo kênh:** cảnh báo khi tỉ lệ chuyển đổi của một Sale vượt mức chuẩn của loại kênh bán hàng đã khai: mạng xã hội 3%, coupon 15%, email 25%.
++- **Proxy:** lượt click từ proxy hoặc IP ẩn danh chỉ bị gắn cờ và cộng điểm rủi ro, không bị chặn. Kiểm soát rủi ro xem lại sau 1–2 tuần rồi mới quyết định chặn, vì cờ proxy có dương tính giả.
++- **Hoàn tiền theo Sale:** báo cáo hằng tuần tỉ lệ đơn bị hủy hoặc trả hàng theo Sale. Cảnh báo khi tỉ lệ trên 30%, với từ 10 đơn trong 30 ngày.
++- **Trùng danh tính:** Hồ sơ Sale trùng số điện thoại hoặc Tài khoản nhận tiền với Sale khác bị gắn cờ chặn chi (FR-70). Quy tắc "một eKYC một tài khoản" của research không dùng, vì chưa có eKYC (R-25).
++
++**Hệ quả (kiểm thử được):**
++- Mỗi lần quy tắc kích hoạt tạo một cảnh báo trong hàng đợi của Kiểm soát rủi ro, kèm bằng chứng: lượt click, CTC, nguồn truy cập.
++- Đơn *Bị gắn cờ* không sinh Bút toán Hoa hồng sale cho tới khi Kiểm soát rủi ro gỡ cờ (FR-22). Nhà bán trực tiếp thấy đơn đang được rà, không thấy lý do chi tiết.
++- Kiểm soát rủi ro khóa được Sale (FR-100). Hoa hồng sale của Sale bị khóa vĩnh viễn được xử lý theo FR-72.
++- Ngưỡng của mỗi quy tắc chỉnh được theo Chiến dịch hoặc theo loại kênh bán hàng.
++
+ ### 5.18 Báo cáo & Nhật ký kiểm toán
+@@ -1953,3 +2206,4 @@ Các vai trò có Quyền xem dashboard với các chỉ số sau, lọc theo Nh
+ - Khiếu nại đang mở;
+-- sức khỏe tích hợp.
++- sức khỏe tích hợp;
++- Mạng trực tiếp: lượt click, Đơn ghi nhận, Tổng Nhà bán trả, Phí, Hoa hồng sale theo trạng thái (gồm *Chờ nhãn hàng thanh toán*), Số dư trả trước, Phải thu Nhà bán trực tiếp, số Chiến dịch đang tự dừng, và kết quả Kiểm tra tích hợp theo Nhà bán trực tiếp (FR-107).
+ 
+@@ -1969,3 +2223,6 @@ Kế toán xuất được:
+ - giá trị Đơn chưa quy được;
+-- tổn thất: chênh lệch Kỳ đối soát, Xóa nợ, Sự cố chi trả.
++- tổn thất: chênh lệch Kỳ đối soát, Xóa nợ, Sự cố chi trả, nợ không thu được của Nhà bán trực tiếp;
++- báo cáo Mạng trực tiếp theo Nhà bán trực tiếp và theo tháng: Hoa hồng gốc, Phí theo loại, Tổng Nhà bán trả, Hoa hồng sale, tiền ghi cho Thành viên, phần Chủ hệ thống giữ lại;
++- Số dư trả trước và Phải thu Nhà bán trực tiếp theo tuổi nợ (FR-109, FR-110);
++- danh sách hóa đơn đã xuất cho Nhà bán trực tiếp (FR-111).
+ 
+@@ -1973,3 +2230,3 @@ Kế toán xuất được:
+ - Báo cáo chi trả theo năm đủ để tính nghĩa vụ thuế, nếu luật sư hoặc kế toán xác nhận có nghĩa vụ đó (§13 Q2).
+-- Báo cáo khấu trừ thuế theo tháng và theo năm khi FR-89 đang bật: Thành viên, số tiền chi, số đã khấu trừ, ngày chi.
++- Bảng kê chi trả và khấu trừ thuế theo tháng, theo năm và theo Loại người nhận (FR-89, FR-96): người nhận, Loại người nhận, số tiền chi, số đã khấu trừ (có thể bằng 0), ngày chi, mã giao dịch. Bảng kê có cả khi Chính sách thuế đang ở mặc định không khấu trừ.
+ 
+@@ -1991,2 +2248,3 @@ Hệ thống ghi Nhật ký kiểm toán cho mọi thao tác sau:
+ - duyệt Xóa nợ; ghi Sự cố chi trả, Chuyển thất bại, Bị hoàn trả; xử lý đối chiếu chi trả (FR-90);
++- Mạng trực tiếp: sàng lọc, mở, khóa Nhà bán trực tiếp; đổi Chiến dịch và quy tắc hoa hồng; xoay khóa postback; chạy Kiểm tra tích hợp; xác nhận, hủy, sửa đơn trong Cổng Nhà bán; Giao dịch bù trừ; khớp tay khoản nạp và thanh toán; đổi Hạn mức công nợ; hoàn Số dư trả trước; duyệt, khóa Hồ sơ Sale; bật, tắt cờ "Cho Sale lấy link"; xuất thông tin cho cơ quan quản lý TMĐT;
+ - bật hoặc tắt Công tắc tính năng và chế độ đội nhỏ; Dừng khẩn cấp hoặc Hủy lịch một phiên bản Chính sách.
+@@ -1998,2 +2256,311 @@ Hệ thống ghi Nhật ký kiểm toán cho mọi thao tác sau:
+ 
++### 5.19 Mạng affiliate trực tiếp (Trụ cột 5)
++
++**Mô tả:**
++- Mạng trực tiếp dành cho Nhà bán có website riêng mà chưa có chương trình affiliate. Nhà bán đăng ký thẳng với nền tảng qua Cổng Nhà bán. Sàn TMĐT vẫn đi qua chương trình affiliate của sàn.
++- Mỗi Nhà bán trực tiếp là một Nhà bán (FR-80), có một Chương trình thuộc kênh "Mạng trực tiếp của nền tảng" (FR-85). Trụ cột này dùng lại khung Lĩnh vực động ở §5.16, không có khung song song.
++- Sale là Thành viên đăng ký thêm Hồ sơ Sale. Sale lấy Link sale hoặc Mã sale, bán hàng, xem đơn của mình, và nhận Hoa hồng sale theo Kỳ chi trả hiện có (FR-28).
++- Sản phẩm của Nhà bán trực tiếp cũng hiện trong app cho Thành viên. Thành viên tự mua qua Link hoàn tiền thì Hoa hồng gốc về Chủ hệ thống, rồi Chính sách hoàn tiền chia cho Thành viên như với Sàn TMĐT.
++- Có bốn cách ghi nhận đơn, mỗi cách là một loại Bộ kết nối (FR-86): Postback S2S làm nền; plugin nền tảng web; Mã nhúng JavaScript cho web nhỏ; xác nhận trong Cổng Nhà bán hoặc tải file làm dự phòng. Kiểm tra tích hợp xác nhận tích hợp chạy đúng trước khi mở.
++- Nền tảng thu tiền Nhà bán theo hai hình thức chạy song song: Tài khoản trả trước, và Hợp đồng đối soát tháng có Hạn mức công nợ. Mỗi Nhà bán trực tiếp dùng một hình thức tại một thời điểm `[ASSUMPTION]`.
++- **Hoa hồng sale chỉ được chi khi Chủ hệ thống đã nhận tiền của Nhà bán trực tiếp** cho đơn đó.
++- Phí và thuế lấy từ Chính sách phí và Chính sách thuế (§5.8).
++- PRD nêu năng lực. Bộ trường postback, cách xác thực, cách lưu `click_id` theo từng nền tảng web nằm ở addendum §K.
++
++Phục vụ UJ-9, UJ-10.
++
++**Yêu cầu chức năng:**
++
++#### FR-97: Đăng ký và sàng lọc Nhà bán trực tiếp
++
++Chủ Nhà bán đăng ký trên Cổng Nhà bán và khai: tên doanh nghiệp hoặc hộ kinh doanh, mã số thuế, giấy đăng ký kinh doanh, địa chỉ website riêng, nền tảng web đang dùng, Lĩnh vực và Ngành hàng, giấy chứng nhận của Sản phẩm đặc biệt nếu có, tài khoản ngân hàng đứng tên Nhà bán để nhận hoàn Số dư trả trước, và hình thức thu tiền (Tài khoản trả trước hoặc Hợp đồng đối soát). Quản lý Nhà bán trực tiếp sàng lọc. Khi đạt, hệ thống tạo một Nhà bán (FR-80) và một Chương trình thuộc kênh "Mạng trực tiếp của nền tảng" (FR-85), rồi đưa qua quy trình mở ở FR-88.
++
++**Hệ quả (kiểm thử được):**
++- Chỉ nhận Nhà bán có website riêng. Hệ thống xác minh quyền quản lý tên miền, ví dụ bằng tệp xác minh hoặc bản ghi DNS `[ASSUMPTION]`. Địa chỉ trên Sàn TMĐT không đăng ký làm website được.
++- Sàng lọc theo Điều 25.1.b Luật 122/2025 [M-82]: từ chối hàng cấm kinh doanh, hàng đa cấp không có giấy chứng nhận, hàng đã bị công khai vi phạm trên Hệ thống quản lý TMĐT, và khi cơ quan có thẩm quyền yêu cầu. Danh sách chặn ở FR-64 và Hồ sơ pháp lý của Lĩnh vực, Ngành hàng (FR-84) cũng áp.
++- Mỗi lần sàng lọc lưu người sàng lọc, căn cứ, kết quả và ngày. Hệ thống nhắc sàng lọc lại mỗi 12 tháng `[ASSUMPTION]`, và ngay khi có Yêu cầu gỡ liên quan (FR-65).
++- Nhà bán trực tiếp chỉ sang *Đang mở* khi: đã đạt sàng lọc; có hình thức thu tiền đang hiệu lực (Tài khoản trả trước có số dư, hoặc Hợp đồng đối soát đã ký); đã đạt Kiểm tra tích hợp (FR-107); và Owner duyệt (FR-88).
++- Hồ sơ đăng ký trùng mã số thuế hoặc tên miền với một Nhà bán đã có thì bị chặn và chuyển cho Quản lý Nhà bán trực tiếp.
++- Nhà bán không đạt sàng lọc nhận lý do. Nhà bán đã mở mà sau đó vi phạm thì Chương trình chuyển sang *Tạm dừng* và chịu các hệ quả ở FR-92.
++
++#### FR-98: Cổng Nhà bán
++
++Cổng Nhà bán là ứng dụng web cho người dùng của Nhà bán trực tiếp (§4.4). Cổng có: hồ sơ và giấy tờ; Tài khoản Cổng Nhà bán; tích hợp và Kiểm tra tích hợp; Chiến dịch; Sale tham gia và Mã sale; danh sách đơn; Tài khoản trả trước hoặc Hợp đồng đối soát; hóa đơn; báo cáo.
++
++**Hệ quả (kiểm thử được):**
++- Tài khoản Cổng Nhà bán tách khỏi tài khoản Thành viên và Tài khoản quản trị, kể cả khi cùng một người. Đăng nhập Cổng Nhà bán bắt buộc xác thực hai lớp `[ASSUMPTION]`.
++- Mỗi Tài khoản Cổng Nhà bán thuộc đúng một Nhà bán trực tiếp, và là Chủ Nhà bán hoặc Kế toán Nhà bán (§4.4). Mỗi Nhà bán trực tiếp luôn có ít nhất một Chủ Nhà bán.
++- Người dùng chỉ thấy dữ liệu của Nhà bán trực tiếp của mình (NFR-18).
++- Danh sách đơn hiện: mã đơn của Nhà bán, Thời điểm đặt đơn, Giá trị thuần, Trạng thái đơn, ngày khóa, Tổng Nhà bán trả, và tên hiển thị của Sale hoặc ghi "người mua qua app hoàn tiền". Cổng không hiện dữ liệu cá nhân của Sale ngoài tên hiển thị và kênh bán hàng.
++- Cổng hiện Số dư trả trước (tạm giữ và còn dùng được) hoặc dư nợ so với Hạn mức công nợ, và cảnh báo khi Chiến dịch sắp tự dừng (FR-109, FR-110).
++- Khóa postback (token, khóa HMAC) chỉ hiện một lần khi tạo. Chủ Nhà bán xoay được khóa; khóa cũ còn hiệu lực 24 giờ để chuyển đổi `[ASSUMPTION]`.
++- Mọi thao tác đổi Chiến dịch, tích hợp, trạng thái đơn và tiền được ghi Nhật ký kiểm toán, kèm Tài khoản Cổng Nhà bán đã thực hiện (FR-75).
++
++#### FR-99: Chiến dịch
++
++Chủ Nhà bán tạo Chiến dịch trong Chương trình của mình. Mỗi Chiến dịch khai:
++- Sản phẩm hoặc Ngành hàng tham gia, hoặc cả website;
++- quy tắc hoa hồng chọn từ Thư viện mẫu hoa hồng (FR-87), ví dụ % Giá trị thuần theo Ngành hàng, hoặc số tiền cố định mỗi đơn;
++- cookie window: mặc định 30 ngày, tối đa 90 ngày [M-70][M-74];
++- thời hạn trả hàng của Nhà bán, dùng để tính Thời hạn khóa đơn (FR-108), và cờ tự duyệt khi hết hạn, mặc định bật;
++- Kỳ hiệu lực;
++- Sale được tham gia: mọi Sale, theo Hạng sale, hoặc chỉ Sale được Nhà bán duyệt;
++- giới hạn nguồn traffic, ví dụ cấm brand bidding hay cấm trang coupon (mẫu M13).
++
++Chiến dịch có các trạng thái *Nháp*, *Đang chạy*, *Tạm dừng do thanh toán*, *Nhà bán tạm dừng*, *Nền tảng tạm dừng* và *Đã kết thúc*.
++
++**Hệ quả (kiểm thử được):**
++- Chiến dịch chỉ *Đang chạy* khi Chương trình *Đang mở* (FR-88) và hình thức thu tiền đủ điều kiện (FR-109, FR-110).
++- Hệ thống tự chuyển Chiến dịch sang *Tạm dừng do thanh toán* khi Số dư trả trước còn dùng được bằng 0 (FR-109), khi dư nợ vượt Hạn mức công nợ, hoặc khi có hóa đơn quá hạn (FR-110). Hệ thống tự chuyển lại *Đang chạy* khi điều kiện đã được khắc phục, không cần Owner duyệt.
++- Khi Chiến dịch không *Đang chạy*, Link sale vẫn đưa người mua tới trang của Nhà bán, nhưng lượt click mới không được tính Hoa hồng gốc. Đơn từ lượt click trước lúc dừng vẫn được ghi nhận và tính tiền trong cookie window `[ASSUMPTION]`. Sale nhận thông báo.
++- Đổi quy tắc hoa hồng áp theo Thời điểm đặt đơn, không áp ngược. Giảm hoa hồng phải báo cho Sale đang tham gia ít nhất 7 ngày trước khi có hiệu lực `[ASSUMPTION]`; tăng hoa hồng có hiệu lực ngay.
++- Cookie window lớn hơn 90 ngày không lưu được.
++- Quản lý Nhà bán trực tiếp chuyển được Chiến dịch sang *Nền tảng tạm dừng* khi có vi phạm hoặc Yêu cầu gỡ (FR-65, FR-115).
++- Hoàn tiền dự kiến của Thành viên và "Bạn nhận X" của Sale tính từ quy tắc hoa hồng của Chiến dịch đang chạy (FR-7, FR-95).
++
++#### FR-100: Hồ sơ Sale và đăng ký làm Sale
++
++Thành viên bấm "Đăng ký làm Sale" và khai Hồ sơ Sale:
++- họ tên, số điện thoại và email, lấy từ tài khoản Thành viên;
++- loại Sale: cá nhân, hộ kinh doanh hoặc doanh nghiệp. Hộ kinh doanh và doanh nghiệp khai thêm tên và mã số thuế;
++- kênh bán hàng: loại kênh (mạng xã hội, website, nhóm chat, email, coupon…) và địa chỉ;
++- Tài khoản nhận tiền của Sale: mặc định dùng lại Tài khoản nhận tiền của Thành viên. Sale hộ kinh doanh và Sale doanh nghiệp khai tài khoản đứng tên tổ chức;
++- đồng ý Điều khoản Sale, và mục đích xử lý dữ liệu riêng cho Sale.
++
++**Hệ quả (kiểm thử được):**
++- Sale dùng chung tài khoản và đăng nhập với Thành viên `[ASSUMPTION]`. Một Thành viên có tối đa một Hồ sơ Sale.
++- Hồ sơ Sale được duyệt tự động khi không có dấu hiệu chống gian lận (FR-70, FR-116). Có cờ thì Quản lý Nhà bán trực tiếp duyệt tay `[ASSUMPTION]`. Chiến dịch chọn "chỉ Sale được Nhà bán duyệt" thì Chủ Nhà bán duyệt thêm cho Chiến dịch đó (FR-99).
++- Đổi Tài khoản nhận tiền của Sale theo cùng quy tắc của FR-3: OTP, chưa chi tới tài khoản mới khi đổi trong 48 giờ trước thời điểm chốt, thông báo bảo mật.
++- Điều khoản Sale có tối thiểu:
++  - Sale là người chuyển tải sản phẩm quảng cáo và phải thông báo việc quảng cáo (Điều 15a Luật Quảng cáo) [M-102];
++  - Sale cung cấp thông tin để xác thực, từ chối nội dung vi phạm, và gỡ link khi được yêu cầu (Điều 26 Luật 122/2025) [M-83];
++  - cấm cookie stuffing, chèn click, đơn ảo, và tự mua để lấy hoa hồng;
++  - tuân thủ giới hạn nguồn traffic của từng Chiến dịch;
++  - Hoa hồng sale chỉ được chi khi Chủ hệ thống đã nhận tiền của Nhà bán trực tiếp (FR-113).
++- **Chưa làm eKYC Sale**, theo quyết định của anh ngày 2026-11-26; anh chấp nhận rủi ro (R-25). Hồ sơ Sale có sẵn trường trạng thái eKYC, và Công tắc "eKYC Sale" (FR-91) mặc định tắt. Khi công tắc bật, Sale chưa xác thực không lấy được Link sale hay Mã sale mới. Việc tích hợp nhà cung cấp eKYC làm khi bật (§9.2).
++- Thay cho quy tắc "một eKYC một tài khoản", Hồ sơ Sale trùng số điện thoại hoặc Tài khoản nhận tiền với Sale khác bị gắn cờ chặn chi (FR-70).
++- Quản lý Nhà bán trực tiếp gán Hạng sale. Kiểm soát rủi ro hoặc Quản lý Nhà bán trực tiếp khóa được Sale. Sale bị khóa không lấy được link mới, Link sale cũ ngừng được tính Hoa hồng gốc, và việc chi đi theo FR-72.
++- Hồ sơ Sale là dữ liệu cá nhân. Tài khoản nhận tiền của Sale là dữ liệu nhạy cảm, theo hướng thận trọng (§7, NFR-5).
++
++#### FR-101: Cổng Sale, Link sale và Mã sale
++
++Trong Cổng Sale, Sale xem danh sách Sản phẩm của các Chiến dịch *Đang chạy* mà mình được tham gia, kèm "Bạn nhận X" (FR-95), lọc theo Lĩnh vực, Ngành hàng và Nhà bán. Sale lấy Link sale cho một Sản phẩm hoặc một trang của Nhà bán trực tiếp, hoặc nhận Mã sale do Nhà bán gán.
++
++**Hệ quả (kiểm thử được):**
++- Mỗi Link sale mang Sub_id loại Sale và trỏ tới Điểm nhận click (FR-102). Sub_id không chứa dữ liệu cá nhân.
++- Sale xem được: lượt click; Đơn ghi nhận của mình, gồm mã đơn che một phần, Giá trị thuần, Trạng thái đơn, ngày khóa và lý do khi bị hủy; Hoa hồng sale theo trạng thái; ngày dự kiến được chi (FR-113). Sale không thấy dữ liệu cá nhân người mua.
++- Sale chỉ thấy Sản phẩm của Chương trình sàn khi cờ "Cho Sale lấy link" của Chương trình đó bật (FR-85). Link sale của Chương trình sàn sinh qua Bộ kết nối của Chương trình, mang Sub_id loại Sale.
++- Mỗi Mã sale gắn đúng một Sale và một Chiến dịch. Gỡ Mã sale khỏi Sale thì đơn dùng mã đó sau thời điểm gỡ không quy về Sale đó nữa.
++- Sale bị khóa, hoặc chưa eKYC khi Công tắc eKYC Sale đang bật, không lấy được Link sale mới (FR-100).
++- Cổng Sale là một khu vực của web cho Thành viên (§8) `[ASSUMPTION]`.
++
++#### FR-102: Điểm nhận click, `click_id` và attribution
++
++Mọi Link sale và mọi Link hoàn tiền tới Nhà bán trực tiếp đi qua Điểm nhận click. Điểm nhận click ghi lượt click, cấp `click_id`, rồi chuyển hướng 302 tới trang đích của Nhà bán trực tiếp, với `click_id` trong một tham số URL có tên riêng của nền tảng.
++
++**Hệ quả (kiểm thử được):**
++- Mỗi lượt click có một `click_id` duy nhất. Từ `click_id`, hệ thống truy ra Sub_id (Sale, Thành viên, Bài đăng hoặc khách), Chiến dịch, Sản phẩm và thời điểm click.
++- Bộ kết nối của Nhà bán lưu `click_id` bằng cookie first-party trên tên miền của Nhà bán, do máy chủ đặt (HttpOnly, Secure), rồi ghi `click_id` vào thuộc tính của đơn khi đặt hàng. Mỗi Bộ kết nối có cách dự phòng khi không đọc được cookie (addendum §K) [M-53][M-56].
++- Cookie window theo Chiến dịch: mặc định 30 ngày, trần 90 ngày. Đơn có Thời điểm đặt đơn quá cookie window kể từ lượt click thì được ghi nhận nhưng không tính Hoa hồng gốc.
++- **Giữa các Sale, và giữa Sale với Link hoàn tiền, trong Mạng trực tiếp:** last click. Đơn được quy cho `click_id` mà Nhà bán gửi trong postback, tức lượt click cuối trên trình duyệt người mua [M-72].
++- Đơn có Mã sale của một Sale và `click_id` của người khác thì quy về Sale của Mã sale `[ASSUMPTION]`.
++- **Khử trùng lặp giữa các mạng:** Nhà bán gửi kênh last click trong trường `channel` [M-57]. `channel` là một mạng khác thì đơn được ghi nhận, nhưng không tính Hoa hồng gốc và Phí trên đơn. Thiếu `channel` thì đơn được tính cho Mạng trực tiếp, trừ khi hợp đồng của Nhà bán khai khác `[ASSUMPTION]`.
++- Điểm nhận click không phụ thuộc luồng lõi: vẫn chuyển hướng được khi các phần khác của hệ thống đang lỗi (NFR-16).
++- Mã nhúng JavaScript (FR-105) không bảo đảm cookie window 30 ngày trên Safari, vì ITP giới hạn cookie do script đặt [M-53].
++
++#### FR-103: Ghi nhận đơn qua Postback S2S
++
++Postback S2S là cách ghi nhận đơn nền của Mạng trực tiếp. Máy chủ của Nhà bán trực tiếp, hoặc plugin, gửi postback tới điểm nhận postback của nền tảng khi đơn được tạo, và khi trạng thái hoặc giá trị đơn thay đổi. Postback mang tối thiểu: mã Nhà bán, mã Chiến dịch, `click_id` hoặc Mã sale, mã đơn, Giá trị thuần, tiền tệ, `channel`, trạng thái, thời điểm phát sinh, thời điểm gửi, và cờ thử nghiệm. Bộ trường đầy đủ ở addendum §K [M-56][M-58].
++
++**Hệ quả (kiểm thử được):**
++- **Xác thực.** Token bí mật theo Nhà bán trực tiếp là bắt buộc. Postback thiếu hoặc sai token bị từ chối và ghi log [M-64][M-68]. Chữ ký HMAC là khuyến nghị: khi Nhà bán bật HMAC, postback sai chữ ký hoặc có thời điểm gửi lệch quá ngưỡng bị từ chối (NFR-17). Danh sách IP cho phép là tùy chọn, mặc định tắt [M-65].
++- **Chống trùng.** Khóa là (Nhà bán, mã đơn của Nhà bán, mã dòng), như FR-21. Gửi lại cùng postback không tạo Đơn ghi nhận mới và không đổi số dư (NFR-4, NFR-17).
++- **Cập nhật trạng thái.** Trước Thời hạn khóa đơn, postback chuyển đơn sang Đã hủy (hủy, hoàn tiền toàn phần) hoặc sửa Giá trị thuần (hoàn tiền một phần). Hệ thống tính lại theo FR-95 và FR-108. Sau khi khóa, postback đổi trạng thái hoặc giá trị bị từ chối kèm lý do "đơn đã khóa", và Nhà bán được hướng tới Giao dịch bù trừ.
++- Postback có cờ thử nghiệm chỉ dùng cho Kiểm tra tích hợp (FR-107). Postback này không tạo Đơn ghi nhận và không sinh Bút toán.
++- Đơn có `click_id` không tồn tại, hết hạn, hoặc thuộc Nhà bán khác thì vào danh sách Đơn chưa quy được (FR-21).
++- Có API gửi lô đơn, xác thực bằng khóa API, để Nhà bán gửi lại đơn bị sót `[ASSUMPTION]`.
++- Mọi postback được lưu nguyên bản cùng kết quả xử lý. Nhà bán xem được trong Cổng Nhà bán; hệ thống phát lại được khi cần (NFR-17).
++
++#### FR-104: Plugin và ứng dụng nền tảng web
++
++Nền tảng cung cấp plugin hoặc ứng dụng cho nền tảng web của Nhà bán trực tiếp. Mỗi plugin là một Bộ kết nối Mạng trực tiếp (FR-86). Plugin làm ba việc: lưu `click_id` khi người mua tới (FR-102); ghi `click_id` vào thuộc tính đơn; gửi đơn và các thay đổi trạng thái về nền tảng bằng postback (FR-103). Plugin cũng đồng bộ danh sách Sản phẩm khi nền tảng web cho phép (FR-114).
++
++Thứ tự làm, theo research K5 [M-50][M-51]:
++1. Đợt 1: WooCommerce và Haravan.
++2. Đợt 2: Sapo.
++3. Đợt 3: Shopify.
++
++Nhanh.vn và KiotViet không có plugin. Nhà bán trên hai nền tảng này dùng Postback S2S hoặc tải file (FR-103, FR-106) [M-44][M-46].
++
++**Hệ quả (kiểm thử được):**
++- Mỗi plugin có bộ kiểm thử hợp đồng (FR-86), và chỉ phát hành khi đạt Kiểm tra tích hợp trên một cửa hàng thử của nền tảng đó (§9.3 ĐK-15).
++- Plugin xác minh chữ ký webhook khi nền tảng web có ký. Với nền tảng không ký webhook, plugin đối chiếu lại đơn qua API đơn trước khi gửi postback [M-23][M-30].
++- Plugin phản hồi webhook trong thời hạn của nền tảng, để nền tảng không xóa đăng ký webhook [M-23].
++- Plugin bị gỡ hoặc mất quyền truy cập thì Chủ Nhà bán và Quản lý Nhà bán trực tiếp nhận cảnh báo. Chương trình chạy bằng cách dự phòng (FR-106) cho tới khi tích hợp lại.
++- Chương trình đã từng có đơn, nay có lượt click mà không nhận postback nào trong 7 ngày `[ASSUMPTION]`, thì Chủ Nhà bán và Quản lý Nhà bán trực tiếp nhận cảnh báo "tích hợp có thể đã hỏng".
++- Phiên bản plugin mới phải đạt Kiểm tra tích hợp trên cửa hàng thử trước khi phát hành.
++
++#### FR-105: Mã nhúng JavaScript
++
++Web nhỏ không dùng nền tảng có plugin, và không tự làm được postback, thì gắn Mã nhúng JavaScript của nền tảng vào trang đích và trang cảm ơn. Mã nhúng là một Bộ kết nối Mạng trực tiếp (FR-86).
++
++**Hệ quả (kiểm thử được):**
++- Mã nhúng đọc `click_id` từ URL, lưu lại, và gửi đơn từ trang cảm ơn kèm mã đơn, Giá trị thuần và `click_id`.
++- Đơn từ Mã nhúng mang nhãn nguồn "mã nhúng". Mã nhúng không gửi được thay đổi trạng thái, nên đơn chỉ hủy hoặc sửa được qua Cổng Nhà bán hoặc tải file (FR-106).
++- Cổng Nhà bán ghi rõ giới hạn: trên Safari, cookie do script đặt chỉ giữ tối đa 7 ngày, nên Mã nhúng không bảo đảm cookie window của Chiến dịch [M-53].
++- Đơn từ Mã nhúng vẫn được chống trùng theo mã đơn (FR-103), và vẫn đi qua quy tắc gian lận (FR-116).
++- Mã nhúng có công tắc riêng (FR-91).
++
++#### FR-106: Xác nhận đơn trong Cổng Nhà bán và tải file
++
++Đây là cách ghi nhận dự phòng, dùng được cùng mọi cách khác. Trong Cổng Nhà bán, Chủ Nhà bán hoặc Kế toán Nhà bán:
++- xác nhận Đã duyệt sớm, hủy, hoặc sửa Giá trị thuần của đơn trước khi khóa;
++- nhập đơn bị sót, kèm `click_id` hoặc Mã sale;
++- tải file CSV hoặc Excel theo mẫu, để tạo đơn hoặc cập nhật trạng thái hàng loạt.
++
++**Hệ quả (kiểm thử được):**
++- Nhập tay hoặc tải file vẫn chống trùng theo (Nhà bán, mã đơn của Nhà bán, mã dòng) (FR-21). Tải lại cùng file không tạo đơn trùng.
++- Hệ thống báo dòng lỗi của file và không áp phần lỗi.
++- Đơn nhập tay hoặc từ file phải có `click_id` hoặc Mã sale hợp lệ, và lượt click phải nằm trong cookie window (FR-102). Không có thì đơn không được quy cho Sale hay Thành viên nào.
++- Xác nhận Đã duyệt sớm làm đơn bị khóa ngay (FR-108).
++- Hủy hoặc giảm giá trị đơn phải chọn lý do: hủy, trả hàng, gian lận, hoặc khác. Sale thấy lý do trên đơn (FR-101).
++- Đơn tạo bằng nhập tay hoặc từ file mang nhãn nguồn. Nhãn hiện khi Kế toán xác minh Yêu cầu chi trả của Sale (FR-29).
++- Tỉ lệ đơn bị hủy của mỗi Nhà bán trực tiếp được theo dõi. Vượt ngưỡng (mặc định 30% trong 30 ngày, từ 20 đơn `[ASSUMPTION]`) thì Quản lý Nhà bán trực tiếp nhận cảnh báo để rà tranh chấp.
++- Sale gửi được Khiếu nại "đơn bị hủy sai" cho đơn bị Nhà bán hủy (FR-66). Quản lý Nhà bán trực tiếp xử lý tranh chấp với Nhà bán.
++
++#### FR-107: Kiểm tra tích hợp
++
++Trong Cổng Nhà bán, Chủ Nhà bán chạy Kiểm tra tích hợp cho cách ghi nhận đang dùng. Công cụ chạy lần lượt:
++1. lượt click thử qua Điểm nhận click, kiểm `click_id` tới được trang đích;
++2. `click_id` được lưu lại bằng cookie hoặc thuộc tính đơn, theo Bộ kết nối;
++3. đơn thử: postback có cờ thử nghiệm tới, xác thực đạt, đủ trường bắt buộc, `click_id` khớp lượt click thử;
++4. gửi lại cùng đơn thử không tạo đơn trùng;
++5. hủy hoặc hoàn tiền đơn thử, và trạng thái mới tới được nền tảng;
++6. trường `channel` có mặt và đúng giá trị.
++
++**Hệ quả (kiểm thử được):**
++- Mỗi bước báo đạt hoặc không đạt, kèm lý do và gợi ý sửa. Bước không áp cho một cách ghi nhận thì ghi "không áp dụng", ví dụ bước 5 với Mã nhúng.
++- Chương trình của Nhà bán trực tiếp chỉ sang *Đang mở* khi lần Kiểm tra tích hợp gần nhất đạt mọi bước áp dụng (FR-88, FR-97).
++- Đơn thử không tạo Đơn ghi nhận, không sinh Bút toán, không tạm giữ Số dư trả trước.
++- Kết quả được lưu theo ngày, Bộ kết nối và phiên bản plugin. Kiểm tra tích hợp được chạy lại khi Nhà bán đổi cách ghi nhận, khi plugin có phiên bản mới, và định kỳ mỗi tháng `[ASSUMPTION]`.
++- Quản lý Nhà bán trực tiếp xem được kết quả của mọi Nhà bán trực tiếp để hỗ trợ.
++
++#### FR-108: Thời hạn khóa đơn và duyệt đơn
++
++Mỗi Đơn ghi nhận của Mạng trực tiếp có Thời hạn khóa đơn, tính từ Thời điểm đặt đơn. Mặc định bằng thời hạn trả hàng khai trong Chiến dịch cộng 7 ngày, tối đa 90 ngày [M-59][M-60].
++
++**Hệ quả (kiểm thử được):**
++- Trước khi khóa, Nhà bán trực tiếp hủy, sửa Giá trị thuần, hoặc xác nhận Đã duyệt sớm (FR-103, FR-106). Mỗi lần sửa, các con số của FR-95 được tính lại, và Bút toán đi theo FR-24.
++- Khi hết Thời hạn khóa đơn mà đơn chưa bị hủy:
++  - cờ tự duyệt bật (mặc định): đơn tự sang Đã duyệt và bị khóa [M-60];
++  - cờ tự duyệt tắt: đơn giữ Chờ duyệt và mang nhãn "quá hạn duyệt". Chủ Nhà bán nhận nhắc mỗi ngày, Quản lý Nhà bán trực tiếp nhận cảnh báo. Quá 14 ngày sau hạn `[ASSUMPTION]` mà Nhà bán chưa xử lý thì Chiến dịch chuyển sang *Nền tảng tạm dừng*.
++- Thời hạn khóa đơn tính ra lớn hơn 90 ngày thì lấy 90 ngày.
++- Thời hạn khóa đơn của một đơn được chốt lúc tạo đơn. Đổi thời hạn trả hàng của Chiến dịch chỉ áp cho đơn mới.
++- Đơn Đã duyệt là đơn đã khóa. Sau khi khóa, mọi điều chỉnh đi qua Giao dịch bù trừ [M-58]. Chủ Nhà bán đề xuất kèm lý do và bằng chứng; Quản lý Nhà bán trực tiếp rà rồi chuyển đề xuất; việc duyệt theo ma trận Quyền bổ sung ở §4.2.
++- Giao dịch bù trừ được duyệt thì:
++  - số Nhà bán phải trả giảm hoặc tăng tương ứng: hoàn vào Số dư trả trước, hoặc ghi vào hóa đơn kế tiếp;
++  - Phí trên đơn chỉ được hoàn khi quy tắc có cờ "hoàn được" (FR-95);
++  - Hoa hồng sale hoặc Hoàn tiền đơn đã ghi chỉ bị điều chỉnh khi Điều khoản Sale cho phép, bằng Bút toán Điều chỉnh có duyệt (FR-26) `[ASSUMPTION]`.
++- Sale thấy ngày khóa của từng đơn trong Cổng Sale (FR-101).
++
++#### FR-109: Tài khoản trả trước
++
++Nhà bán trực tiếp chọn Tài khoản trả trước thì trả trước cho dịch vụ của nền tảng. Đây là phí dịch vụ trả trước cho chính nền tảng, không phải ví [M-11].
++- **Nạp tiền:** chuyển khoản hoặc quét VietQR, có Mã nạp trong nội dung. Hệ thống khớp tự động khoản nạp theo Mã nạp khi nhập sao kê của tài khoản nhận tiền nạp.
++- **Hóa đơn:** mỗi lần nạp có một hóa đơn (FR-111).
++- **Dùng tiền:** khi có đơn, hệ thống tạm giữ Tổng Nhà bán trả tạm tính. Khi đơn Đã duyệt thì trừ. Khi đơn bị hủy thì hoàn phần tạm giữ về phần còn dùng được.
++- **Không rút, không chuyển:** Nhà bán không rút được Số dư trả trước, và không chuyển được cho bên khác. Số dư chỉ được hoàn khi chấm dứt hợp đồng.
++
++**Hệ quả (kiểm thử được):**
++- Khoản nạp khớp đúng Mã nạp được cộng vào Số dư trả trước, sau khi trừ Phí nạp tiền nếu có (FR-94). Khoản nạp sai hoặc thiếu Mã nạp vào hàng đợi của Kế toán công nợ. Khớp tay cần một tài khoản khác xác nhận (§4.2).
++- Nhập lại cùng sao kê không cộng tiền hai lần.
++- Tạm giữ, trừ và hoàn đều là bút toán ở Sổ cái Chủ hệ thống, có khóa idempotent theo đơn (NFR-4).
++- Đơn Đã duyệt được trừ đủ thì đạt Điều kiện khả dụng (FR-25). Bút toán Hoa hồng sale hoặc Bút toán của Thành viên chuyển khả dụng.
++- Phần còn dùng được không đủ để tạm giữ cho một đơn mới thì đơn vẫn được ghi nhận. Phần thiếu ghi vào Phải thu Nhà bán trực tiếp, và Chiến dịch chuyển *Tạm dừng do thanh toán* (FR-99). Hoa hồng sale của đơn đó ở *Chờ nhãn hàng thanh toán* tới khi Nhà bán nạp đủ (FR-113).
++- Phần còn dùng được xuống dưới ngưỡng cảnh báo thì Chủ Nhà bán và Kế toán Nhà bán nhận cảnh báo. Ngưỡng mặc định bằng tổng Tổng Nhà bán trả của 7 ngày gần nhất `[ASSUMPTION]`.
++- **Hoàn số dư khi chấm dứt hợp đồng.** Kế toán công nợ đề xuất, Owner duyệt. Số hoàn = Số dư trả trước − phần tạm giữ của đơn chưa khóa − Phải thu Nhà bán trực tiếp. Hệ thống chỉ cho đề xuất sau khi đơn cuối cùng đã khóa. Tiền hoàn chuyển tới tài khoản ngân hàng đứng tên Nhà bán đã khai lúc đăng ký (FR-97).
++- **Công tắc Tài khoản trả trước** (FR-91) tắt được riêng hình thức này, ví dụ khi ý kiến pháp lý về NĐ 52/2024 bất lợi (§9.3 ĐK-12, R-26). Khi tắt: không nhận khoản nạp mới; Nhà bán trực tiếp đang dùng được chuyển sang Hợp đồng đối soát, với Hạn mức công nợ do Owner duyệt; Số dư trả trước còn lại được dùng tiếp cho đơn tới khi hết, hoặc được hoàn theo quy trình trên `[ASSUMPTION]`.
++- Cổng Nhà bán gọi đây là "Tài khoản trả trước" và "nạp tiền", không dùng từ "ví" (NFR-9).
++
++#### FR-110: Hợp đồng đối soát và Hạn mức công nợ
++
++Nhà bán trực tiếp chọn Hợp đồng đối soát thì trả sau theo tháng [M-12]. Mỗi Hợp đồng đối soát có Hạn mức công nợ, hạn thanh toán hóa đơn (mặc định 15 ngày kể từ ngày lập `[ASSUMPTION]`), và cơ sở của Phí dịch vụ (FR-94).
++
++**Hệ quả (kiểm thử được):**
++- Đầu mỗi tháng, hệ thống lập hóa đơn đối soát cho các đơn bị khóa trong tháng trước, cộng Phí định kỳ, Phí tối thiểu tháng và Giao dịch bù trừ đã duyệt (FR-111).
++- Dư nợ = hóa đơn chưa thanh toán + Tổng Nhà bán trả tạm tính của đơn chưa lập hóa đơn. Dư nợ vượt Hạn mức công nợ thì Chiến dịch tự chuyển *Tạm dừng do thanh toán*; dư nợ về dưới hạn mức thì Chiến dịch tự chạy lại (FR-99).
++- Có hóa đơn quá hạn thì Chiến dịch tự dừng, Phí trả chậm áp theo Chính sách phí nếu có, và Chủ Nhà bán cùng Kế toán công nợ nhận nhắc.
++- Thanh toán của một hóa đơn được ghi nhận thì mọi đơn trong hóa đơn đó đạt Điều kiện khả dụng (FR-25). Thanh toán thiếu thì phân bổ cho đơn cũ trước `[ASSUMPTION]`. Đơn chưa được phân bổ giữ *Chờ nhãn hàng thanh toán* (FR-113).
++- Hạn mức công nợ là thay đổi cấu hình tài chính: Kế toán công nợ đề xuất, Owner duyệt (§4.2).
++- Hóa đơn quá hạn 90 ngày `[ASSUMPTION]` vào hàng đợi xử lý nợ. Owner chọn tiếp tục đòi, hoặc ghi Tổn thất. Với Hoa hồng sale đang chờ của các đơn đó, Owner chọn Chủ hệ thống tự chi (ghi Tổn thất) hoặc hủy theo Điều khoản Sale. Sale nhận thông báo (R-27).
++
++#### FR-111: Hóa đơn và ghi nhận thanh toán của Nhà bán trực tiếp
++
++Hệ thống lập hóa đơn cho Nhà bán trực tiếp: một hóa đơn cho mỗi lần nạp Tài khoản trả trước, và một hóa đơn đối soát mỗi tháng cho Hợp đồng đối soát. Hóa đơn điện tử xuất qua nhà cung cấp hóa đơn điện tử (§4.3).
++
++**Hệ quả (kiểm thử được):**
++- Hóa đơn lần nạp ghi số tiền nạp, và Phí nạp tiền nếu có. Mỗi tháng, Nhà bán dùng Tài khoản trả trước nhận thêm bảng kê sử dụng: đơn đã trừ, Phí đã thu, Số dư trả trước đầu và cuối tháng [M-11].
++- Hóa đơn đối soát liệt kê từng đơn: mã đơn, Thời điểm đặt đơn, Giá trị thuần, Hoa hồng gốc, từng Phí và Tổng Nhà bán trả; cùng Phí không gắn đơn và Giao dịch bù trừ.
++- Hóa đơn mặc định xuất trên tổng số tiền Nhà bán trả, gồm Hoa hồng gốc và Phí `[ASSUMPTION]`, cho tới khi có trả lời về cách xuất (§9.3 ĐK-13, §13 Q31).
++- Thanh toán hóa đơn đối soát được khớp tự động theo mã hóa đơn trong nội dung chuyển khoản, khi nhập sao kê. Khoản không khớp vào hàng đợi của Kế toán công nợ, như FR-109.
++- Hóa đơn đã xuất không sửa được. Điều chỉnh đi qua hóa đơn điều chỉnh, hoặc qua Giao dịch bù trừ ở hóa đơn kế tiếp.
++- Cổng Nhà bán tải được mọi hóa đơn và bảng kê.
++
++#### FR-112: Quy đơn và ghi tiền cho đơn của Mạng trực tiếp
++
++Khi một đơn của Mạng trực tiếp được ghi nhận, hệ thống quy đơn theo Sub_id lấy từ `click_id` hoặc Mã sale (FR-102), rồi tính các con số theo FR-95.
++
++**Hệ quả (kiểm thử được):**
++- **Sub_id loại Sale:** hệ thống sinh Bút toán Hoa hồng sale ở trạng thái chờ duyệt trong Sổ hoa hồng sale của Sale đó (FR-113). Không có Bút toán nào cho Thành viên.
++- **Sub_id loại Thành viên**, tức người mua tự mua qua app hoàn tiền, không có Sale: Hoa hồng gốc là Hoa hồng thực tế của đơn và về Chủ hệ thống. Chính sách hoàn tiền chia cho Thành viên như với Sàn TMĐT: Bút toán Hoàn tiền đơn, Thưởng giới thiệu và Thưởng khuyến mại theo FR-24, FR-32, FR-39.
++- **Sub_id loại Bài đăng hoặc khách:** Hoa hồng gốc ghi doanh thu cho Chủ hệ thống, như FR-21.
++- Mọi trường hợp đều tính Phí phía Nhà bán, và Nhà bán trực tiếp trả Tổng Nhà bán trả.
++- Đơn của Mạng trực tiếp dùng chung Trạng thái đơn (FR-22). Đơn sang Đã duyệt khi bị khóa (FR-108). Bút toán khả dụng khi Chủ hệ thống đã nhận tiền của Nhà bán cho đơn đó (FR-25, FR-109, FR-110).
++- Đơn bị hủy trước khi khóa thì mọi Bút toán của đơn bị đảo (FR-24), và phần tạm giữ ở Tài khoản trả trước được hoàn (FR-109).
++- Đơn có `channel` là mạng khác, hoặc ngoài cookie window, thì vẫn được ghi nhận, nhưng Hoa hồng gốc bằng 0 và không có Bút toán (FR-102).
++
++#### FR-113: Hoa hồng sale và chi trả cho Sale
++
++Mỗi Sale có một Sổ hoa hồng sale. Bút toán Hoa hồng sale có các trạng thái hiển thị:
++- *chờ duyệt*: đơn chưa khóa;
++- *Chờ nhãn hàng thanh toán*: đơn Đã duyệt, nhưng Chủ hệ thống chưa nhận tiền của Nhà bán trực tiếp cho đơn đó;
++- *đã khả dụng*: chờ Kỳ chi trả;
++- *đã chi ở Kỳ chi trả [tháng]*;
++- *bị hủy*, kèm lý do.
++
++**Hoa hồng sale chỉ được chi khi Chủ hệ thống đã nhận tiền của Nhà bán trực tiếp cho đơn đó** [M-16].
++
++**Hệ quả (kiểm thử được):**
++- Sổ hoa hồng sale dùng đúng các quy tắc của Sổ hoàn tiền ở §5.7: Bút toán bất biến, Bút toán đảo, Số dư khả dụng có thể âm sau thu hồi, Khóa chi, Kỳ chi trả, Yêu cầu chi trả, Lô chi trả, kiểm tên chủ tài khoản, đối chiếu sao kê (FR-24 đến FR-30, FR-90).
++- Yêu cầu chi trả của Sổ hoa hồng sale được tạo ở thời điểm chốt của Kỳ chi trả chung, khi Số dư khả dụng từ ngưỡng chi trả của Sale trở lên (mặc định 200.000đ, FR-94). Yêu cầu chi tới Tài khoản nhận tiền của Hồ sơ Sale.
++- Yêu cầu chi trả của Sale áp Chính sách thuế theo loại Sale (FR-89, FR-96), và Phí chi trả phía Sale nếu có (FR-94).
++- Bút toán ở *Chờ nhãn hàng thanh toán* không vào Kỳ chi trả nào. Cổng Sale ghi rõ lý do, nhưng không hiện công nợ cụ thể của Nhà bán `[ASSUMPTION]`.
++- Khi Nhà bán nạp đủ tiền hoặc thanh toán hóa đơn, các Bút toán liên quan chuyển khả dụng ngay, và đi vào Kỳ chi trả kế tiếp có thời điểm chốt sau đó.
++- Sale nhận thông báo khi có đơn mới, khi đơn bị hủy hoặc sửa, khi Hoa hồng sale khả dụng, và theo các mốc của Kỳ chi trả (FR-57, FR-58).
++- Phí gói nâng cấp phía Sale, nếu có, được trừ bằng Bút toán Phí Sale vào Số dư khả dụng khi đủ tiền. Không đủ thì gói không được gia hạn, và không tạo số dư âm `[ASSUMPTION]`.
++- Ứng trước Hoa hồng sale chưa làm ở bản đầu (§9.2) [M-17].
++
++#### FR-114: Sản phẩm của Nhà bán trực tiếp trong app hoàn tiền
++
++Sản phẩm của Nhà bán trực tiếp hiện cho Thành viên như Sản phẩm của mọi Nhà bán khác, theo Năng lực của Chương trình (FR-81): Cửa hàng hoàn tiền, thẻ tóm tắt khi dán link website của Nhà bán, Deal, so sánh giá, Sản phẩm nổi bật, Social Publisher.
++
++**Hệ quả (kiểm thử được):**
++- Danh sách Sản phẩm lấy từ plugin (FR-104), hoặc từ datafeed CSV hay XML của Bộ kết nối chung (FR-86). Không cào website của Nhà bán (NFR-12).
++- Link gốc trỏ về website của Nhà bán trực tiếp được nhận diện theo tên miền đã xác minh (FR-5, FR-97).
++- Link hoàn tiền tới Nhà bán trực tiếp đi qua Điểm nhận click và mang Sub_id loại Thành viên (FR-102).
++- Hoàn tiền dự kiến tính từ quy tắc hoa hồng của Chiến dịch đang chạy và Chính sách hoàn tiền (FR-7). Sản phẩm không thuộc Chiến dịch nào *Đang chạy* thì bị ẩn khỏi Cửa hàng hoàn tiền, Deal và Sản phẩm nổi bật `[ASSUMPTION]`.
++- Sản phẩm ở vị trí có Phí hiển thị nổi bật (FR-94) mang nhãn "Được tài trợ" `[ASSUMPTION]`.
++
++#### FR-115: Tuân thủ của Mạng trực tiếp
++
++Mạng trực tiếp làm các nghĩa vụ của bên cung cấp dịch vụ tiếp thị liên kết theo Điều 25 Luật 122/2025, trừ eKYC (R-25), cùng các nghĩa vụ quảng cáo liên quan [M-82][M-83][M-102].
++
++**Hệ quả (kiểm thử được):**
++- **Sàng lọc Nhà bán** khi tiếp nhận và định kỳ, theo FR-97.
++- **Gỡ link.** Khi tự phát hiện hoặc có Yêu cầu gỡ (FR-65), Quản lý Nhà bán trực tiếp gỡ Link sale, Mã sale, Sản phẩm hoặc Chiến dịch vi phạm. Link bị gỡ ngừng chuyển hướng qua Điểm nhận click. Sale và Nhà bán nhận thông báo kèm lý do. Mỗi lần gỡ lưu thời điểm nhận và thời điểm hoàn tất.
++- **Cung cấp thông tin cho cơ quan quản lý TMĐT** khi được yêu cầu. Owner xuất được Hồ sơ Sale, Link sale, lượt click và đơn theo Nhà bán, Sản phẩm hoặc khoảng thời gian. Mục tiêu xử lý trong 24 giờ `[ASSUMPTION]`, theo mốc NĐ 248/2026 đặt cho nền tảng [M-85]. Mỗi lần xuất được ghi Nhật ký kiểm toán.
++- **Điều khoản Sale** theo FR-100. Khi Điều khoản Sale đổi, Sale phải đồng ý lại trước khi lấy link mới.
++- **Điều khoản Nhà bán trực tiếp** có tối thiểu: cung cấp thông tin Sản phẩm trung thực cho Sale (Điều 15a Luật Quảng cáo) [M-102]; có giấy tờ của Sản phẩm đặc biệt (FR-80); không khai sai trạng thái đơn để né hoa hồng; khai đúng trường `channel`.
++- Cổng Sale nhắc Sale gắn nhãn quảng cáo khi đăng Link sale, như Nhãn bắt buộc của Bài đăng (FR-52) `[ASSUMPTION]`.
++
+ ## 6. Yêu cầu phi chức năng xuyên suốt
+@@ -2018,3 +2585,3 @@ Hệ thống ghi Nhật ký kiểm toán cho mọi thao tác sau:
+   - Xử lý lặp cùng một sự kiện đồng bộ, cùng một postback, cùng một file hay cùng một thao tác CMS không làm đổi số dư.
+-  - **Sổ cái Chủ hệ thống:** mỗi Bút toán của Thành viên có bút toán đối ứng trong sổ cái, với tối thiểu các tài khoản: Phải thu kênh (theo Chương trình), Phải trả Thành viên (chờ duyệt, khả dụng, đang khóa chi), Phải thu Thành viên (số dư âm), Thuế khấu trừ phải nộp, Doanh thu giữ lại, Chi phí thưởng, Tổn thất.
++  - **Sổ cái Chủ hệ thống:** mỗi Bút toán của Thành viên có bút toán đối ứng trong sổ cái, với tối thiểu các tài khoản: Phải thu kênh (theo Chương trình), Phải trả Thành viên (chờ duyệt, khả dụng, đang khóa chi), Phải thu Thành viên (số dư âm), Thuế khấu trừ phải nộp, Doanh thu giữ lại, Chi phí thưởng, Tổn thất. Mạng trực tiếp thêm: Tiền trả trước của Nhà bán trực tiếp (tạm giữ, còn dùng được), Phải thu Nhà bán trực tiếp, Phải trả Sale (chờ duyệt, Chờ nhãn hàng thanh toán, khả dụng, đang khóa chi), Doanh thu Phí.
+   - Mỗi ngày có tác vụ đối chiếu, gồm:
+@@ -2025,4 +2592,5 @@ Hệ thống ghi Nhật ký kiểm toán cho mọi thao tác sau:
+     - Phải thu kênh khớp các Kỳ đối soát (FR-23).
++    - Số dư trả trước của mỗi Nhà bán trực tiếp khớp với: khoản nạp đã khớp − Phí nạp tiền − số đã trừ ± Giao dịch bù trừ − số đã hoàn (FR-109).
+ - **NFR-5 Bảo mật:**
+-  - Tài khoản nhận tiền, số điện thoại và thông tin xác thực tích hợp được mã hóa khi lưu.
++  - Tài khoản nhận tiền, số điện thoại, thông tin xác thực tích hợp và khóa postback của Nhà bán trực tiếp được mã hóa khi lưu.
+   - Mọi kết nối dùng HTTPS.
+@@ -2044,3 +2612,3 @@ Hệ thống ghi Nhật ký kiểm toán cho mọi thao tác sau:
+   - Múi giờ Asia/Ho_Chi_Minh cho mọi mốc thời gian và Kỳ hiệu lực.
+-  - Giao diện và nội dung truyền thông không gọi Sổ hoàn tiền là ví, và không dùng các từ "ví", "nạp", "số dư ví". Dùng "chi trả" và "Yêu cầu chi trả" thay cho "rút tiền"; Thành viên không có thao tác rút tiền (FR-28, §7).
++  - Giao diện và nội dung truyền thông không gọi Sổ hoàn tiền là ví, và không dùng các từ "ví", "nạp", "số dư ví". Dùng "chi trả" và "Yêu cầu chi trả" thay cho "rút tiền"; Thành viên không có thao tác rút tiền (FR-28, §7). Riêng Cổng Nhà bán dùng "nạp tiền" và "Số dư trả trước" cho Tài khoản trả trước, nhưng không dùng "ví" (FR-109).
+ - **NFR-10 Tuân thủ giới hạn bên ngoài:**
+@@ -2073,2 +2641,18 @@ Hệ thống ghi Nhật ký kiểm toán cho mọi thao tác sau:
+   - Hai người sửa cùng một bản ghi thì người lưu sau được báo xung đột và không ghi đè.
++- **NFR-16 Điểm nhận click:**
++  - Sẵn sàng 99,9% mỗi tháng `[ASSUMPTION]`. Mức này cao hơn NFR-3, vì Điểm nhận click lỗi thì người mua của mọi Sale không tới được Nhà bán.
++  - Độ trễ chuyển hướng phía máy chủ p95 ≤ 150 ms, p99 ≤ 500 ms `[ASSUMPTION]`.
++  - Chịu được 500 lượt click mỗi giây lúc đỉnh `[ASSUMPTION]`.
++  - Điểm nhận click chạy tách khỏi luồng lõi. Khi luồng lõi lỗi, Điểm nhận click vẫn cấp `click_id`, vẫn chuyển hướng, và ghi lượt click vào hàng đợi để xử lý sau, không mất lượt click nào.
++  - Mỗi `click_id` là duy nhất trên toàn hệ thống và không đoán được.
++- **NFR-17 Điểm nhận postback:**
++  - Sẵn sàng 99,9% mỗi tháng `[ASSUMPTION]`.
++  - Trả phản hồi p95 ≤ 2 giây `[ASSUMPTION]`, dưới hạn 5 giây mà Haravan chờ webhook [M-23]. Xử lý nghiệp vụ chạy sau, không chặn phản hồi.
++  - Chống trùng: cùng một postback gửi lại bao nhiêu lần cũng không tạo đơn mới và không đổi số dư (NFR-4).
++  - Postback được lưu nguyên bản trước khi xử lý. Lỗi xử lý không làm mất postback; postback lỗi phát lại được.
++  - Khi HMAC đang bật, postback có thời điểm gửi lệch quá 15 phút so với giờ máy chủ bị từ chối `[ASSUMPTION]`.
++- **NFR-18 Tách biệt dữ liệu của Cổng Nhà bán và Cổng Sale:**
++  - Mọi truy vấn của Tài khoản Cổng Nhà bán bị giới hạn ở phía máy chủ trong dữ liệu của Nhà bán trực tiếp của tài khoản đó. Sale chỉ truy cập được lượt click, đơn và Bút toán của mình.
++  - Cổng Nhà bán không nhận dữ liệu cá nhân của Sale ngoài tên hiển thị và kênh bán hàng. Cổng Sale không nhận dữ liệu cá nhân của người mua.
++  - Có bộ kiểm thử truy cập chéo, chạy trước mỗi lần phát hành.
+ 
+@@ -2076,5 +2660,12 @@ Hệ thống ghi Nhật ký kiểm toán cho mọi thao tác sau:
+ 
+-Nền tảng chi tiền thật cho người dùng công khai, nên các ràng buộc sau là yêu cầu chứ không phải khuyến nghị. Căn cứ chi tiết nằm ở research D4, D6. Mục này không phải tư vấn pháp lý.
++Nền tảng chi tiền thật cho người dùng công khai, nên các ràng buộc sau là yêu cầu chứ không phải khuyến nghị. Căn cứ chi tiết nằm ở research D4, D6, và ở mục D4, D5 của research mạng affiliate trực tiếp. Mục này không phải tư vấn pháp lý.
+ 
+ - **Không phải ví điện tử.** Theo quyết định của anh, nền tảng chỉ có Sổ hoàn tiền: không nạp tiền, không chuyển tiền giữa Thành viên, không thanh toán. Chủ hệ thống chi tiền bằng chuyển khoản ngân hàng. Thiết kế này giảm rủi ro bị coi là ví điện tử theo NĐ 52/2024 [37]. Giao diện và truyền thông không gọi Sổ hoàn tiền là ví (NFR-9). `[NOTE FOR PM: research vẫn khuyên hỏi luật sư về việc giữ "số dư phải trả" cho người dùng trước khi chi tiền thật; xem §13 Q2.]`
++- **Tài khoản trả trước của Nhà bán trực tiếp (NĐ 52/2024).** Nhà bán trực tiếp được nạp tiền trước cho dịch vụ của chính nền tảng (FR-109). Ví điện tử và "hỗ trợ thu hộ, chi hộ" là dịch vụ trung gian thanh toán, phải có giấy phép của NHNN, vốn tối thiểu 50 tỷ đồng [M-86][M-87][M-88]. Chưa có nguồn nào phân định tiền trả trước cho dịch vụ của chính mạng với thu hộ, chi hộ [M-86][M-88]. PRD dùng cấu trúc theo research K2:
++  - gọi là Tài khoản trả trước, không gọi là ví;
++  - không rút, không chuyển cho bên khác; chỉ hoàn khi chấm dứt hợp đồng;
++  - mỗi lần nạp có hóa đơn, như Awin [M-11];
++  - nền tảng chi Hoa hồng sale bằng tiền của mình theo hợp đồng riêng với Sale, với điều kiện Nhà bán đã thanh toán.
++
++  Tài khoản trả trước có công tắc riêng, chỉ bật khi có ý kiến pháp lý bằng văn bản (§9.3 ĐK-12, R-26). Chưa có ý kiến, hoặc ý kiến bất lợi, thì Nhà bán trực tiếp chỉ dùng Hợp đồng đối soát (FR-110).
+ - **Dữ liệu cá nhân (Luật 91/2025, NĐ 356/2025, hiệu lực 2026-01-01).** Số tài khoản ngân hàng có phải dữ liệu nhạy cảm hay không đang có nguồn mâu thuẫn: danh mục trong văn bản không nêu tên "số tài khoản" [93], nhưng nguồn thứ cấp gộp nó vào "thông tin tài khoản" [40][96]. PRD xử lý theo hướng thận trọng, coi đây là dữ liệu nhạy cảm. Vì nền tảng lưu dữ liệu này ngay khi đăng ký, nhiều khả năng nền tảng mất miễn trừ dành cho doanh nghiệp nhỏ [40]. Yêu cầu kéo theo:
+@@ -2090,2 +2681,3 @@ Nền tảng chi tiền thật cho người dùng công khai, nên các ràng bu
+   - thu dấu vết thiết bị và mạng để chống gian lận có mục đích đồng ý riêng (FR-1).
++  - dữ liệu của Sale (Hồ sơ Sale, Tài khoản nhận tiền của Sale, kênh bán hàng) có mục đích đồng ý riêng (FR-100). Tài khoản nhận tiền của Sale được coi là dữ liệu nhạy cảm theo hướng thận trọng [M-104]. Khi bật eKYC Sale, ảnh CCCD cũng là dữ liệu nhạy cảm, và hồ sơ đánh giá tác động phải cập nhật (§13 Q41).
+ - **Luật TMĐT 122/2025 (hiệu lực 01/07/2026) và NĐ 248/2026.**
+@@ -2096,2 +2688,3 @@ Nền tảng chi tiền thật cho người dùng công khai, nên các ràng bu
+   - **Điều 25 (định danh điện tử).** Bên tạo link hoặc mã giới thiệu cho người tiếp thị liên kết phải xác thực điện tử danh tính người đó trước khi cấp link [89][33]. Cục TMĐT coi đây là điều kiện bắt buộc [91]. Nếu Thành viên chia sẻ Link hoàn tiền hoặc Mã giới thiệu cho người khác (FR-8, FR-38, FR-53), nền tảng có thể bị coi là bên cung cấp dịch vụ và phải eKYC Thành viên. Đây là suy luận, chưa nguồn nào bàn tới. Anh đã quyết định chưa làm eKYC (2026-11-18): Thành viên đăng ký bằng số điện thoại hoặc email như bình thường (FR-1). Anh cũng quyết định để ngỏ các biện pháp bù (eKYC, công tắc tắt Giới thiệu, phát hiện chia sẻ link). Điều kiện xem lại: khi hệ thống lớn, có doanh thu, hoặc có yêu cầu pháp luật; người chịu trách nhiệm là Chủ hệ thống (R-18, §13 Q21). Biện pháp bù đang có là kiểm tên chủ tài khoản ngân hàng trả về lúc chuyển khoản (FR-29).
++  - **Mạng trực tiếp, Điều 25 và Điều 26.** Research cho rằng với Mạng trực tiếp, nền tảng là bên cung cấp dịch vụ tiếp thị liên kết, kể cả khi link trỏ về website riêng của Nhà bán, vì "nền tảng TMĐT" gồm cả loại kinh doanh trực tiếp [M-81][M-82]. Điều 25 buộc bên đó: (a) xác thực điện tử danh tính người tiếp thị trước khi cấp link hoặc mã; (b) từ chối hàng cấm, hàng đa cấp không giấy chứng nhận, hàng đã bị công khai vi phạm; (c) ngăn chặn và gỡ link vi phạm; (d) cung cấp thông tin cho cơ quan quản lý TMĐT khi được yêu cầu [M-82]. Research đọc đây là nghĩa vụ có hiệu lực từ 01/07/2026, chưa thấy mốc lùi [M-82][M-85]. PRD làm (b), (c), (d) qua FR-97 và FR-115. **Anh quyết định chưa làm eKYC Sale (2026-11-26) và chấp nhận rủi ro**, vì nguồn lực của hệ thống mới. Chỗ gắn eKYC có sẵn, mặc định tắt (FR-100, R-25, §13 Q32). Điều 26 đặt nghĩa vụ tương ứng lên Sale, và PRD đưa vào Điều khoản Sale (FR-100) [M-83].
+ - **Đa cấp (NĐ 40/2018, sửa bởi NĐ 18/2023).** Quan hệ giới thiệu chỉ một cấp, không thu phí, không dùng điểm hay token (FR-33) [38][39]. Các quy tắc thưởng theo % của FR-33 vẫn có thể bị lập luận là hai tầng; anh chấp nhận rủi ro này (R-20).
+@@ -2102,2 +2695,3 @@ Nền tảng chi tiền thật cho người dùng công khai, nên các ràng bu
+   - Page affiliate có thể bị coi là người có ảnh hưởng theo Luật Quảng cáo 75/2025 Điều 15a: phải kiểm tra advertiser và giấy tờ sản phẩm, và không giới thiệu sản phẩm chưa dùng hoặc chưa hiểu [D-40]. Giảm thiểu bằng mẫu bài review, xác nhận của người viết và cờ "đã dùng Sản phẩm" (FR-50, FR-51); xem R-23, §13 Q11.
++  - Sale nhiều khả năng là người chuyển tải sản phẩm quảng cáo theo Luật Quảng cáo 75/2025 Điều 15a: Sale phải thông báo việc quảng cáo, và Nhà bán trực tiếp phải cung cấp thông tin trung thực [M-102][M-103]. PRD đưa các nghĩa vụ này vào Điều khoản Sale và Điều khoản Nhà bán trực tiếp (FR-100, FR-115).
+   - Video và ảnh của Shop được dùng lại nguyên bản, và caption có dòng ghi nguồn media (FR-78). Research làm mới (2026-11-18) xác nhận rủi ro:
+@@ -2110,3 +2704,7 @@ Nền tảng chi tiền thật cho người dùng công khai, nên các ràng bu
+ - **Lĩnh vực có quy định riêng.** Mỗi Lĩnh vực mới phải có Hồ sơ pháp lý trước khi mở (FR-84, FR-88). Danh sách Lĩnh vực và Ngành hàng bị chặn mặc định lấy theo research domain (FR-64). Luật Quảng cáo 75/2025 Điều 15a coi bên chuyển tải quảng cáo phải chịu trách nhiệm về nội dung. Điều 20 có hai vế: mọi quảng cáo hoạt động kinh doanh phải có giấy đăng ký kinh doanh của Nhà bán, và sản phẩm đặc biệt phải có giấy chứng nhận (FR-80) [D-40][D-41]. Nguồn [D-40] cần kiểm lại.
+-- **Thuế.** Thu nhập affiliate của Chủ hệ thống chịu thuế TNCN 5% [42]. NĐ 253/2026 (hiệu lực 2026-07-01) yêu cầu khấu trừ 10% với khoản chi cho cá nhân từ 5 triệu đồng/lần trở lên [44][98]. Chưa có hướng dẫn nào nói tiền hoàn là thu nhập hay là chiết khấu (§13 Q2). Hệ thống làm sẵn năng lực khấu trừ, mặc định tắt (FR-89), và không chia nhỏ lệnh chi để né ngưỡng. Hệ thống phải xuất được dữ liệu phục vụ thuế (FR-74).
++- **Thuế.** Thu nhập affiliate của Chủ hệ thống chịu thuế TNCN 5% [42]. Với các khoản Chủ hệ thống chi ra:
++  - **Sale:** CV 7403/CT-TMĐT xếp thu nhập affiliate của cá nhân không có hợp đồng lao động là thu nhập kinh doanh, TNCN 5% [M-90][M-91]. Mức 10% cho khoản từ 5 triệu đồng/lần của NĐ 253/2026 chỉ áp cho tiền công vãng lai [M-20]. Nghĩa vụ khấu trừ thay chỉ thấy gắn với nền tảng có cả chức năng đặt hàng và chức năng thanh toán; chưa nguồn nào nói mạng affiliate độc lập phải khấu trừ thay [M-94]. Sale có doanh thu trên 1 tỷ đồng/năm phải dùng hóa đơn; dưới ngưỡng thì dùng bảng kê và chứng từ thanh toán [M-92].
++  - **Thành viên:** chưa có hướng dẫn nào nói tiền hoàn là thu nhập hay là chiết khấu (§13 Q2).
++
++  Vì vậy Chính sách thuế mặc định không khấu trừ cho mọi Loại người nhận, chỉ lưu bảng kê và chứng từ chuyển khoản (FR-96). Mẫu "khấu trừ thay 5% GTGT + 5% TNCN" và mẫu "10% cho khoản từ 5 triệu đồng/lần (tiền công)" có sẵn để bật khi kế toán hoặc cơ quan thuế xác nhận (§9.3 ĐK-5, ĐK-13). FR-89 thực thi Chính sách thuế lúc chi trả. Hệ thống không chia nhỏ lệnh chi để né ngưỡng (FR-89), cảnh báo khi một Sale vượt 1 tỷ đồng/năm (FR-96), và xuất được dữ liệu phục vụ thuế (FR-74). Chưa rõ nền tảng xuất hóa đơn GTGT cho Nhà bán trực tiếp trên tổng tiền hay chỉ trên Phí (§13 Q31).
+ - **Điều khoản chương trình affiliate.**
+@@ -2116,2 +2714,3 @@ Nền tảng chi tiền thật cho người dùng công khai, nên các ràng bu
+   - Hệ thống phải tắt được hoàn tiền cho từng Chương trình mà không ảnh hưởng tới các Chương trình khác. Cách làm: đổi Quyền hoàn tiền, hoặc đặt Tỉ lệ chia bằng 0 cho Chương trình đó qua Chính sách (FR-31, ví dụ 2).
++  - **Link sàn cho Sale.** Phát lại link của tài khoản publisher thường cho Sale có thể vi phạm điều khoản. Lazada cấm Bên Liên Kết Thứ Cấp khi chưa có chấp thuận bằng văn bản (khoản 17, 43(11)) [M-106]. Shopee cấm chuyển nhượng quyền, sửa link bằng công cụ ngoài, nhiều tài khoản trên một thiết bị, và đăng link sàn đối thủ (Điều 13.5, 3.29, 3.14.5, 3.27) [M-110]. Kênh được phép là MCN của Shopee, TAP của TikTok Shop, hoặc chấp thuận của Lazada [M-110][M-118]. Vì vậy cờ "Cho Sale lấy link" mặc định tắt cho từng Chương trình (FR-85, §9.3 ĐK-14). Bị thu hồi Hoa hồng hay bị khóa tài khoản sẽ ảnh hưởng cả app hoàn tiền (R-29).
+ 
+@@ -2121,2 +2720,5 @@ Nền tảng chi tiền thật cho người dùng công khai, nên các ràng bu
+ - **CMS:** ứng dụng web riêng, tách khỏi web cho Thành viên, ưu tiên màn hình máy tính.
++- **Cổng Nhà bán:** ứng dụng web riêng cho Nhà bán trực tiếp, ưu tiên màn hình máy tính `[ASSUMPTION]` (FR-98).
++- **Cổng Sale:** khu vực trong web cho Thành viên (FR-101).
++- **Plugin và ứng dụng nền tảng web:** WooCommerce, Haravan, Sapo, Shopify, theo các đợt ở FR-104.
+ - **App gốc iOS và Android:** không có trong bản phát hành đầu `[ASSUMPTION: plan chỉ nói mã nguồn "sẵn sàng đóng gói"]`.
+@@ -2133,2 +2735,3 @@ Theo quyết định của anh, **mọi tính năng trong plan.md đều thuộc
+ - Trụ cột 4 — Social Publisher: §5.5.
++- Trụ cột 5 — Mạng affiliate trực tiếp: §5.19, cùng Chính sách phí và Chính sách thuế ở §5.8.
+ - Tài khoản và Sổ hoàn tiền: §5.1, §5.6, §5.7.
+@@ -2152,2 +2755,8 @@ Theo quyết định của anh, **mọi tính năng trong plan.md đều thuộc
+ | Involve Asia | Mạng affiliate | Postback có aff_sub1–5 | Dự phòng; xây khi cần thay AccessTrade hoặc Ecomobi `[ASSUMPTION]` |
++| Postback S2S | Mạng trực tiếp | Lấy Đơn ghi nhận (postback, API gửi lô), kiểm tra sức khỏe | Mọi Nhà bán trực tiếp; nền cho Nhanh.vn, KiotViet và hệ thống tự xây |
++| Plugin WooCommerce, ứng dụng Haravan | Mạng trực tiếp, đợt 1 | Lưu `click_id`, gửi đơn và trạng thái, datafeed Sản phẩm | Nhà bán trực tiếp trên hai nền tảng này |
++| Ứng dụng Sapo | Mạng trực tiếp, đợt 2 | Như đợt 1 | Nhà bán trực tiếp trên Sapo |
++| Ứng dụng Shopify | Mạng trực tiếp, đợt 3 | Web pixel và GraphQL Admin API | Nhà bán trực tiếp trên Shopify |
++| Mã nhúng JavaScript | Mạng trực tiếp | Lưu `click_id`, gửi đơn từ trang cảm ơn | Web nhỏ |
++| Xác nhận trong Cổng Nhà bán, tải file | Mạng trực tiếp | Nhập, xác nhận, hủy, sửa đơn; tải file | Dự phòng cho mọi Nhà bán trực tiếp |
+ 
+@@ -2157,5 +2766,6 @@ API của từng Bộ kết nối theo luồng nghiệp vụ nằm ở addendum
+ 1. Tài khoản, Vai trò và Nhật ký kiểm toán.
+-2. Khung Lĩnh vực động (Hồ sơ Lĩnh vực, Chương trình, giao diện Bộ kết nối, Bộ kết nối chung, Thư viện mẫu hoa hồng), các Bộ kết nối ở bảng trên, Dịch vụ chính sách.
++2. Khung Lĩnh vực động (Hồ sơ Lĩnh vực, Chương trình, giao diện Bộ kết nối, Bộ kết nối chung, Thư viện mẫu hoa hồng), các Bộ kết nối ở bảng trên, Dịch vụ chính sách (gồm Chính sách phí và Chính sách thuế).
+ 3. Chuyển đổi link, đồng bộ đơn, Sổ hoàn tiền.
+-4. Các tính năng còn lại.
++4. Mạng trực tiếp: Điểm nhận click, Postback S2S, Cổng Nhà bán, Tài khoản trả trước và Hợp đồng đối soát, Cổng Sale và Sổ hoa hồng sale, Kiểm tra tích hợp; sau đó plugin theo các đợt ở FR-104.
++5. Các tính năng còn lại.
+ 
+@@ -2172,2 +2782,6 @@ API của từng Bộ kết nối theo luồng nghiệp vụ nằm ở addendum
+ - Quy trình đồng ý của người giám hộ cho người dùng chưa thành niên. Bản đầu chỉ nhận người từ 18 tuổi (FR-1).
++- eKYC Sale. Chỗ gắn có sẵn, Công tắc eKYC Sale mặc định tắt; anh chấp nhận rủi ro (FR-100, R-25).
++- Ứng trước Hoa hồng sale [M-17].
++- Plugin cho Nhanh.vn và KiotViet. Hai nền tảng này dùng Postback S2S hoặc tải file (FR-104).
++- Thu tiền Nhà bán trực tiếp qua đơn vị trung gian thanh toán có giấy phép, là phương án dự phòng của research K2.
+ 
+@@ -2182,3 +2796,3 @@ Mọi tính năng vẫn được xây đủ; không tách MVP. Mỗi Điều ki
+ | ĐK-4 | Tính chất pháp lý và thuế của khoản chi hoàn tiền (§13 Q2), hình thức pháp lý của Chủ hệ thống (§13 Q3) | Chi tiền thật | Chủ hệ thống, với luật sư và kế toán | Đăng ký, Link hoàn tiền và Sổ hoàn tiền vẫn chạy; công tắc Yêu cầu chi trả tắt, nên không tạo Yêu cầu chi trả ở thời điểm chốt và Số dư khả dụng cộng dồn (FR-28, FR-91) |
+-| ĐK-5 | Kết luận của kế toán về khấu trừ thuế (§13 Q2) | Khấu trừ thuế (FR-89) | Kế toán | FR-89 giữ trạng thái tắt mặc định |
++| ĐK-5 | Kết luận của kế toán về khấu trừ thuế với tiền hoàn của Thành viên (§13 Q2) | Quy tắc khấu trừ cho Loại người nhận Thành viên (FR-89, FR-96) | Kế toán | Chính sách thuế giữ mặc định không khấu trừ cho Thành viên, chỉ lưu bảng kê (FR-96) |
+ | ĐK-6 | Phân loại nền tảng theo Luật 122/2025 và đăng ký nếu cần (§13 Q3) | Ra mắt công khai | Chủ hệ thống, với luật sư | Mọi Nhà bán giữ ở Thử nghiệm nội bộ; chỉ Thành viên được chỉ định thấy (FR-88) |
+@@ -2189,2 +2803,6 @@ Mọi tính năng vẫn được xây đủ; không tách MVP. Mỗi Điều ki
+ | ĐK-11 | Đối chiếu sao kê chạy được với ngân hàng chi trả (FR-90) `[ASSUMPTION]` | Chi tiền thật | Kế toán | Công tắc Yêu cầu chi trả tắt (FR-28, FR-91) |
++| ĐK-12 | Ý kiến pháp lý bằng văn bản rằng Tài khoản trả trước không phải ví điện tử hay dịch vụ thu hộ, chi hộ theo NĐ 52/2024 (§13 Q30) | Tài khoản trả trước (FR-109) | Chủ hệ thống, với luật sư ngân hàng | Công tắc Tài khoản trả trước tắt; Nhà bán trực tiếp chỉ dùng Hợp đồng đối soát (FR-91, FR-110) |
++| ĐK-13 | Trả lời công văn của cơ quan thuế: mạng affiliate có phải khấu trừ thay cho Sale không, và hóa đơn cho Nhà bán trực tiếp xuất trên tổng tiền hay trên Phí (§13 Q29, Q31) | Mẫu khấu trừ thay của Chính sách thuế (FR-96); cách xuất hóa đơn (FR-111) | Kế toán | Chính sách thuế chạy mặc định không khấu trừ, chỉ lưu bảng kê và chứng từ; mẫu khấu trừ thay ở trạng thái tắt, Owner chỉ bật khi kế toán yêu cầu và ghi lý do; hóa đơn xuất trên tổng tiền `[ASSUMPTION]` |
++| ĐK-14 | Căn cứ để bật cờ "Cho Sale lấy link" cho từng Chương trình sàn: tư cách MCN Shopee, TAP TikTok Shop, chấp thuận bằng văn bản của Lazada, hoặc ghi chú Owner chấp nhận rủi ro (§13 Q36) | Link sàn cho Sale của từng Chương trình (FR-85) | Chủ hệ thống | Cờ "Cho Sale lấy link" giữ tắt; Sale chỉ lấy được Link sale của Nhà bán trực tiếp |
++| ĐK-15 | Kiểm tra tích hợp đạt trên cửa hàng thử cho từng plugin hoặc ứng dụng nền tảng web (FR-104, FR-107) | Từng plugin; Chương trình của từng Nhà bán trực tiếp | Quản lý Nhà bán trực tiếp | Plugin chưa đạt thì chưa phát hành, và Nhà bán trên nền tảng đó dùng Postback S2S hoặc tải file. Nhà bán trực tiếp chưa đạt Kiểm tra tích hợp thì Chương trình không mở (FR-88) |
+ 
+@@ -2195,2 +2813,3 @@ Không thuộc bảng này:
+ - §13 Q16 (quyền dùng lại media của Shop): không chặn ra mắt. Lúc ra mắt, dùng lại media bật cho mọi Nhà bán (FR-78).
++- eKYC Sale theo Điều 25 Luật 122/2025: theo quyết định của anh ngày 2026-11-26, không phải Điều kiện ra mắt; anh chấp nhận rủi ro (R-25, §13 Q32).
+ 
+@@ -2218,3 +2837,3 @@ Không thuộc bảng này:
+ | R-18 | Nền tảng bị coi là bên cung cấp dịch vụ tiếp thị liên kết theo Luật 122/2025 Điều 25 vì Thành viên chia sẻ link hoặc mã, trong khi chưa eKYC Thành viên | Trung bình | Anh chấp nhận rủi ro ở bản đầu và để ngỏ biện pháp bù (§7). Điều kiện xem lại: khi hệ thống lớn, có doanh thu, hoặc có yêu cầu pháp luật; người chịu trách nhiệm: Chủ hệ thống (§13 Q21). Nếu bắt buộc, các phương án: chỉ cấp Link hoàn tiền cho chính người mua, tách Mã giới thiệu khỏi link affiliate, hoặc thêm eKYC [89]. Lazada khoản 43(11) cấm kênh affiliate cấp 2, nên việc Thành viên chia sẻ link cũng là rủi ro điều khoản |
+-| R-19 | Khấu trừ thuế sai: không khấu trừ khi phải khấu trừ, hoặc khấu trừ khi không phải | Trung bình | FR-89 có sẵn nhưng mặc định tắt, chỉ bật khi kế toán xác nhận; không chia nhỏ lệnh chi; mỗi Thành viên có tối đa một Yêu cầu chi trả mỗi Kỳ chi trả (FR-28, §13 Q2) |
++| R-19 | Khấu trừ thuế sai: không khấu trừ khi phải khấu trừ, hoặc khấu trừ khi không phải. Với Sale, nền tảng có thể bị coi là phải khấu trừ thay, dù chưa có nguồn nào nói vậy [M-94] | Trung bình | Chính sách thuế mặc định không khấu trừ, chỉ lưu bảng kê và chứng từ, vì CV 7403 xếp thu nhập của Sale là thu nhập kinh doanh [M-90]; mẫu khấu trừ thay và mẫu 10% có sẵn, chỉ bật khi kế toán hoặc cơ quan thuế xác nhận (FR-96, §9.3 ĐK-5, ĐK-13); không chia nhỏ lệnh chi; mỗi Sổ có tối đa một Yêu cầu chi trả mỗi Kỳ chi trả (FR-28, FR-89); cảnh báo khi Sale vượt 1 tỷ đồng/năm (§13 Q2, Q29) |
+ | R-20 | Quy tắc thưởng giới thiệu theo % (FR-33 quy tắc (b), (c)) bị coi là dấu hiệu đa cấp theo NĐ 40/2018, vì tiền hoàn của người mua cộng thưởng của Người giới thiệu có thể bị lập luận là hai tầng | Trung bình | Anh chấp nhận rủi ro: giữ quy tắc cấu hình theo kỳ, một cấp, không thêm trần, không gửi luật sư (quyết định 2026-11-18). Quan hệ giới thiệu chỉ một cấp, không thu phí (FR-33, §7) |
+@@ -2224,2 +2843,9 @@ Không thuộc bảng này:
+ | R-24 | Quảng cáo sản phẩm đặc biệt (mỹ phẩm, thực phẩm, các nhóm của NĐ 342/2025) qua Social Publisher khi chưa kiểm giấy tờ của Nhà bán, vi phạm Luật Quảng cáo Điều 20 | Trung bình | Anh chấp nhận rủi ro: Social Publisher không có danh sách chặn riêng (quyết định 2026-11-18). Cảnh báo của AI kiểm tra rủi ro và cảnh báo cho người duyệt (FR-49, FR-51); giấy tờ của Nhà bán lưu ở FR-80; danh sách chặn toàn nền tảng vẫn áp (FR-64) |
++| R-25 | eKYC Sale chưa làm. Research cho rằng Điều 25 Luật 122/2025 buộc bên cung cấp dịch vụ tiếp thị liên kết xác thực điện tử danh tính Sale trước khi cấp link, từ 01/07/2026, kể cả link về website riêng của Nhà bán [M-81][M-82]. Nền tảng có thể bị xử phạt hoặc bị buộc dừng cấp Link sale | Cao | Anh chấp nhận rủi ro (quyết định 2026-11-26), lý do nguồn lực của hệ thống mới. Giảm thiểu: Hồ sơ Sale có chỗ gắn eKYC và Công tắc eKYC Sale, mặc định tắt (FR-100, FR-91); chống trùng số điện thoại và Tài khoản nhận tiền (FR-70, FR-116); kiểm tên chủ tài khoản lúc chuyển (FR-29); làm đủ các nghĩa vụ khác của Điều 25 (FR-97, FR-115). Không phải Điều kiện ra mắt (§9.3). Xem lại ở §13 Q32 |
++| R-26 | Tài khoản trả trước bị coi là ví điện tử, hoặc dịch vụ hỗ trợ thu hộ, chi hộ phải có giấy phép NHNN theo NĐ 52/2024 [M-86][M-87][M-88]. Chưa có nguồn nào phân định | Cao | Công tắc riêng, chỉ bật khi có ý kiến pháp lý bằng văn bản (§9.3 ĐK-12); không gọi là ví, không rút, không chuyển; hóa đơn mỗi lần nạp; chi Hoa hồng sale bằng tiền của nền tảng theo hợp đồng riêng (FR-109, §7). Ý kiến bất lợi thì tắt công tắc và chuyển sang Hợp đồng đối soát (FR-110) |
++| R-27 | Nhà bán trực tiếp nợ hoặc không trả: hóa đơn quá hạn, Số dư trả trước không đủ cho đơn đã có, Nhà bán ngừng hoạt động | Trung bình | Hạn mức công nợ; tự dừng Chiến dịch khi vượt hạn mức, có hóa đơn quá hạn hoặc hết Số dư trả trước (FR-99, FR-109, FR-110); Hoa hồng sale chỉ chi khi đã nhận tiền (FR-113); Phí trả chậm (FR-94); hàng đợi xử lý nợ và Tổn thất (FR-110); dashboard Phải thu Nhà bán trực tiếp (FR-73); SM-C7 |
++| R-28 | Gian lận của Sale: cookie stuffing, chèn click trước checkout, đơn ảo, tự mua rồi hủy, một người nhiều tài khoản. Chưa có eKYC nên không áp được quy tắc một danh tính một tài khoản | Cao | Quy tắc gian lận của Mạng trực tiếp: CTC tối thiểu, đơn trễ, CVR theo kênh, proxy, hoàn tiền theo Sale (FR-116); chống trùng số điện thoại và Tài khoản nhận tiền (FR-70); Thời hạn khóa đơn dài hơn thời hạn trả hàng (FR-108); Nhà bán hủy được đơn trước khi khóa (FR-106); chỉ chi khi đã nhận tiền (FR-113); Điều khoản Sale (FR-100) |
++| R-29 | Phát lại link sàn cho Sale từ tài khoản publisher của Chủ hệ thống, khi chưa có MCN, TAP hoặc chấp thuận của Lazada: kênh có thể thu hồi Hoa hồng hoặc khóa tài khoản [M-106][M-110]. Tài khoản đó cũng sinh Link hoàn tiền, nên app hoàn tiền bị ảnh hưởng theo | Cao | Cờ "Cho Sale lấy link" mặc định tắt theo từng Chương trình; chỉ Owner bật, kèm căn cứ hoặc ghi chú chấp nhận rủi ro (FR-85, §9.3 ĐK-14); tắt được ngay; hệ quả khi Chương trình bị Tạm dừng (FR-92). Shopee Điều 3.27 cấm đăng link sàn đối thủ, nên một Sale phát cả link Shopee và link sàn khác có thể vi phạm (§13 Q39) |
++| R-30 | Nền tảng web đổi API hoặc bỏ cơ chế mà plugin dựa vào. Ví dụ: Shopify đã bỏ script ở trang Thank you [M-39]; Haravan xóa đăng ký webhook sau 19 lần lỗi [M-23] | Trung bình | Postback S2S là nền, plugin chỉ là một cách gửi postback (FR-103, FR-104); bộ kiểm thử hợp đồng và Kiểm tra tích hợp định kỳ (FR-86, FR-107); cảnh báo khi có click mà không có postback (FR-104); dự phòng xác nhận trong Cổng Nhà bán hoặc tải file (FR-106) |
++| R-31 | Đối soát chậm: Nhà bán trực tiếp chậm duyệt hoặc chậm thanh toán, Sale chờ lâu mới được chi và rời Mạng trực tiếp | Trung bình | Thời hạn khóa đơn có trần 90 ngày, tự duyệt mặc định bật (FR-108); nhắc việc và tạm dừng Chiến dịch khi đơn quá hạn duyệt (FR-108); hạn thanh toán hóa đơn và tự dừng (FR-110); Cổng Sale hiện rõ *Chờ nhãn hàng thanh toán* và ngày dự kiến được chi (FR-113); SM-15 |
+ 
+@@ -2243,2 +2869,7 @@ Không thuộc bảng này:
+ - **SM-11: Tỉ lệ Lượt chuyển đổi → Đơn ghi nhận** theo Nhà bán và trình duyệt. Chỉ theo dõi; mục tiêu đặt sau tháng đầu vận hành. Đo FR-8, FR-21.
++- **SM-12: Nhà bán trực tiếp hoạt động.** Số Nhà bán trực tiếp có ít nhất một đơn Đã duyệt trong 30 ngày. Mục tiêu 20 ở tháng thứ 6 sau khi Trụ cột 5 mở `[ASSUMPTION]`. Đo FR-97, FR-112.
++- **SM-13: Doanh thu ròng của Mạng trực tiếp.** Phí phía Nhà bán và Phí phía Sale đã thu, cộng phần Hoa hồng gốc Chủ hệ thống giữ lại từ đơn của Thành viên, trừ Tổn thất công nợ. Chỉ theo dõi; mục tiêu đặt sau §13 Q23 và Q35. Đo FR-95, FR-110.
++- **SM-14: Tỉ lệ đơn ghi nhận tự động.** Tỉ lệ Đơn ghi nhận của Mạng trực tiếp đến qua Postback S2S hoặc plugin, trên tổng đơn của Mạng trực tiếp. Mục tiêu ≥ 90% `[ASSUMPTION]`. Đo FR-103, FR-104, FR-106.
++- **SM-15: Thời gian chờ chi của Sale.** Trung vị số ngày từ khi đơn bị khóa tới khi Hoa hồng sale của đơn sang Đã chuyển. Mục tiêu ≤ 35 ngày `[ASSUMPTION]`. Đo FR-108, FR-113.
++- **SM-16: Sale hoạt động.** Số Sale có ít nhất một đơn Đã duyệt trong 30 ngày. Chỉ theo dõi; mục tiêu đặt sau tháng đầu vận hành Trụ cột 5. Đo FR-100, FR-112.
+ 
+@@ -2251,2 +2882,5 @@ Không thuộc bảng này:
+ - **SM-C6: Độ phủ ghép nhóm.** Hạ ngưỡng tin cậy để tăng độ phủ sẽ làm giảm precision. Đối trọng của SM-8.
++- **SM-C7: Phải thu Nhà bán trực tiếp quá hạn**, tổng và theo tuổi nợ. Nới Hạn mức công nợ hoặc bỏ tự dừng để tăng SM-12, SM-13 sẽ làm tăng nợ xấu. Đối trọng của SM-12, SM-13.
++- **SM-C8: Tỉ lệ đơn của Mạng trực tiếp bị hủy, bị gắn cờ gian lận hoặc bị tranh chấp.** Kéo thêm Sale bằng mọi giá làm tăng gian lận và tranh chấp với Nhà bán. Đối trọng của SM-13, SM-16.
++- **SM-C9: Tỉ lệ Hoa hồng sale ở *Chờ nhãn hàng thanh toán* quá 30 ngày.** Mở nhiều Nhà bán trực tiếp không trả tiền làm Sale mất niềm tin. Đối trọng của SM-12, đi kèm SM-15.
+ 
+@@ -2263,3 +2897,4 @@ Các phần sau nằm trong [addendum.md](addendum.md):
+ - định hướng cảm giác và phong cách giao diện lấy từ plan (§A);
+-- bảng đối chiếu tên tính năng trong plan với thuật ngữ PRD, và bảng quyết định của anh sau review ngày 2026-11-18 (§G).
++- bảng đối chiếu tên tính năng trong plan với thuật ngữ PRD, và các bảng quyết định của anh ngày 2026-11-18 và 2026-11-25/26 (§G);
++- gợi ý kỹ thuật cho Mạng trực tiếp: bộ trường postback, cơ chế xác thực, cách lưu `click_id` theo nền tảng web, bảng nền tảng × khả năng tích hợp, thứ tự plugin, mốc phí quốc tế, bộ quy tắc gian lận khởi điểm (§K).
+ 
+@@ -2268,3 +2903,3 @@ Các phần sau nằm trong [addendum.md](addendum.md):
+ 1. **Điều khoản cashback và quyền API của Shopee, Lazada, AccessTrade và Ecomobi.** Các chương trình có cho phép chia Hoa hồng cho người mua không? Tài khoản publisher có được cấp quyền API không? Gộp thêm: danh sách "Hành Vi Bị Cấm" của Shopee affiliate (vị trí đặt link, loại trang), và việc bỏ tham số tracking của publisher khác trong Link gốc (FR-5) có bị coi là chiếm link không. *(quyền API là điều kiện mở từng Chương trình, §9.3 ĐK-1; câu trả lời về cashback không chặn mở, vì Quyền hoàn tiền mặc định là Cho phép (FR-85); không chặn xây khung và luồng lõi)* Người chịu trách nhiệm: Chủ hệ thống, hỏi Shopee và từng Mạng affiliate. Xem lại khi có tài khoản publisher. Kênh cấm cashback rõ thì Admin vận hành đặt *Cấm*; kênh coi việc bỏ tham số tracking là chiếm link thì Admin vận hành tắt việc bỏ tham số ở Chương trình đó (FR-5).
+-2. **Thuế và tính chất pháp lý của khoản chi hoàn tiền.** Tiền hoàn có phải là thu nhập phải khấu trừ 10% khi chi từ 5 triệu/lần theo NĐ 253/2026 không [44][98]? Nếu có, tính ngưỡng trên mỗi Yêu cầu chi trả của Kỳ chi trả (mỗi Thành viên một yêu cầu mỗi kỳ, FR-89) có đủ không, hay phải gộp theo năm? "Số dư phải trả" có bị coi là ví không (research chưa thấy văn bản sửa NĐ 52/2024 [97])? Gộp thêm: cần thông tin định danh nào của người nhận (mã số thuế, CCCD) để kê khai; thời hạn lưu Bút toán, Yêu cầu chi trả và chứng từ chi (dự kiến 10 năm theo luật kế toán; NFR-13). Cần luật sư hoặc kế toán. *(chặn bật FR-89 và chặn chi tiền thật, §9.3 ĐK-4 và ĐK-5)* Người chịu trách nhiệm: kế toán, với luật sư. Xem lại trước khi bật FR-89 và trước khi chốt NFR-13.
++2. **Thuế và tính chất pháp lý của khoản chi hoàn tiền.** Tiền hoàn của Thành viên là thu nhập hay chiết khấu, và có phải khấu trừ không? Research mới cho thấy mức 10% từ 5 triệu đồng/lần của NĐ 253/2026 chỉ áp cho tiền công vãng lai [M-20], còn thu nhập affiliate của cá nhân là thu nhập kinh doanh [M-90]; chưa nguồn nào bàn tới tiền hoàn. Nếu phải khấu trừ, tính theo mỗi lần chi hay cộng dồn năm (FR-96)? "Số dư phải trả" có bị coi là ví không (research chưa thấy văn bản sửa NĐ 52/2024 [97])? Gộp thêm: cần thông tin định danh nào của người nhận (mã số thuế, CCCD) để kê khai; thời hạn lưu Bút toán, Yêu cầu chi trả và chứng từ chi (dự kiến 10 năm theo luật kế toán; NFR-13). Cần luật sư hoặc kế toán. *(chặn bật quy tắc khấu trừ cho Thành viên và chặn chi tiền thật, §9.3 ĐK-4 và ĐK-5)* Người chịu trách nhiệm: kế toán, với luật sư. Xem lại trước khi bật quy tắc khấu trừ cho Thành viên (FR-96) và trước khi chốt NFR-13.
+ 3. **Phân loại nền tảng và hình thức pháp lý của Chủ hệ thống.** Nền tảng có cần pháp nhân và đăng ký theo Luật 122/2025 và NĐ 248/2026 không? Research D6 suy luận rằng nền tảng nhiều khả năng không phải "nền tảng tích hợp" theo Điều 3(6). Chủ hệ thống nên là hộ kinh doanh hay công ty, và ngưỡng 1 tỷ đồng/năm theo NĐ 141/2026 [43] áp thế nào? *(chặn ra mắt công khai và chặn chi tiền thật, §9.3 ĐK-4 và ĐK-6)* Người chịu trách nhiệm: luật sư và kế toán. Xem lại trước lần chi tiền thật đầu tiên.
+@@ -2276,3 +2911,3 @@ Các phần sau nằm trong [addendum.md](addendum.md):
+ 9. **Tài khoản nhận tiền bắt buộc ngay khi đăng ký** có làm giảm tỉ lệ hoàn tất đăng ký không? Việc bắt buộc này có làm việc đồng ý xử lý dữ liệu nhạy cảm không còn tự nguyện không (FR-1)? *(đã xử lý bằng cấu hình ở FR-2: mặc định bắt buộc lúc đăng ký, đổi được sang "trước Yêu cầu chi trả đầu tiên" mà không cần phát hành phiên bản mới)*
+-10. **Ngưỡng chi trả tối thiểu và phí chuyển khoản** (ai chịu). Tần suất chi đã chốt: Kỳ chi trả hằng tháng, chốt ngày 15, chi ngày 20, hệ thống tự tạo Yêu cầu chi trả (quyết định ngày 2026-11-18, FR-28). Cách ghi sổ phí đã có ở FR-29; mặc định Chủ hệ thống chịu phí. Người chịu trách nhiệm: Chủ hệ thống, với kế toán. Xem lại trước khi chốt UX Sổ hoàn tiền.
++10. **Ngưỡng chi trả tối thiểu và phí chuyển khoản** (ai chịu). Tần suất chi đã chốt: Kỳ chi trả hằng tháng, chốt ngày 15, chi ngày 20, hệ thống tự tạo Yêu cầu chi trả (quyết định ngày 2026-11-18, FR-28). Cách ghi sổ phí đã có ở FR-29; mặc định Chủ hệ thống chịu phí. Ngưỡng và Phí chuyển khoản nay là quy tắc của Chính sách phí, giữ mặc định cũ (FR-94). Người chịu trách nhiệm: Chủ hệ thống, với kế toán. Xem lại trước khi chốt UX Sổ hoàn tiền.
+ 11. **Page affiliate có bị coi là "người có ảnh hưởng"** theo Luật Quảng cáo 75/2025 không. *(chặn Social Publisher đăng công khai, §9.3 ĐK-8; R-23)* Người chịu trách nhiệm: Chủ hệ thống, với luật sư.
+@@ -2287,3 +2922,3 @@ Các phần sau nằm trong [addendum.md](addendum.md):
+ 20. **Nguồn giá theo ngày cho so sánh giá Du lịch.** Agoda có API giá theo ngày, nhưng chỉ được so sánh giá qua API, và phải xếp Agoda ít nhất ngang đối thủ có tỉ lệ chuyển đổi tốt nhất [D-18][D-19]. Tài liệu [D-18] là bản v.2023; [D-18] và [D-19] là nguồn cần kiểm lại. Ràng buộc này khai ở FR-85 và áp ở FR-10, FR-17, FR-18. Các Nhà bán du lịch khác chưa rõ. *(Người phụ trách: Chủ hệ thống · xem lại trước khi mở Lĩnh vực Du lịch)*
+-21. **Luật 122/2025 Điều 25.** Khi Thành viên chia sẻ Link hoàn tiền hoặc Mã giới thiệu, nền tảng có phải là "bên cung cấp dịch vụ tiếp thị liên kết" và phải eKYC Thành viên không? Gộp thêm: Lazada khoản 43(11) cấm kênh affiliate cấp 2, nên việc Thành viên chia sẻ link cũng là rủi ro điều khoản. Cần luật sư. *(không chặn ra mắt; anh để ngỏ các biện pháp bù như eKYC, tắt Giới thiệu, phát hiện chia sẻ link)* Người chịu trách nhiệm: Chủ hệ thống. Xem lại khi hệ thống lớn, có doanh thu, hoặc có yêu cầu pháp luật (R-18).
++21. **Luật 122/2025 Điều 25.** Khi Thành viên chia sẻ Link hoàn tiền hoặc Mã giới thiệu, nền tảng có phải là "bên cung cấp dịch vụ tiếp thị liên kết" và phải eKYC Thành viên không? Gộp thêm: Lazada khoản 43(11) cấm kênh affiliate cấp 2, nên việc Thành viên chia sẻ link cũng là rủi ro điều khoản. Cần luật sư. *(không chặn ra mắt; anh để ngỏ các biện pháp bù như eKYC, tắt Giới thiệu, phát hiện chia sẻ link)* Người chịu trách nhiệm: Chủ hệ thống. Xem lại khi hệ thống lớn, có doanh thu, hoặc có yêu cầu pháp luật (R-18). Với Mạng trực tiếp, research cho rằng Điều 25 áp rõ hơn, vì nền tảng trực tiếp cấp Link sale cho Sale [M-82]; xem R-25 và Q32.
+ 22. **Tour trọn gói và Điều 40 Luật Du lịch.** Quảng bá tour trọn gói bằng link hoàn tiền có bị coi là "đại lý lữ hành", phải đăng ký kinh doanh và có hợp đồng đại lý không [D-49] (nguồn cần kiểm lại)? Cần luật sư. *(chặn mở Ngành hàng tour trọn gói; FR-64 đang chặn)* *(Người phụ trách: Chủ hệ thống, luật sư · xem lại trước khi mở Ngành hàng tour trọn gói)*
+@@ -2295,2 +2930,16 @@ Các phần sau nằm trong [addendum.md](addendum.md):
+ 28. **Kênh TikTok Shop trực tiếp và đơn của creator khác.** Có làm kênh TikTok Shop Partner không, và lý do nếu bỏ; đơn từ live hoặc video của creator khác có được quy cho Link hoàn tiền không; Shopee có là Nhà bán ưu tiên khi kiểm thử attribution và khi chọn Ngành hàng bật ghép nhóm không. Người chịu trách nhiệm: Chủ hệ thống. Xem lại khi lập kế hoạch Bộ kết nối (§9.1); không chặn khung.
++29. **Mạng affiliate độc lập có phải khấu trừ thuế thay Sale không?** Research chưa thấy nguồn nào buộc; nghĩa vụ chỉ thấy gắn với nền tảng có chức năng đặt hàng và thanh toán [M-94][M-97][M-98]. Cách trả lời: đọc nguyên văn CV 7403, NĐ 252/2026 Điều 43, NĐ 68/2026 Điều 8–11, rồi gửi công văn hỏi Cục Thuế. *(chặn bật mẫu khấu trừ thay, §9.3 ĐK-13)* Người chịu trách nhiệm: Kế toán. Xem lại khi có trả lời công văn, và trước lần chi Hoa hồng sale đầu tiên.
++30. **Tài khoản trả trước có bị coi là ví điện tử hay thu hộ, chi hộ không** theo NĐ 52/2024 và văn bản hợp nhất 75/VBHN-NHNN [M-86][M-87][M-89]? *(chặn bật Tài khoản trả trước, §9.3 ĐK-12)* Người chịu trách nhiệm: Chủ hệ thống, với luật sư ngân hàng. Xem lại trước khi bật công tắc Tài khoản trả trước.
++31. **Hóa đơn GTGT cho Nhà bán trực tiếp xuất trên tổng tiền hay chỉ trên Phí?** Tiền lệ: Awin lập hóa đơn cho mỗi lần nạp [M-11]. Cách trả lời: hỏi tư vấn thuế theo NĐ 123/2020, sửa bởi NĐ 70/2025. PRD tạm xuất trên tổng tiền `[ASSUMPTION]` (FR-111). *(§9.3 ĐK-13)* Người chịu trách nhiệm: Kế toán. Xem lại trước hóa đơn đầu tiên cho Nhà bán trực tiếp.
++32. **eKYC Sale theo Điều 25 Luật 122/2025.** Nghĩa vụ áp từ 01/07/2026, hay có mốc lùi như việc xác thực người bán (01/01/2027) [M-82][M-85]? Có áp cho link về website riêng của Nhà bán không [M-81]? *(không chặn ra mắt; anh chấp nhận rủi ro, R-25)* Người chịu trách nhiệm: Chủ hệ thống, với luật sư. Xem lại khi số Sale đáng kể, khi Mạng trực tiếp có doanh thu, khi có yêu cầu của cơ quan quản lý, hoặc khi đọc được toàn văn NĐ 248/2026 Điều 26–43.
++33. **Khả năng của Haravan và Sapo.** Haravan có topic webhook cho đơn hủy và hoàn tiền không [M-23]? ScriptTag của Haravan và Sapo có chạy ở checkout và trang cảm ơn không [M-25][M-32]? Sapo có ký HMAC cho webhook không [M-30]? `landing_site` có giữ `click_id` khi khách quay lại ở phiên sau không [M-24][M-31]? Cách trả lời: tạo app thử và cửa hàng thử. Người chịu trách nhiệm: Chủ hệ thống, giao một spike kỹ thuật. Xem lại trước khi làm ứng dụng Haravan (đợt 1) và Sapo (đợt 2).
++34. **Web pixel của Shopify có đọc được cookie hoặc thuộc tính giỏ chứa `click_id` không** [M-42]? Người chịu trách nhiệm: Chủ hệ thống, giao một spike kỹ thuật. Xem lại trước khi làm ứng dụng Shopify (đợt 3).
++35. **Mạng VN thu phí nhãn hàng bao nhiêu, trả trước hay trả sau?** Không mạng VN nào công khai [M-1][M-4][M-19]. Cách trả lời: xin báo giá AccessTrade, MasOffer, Ecomobi với tư cách nhãn hàng; phỏng vấn nhãn hàng đang chạy affiliate. Người chịu trách nhiệm: Chủ hệ thống. Xem lại trước khi chốt biểu phí khởi điểm (FR-94) và mục tiêu SM-13.
++36. **Tư cách để phát link sàn cho Sale.** Điều kiện và phí của TAP TikTok Shop VN [M-118]; nguyên văn điều kiện MCN Shopee, và có được làm mạng con dưới một MCN không [M-110][M-111]; điều khoản Lazada bản 2023 còn hiện hành không [M-106]. MCN chỉ dành cho doanh nghiệp hoặc hộ kinh doanh, nên cần chốt cùng §13 Q3. *(§9.3 ĐK-14)* Người chịu trách nhiệm: Chủ hệ thống. Xem lại trước khi bật cờ "Cho Sale lấy link" cho Chương trình sàn đầu tiên.
++37. **Thị phần thật của nền tảng web trong tệp Nhà bán mục tiêu.** Hai nguồn thị phần mâu thuẫn [M-50][M-51]. Cách trả lời: lập danh sách Nhà bán mục tiêu và nhận diện công nghệ của từng website. Người chịu trách nhiệm: Chủ hệ thống. Xem lại trước khi chốt thứ tự plugin đợt 2 và đợt 3 (FR-104).
++38. **Cookie window thực tế theo ngành ở VN** [M-1][M-70]. Người chịu trách nhiệm: Quản lý Nhà bán trực tiếp. Xem lại sau 3 tháng vận hành Trụ cột 5, để chỉnh mặc định 30 ngày (FR-99).
++39. **Shopee Điều 3.27 và Sale phát nhiều loại link.** Một Sale phát cả link Shopee (qua MCN) và link Lazada hoặc TikTok Shop trên cùng một kênh có vi phạm không [M-110]? Người chịu trách nhiệm: Chủ hệ thống. Xem lại trước khi bật cờ "Cho Sale lấy link" cho Shopee.
++40. **Sale dùng chung tài khoản với Thành viên, và Sổ hoa hồng sale tách khỏi Sổ hoàn tiền** `[ASSUMPTION]`. Tách sổ giúp áp Chính sách thuế theo loại thu nhập và chi tới Tài khoản nhận tiền riêng của Sale. Đổi lại, một Thành viên vừa là Sale có thể có hai Yêu cầu chi trả mỗi Kỳ chi trả. Người chịu trách nhiệm: Chủ hệ thống. Xem lại khi làm UX Cổng Sale.
++41. **Đánh giá tác động xử lý dữ liệu cá nhân cho dữ liệu Sale.** Mạng trực tiếp xử lý Tài khoản nhận tiền của Sale, nên nhiều khả năng phải lập hồ sơ đánh giá tác động [M-104]. Người chịu trách nhiệm: Chủ hệ thống, với luật sư. Xem lại trước khi mở Cổng Sale công khai, và trước khi bật eKYC Sale.
++42. **Mặc định của hợp đồng Nhà bán trực tiếp.** PRD tạm tính đơn cho Mạng trực tiếp khi postback thiếu `channel`, tạm dừng Chiến dịch khi đơn quá hạn duyệt 14 ngày, và chỉ điều chỉnh tiền của Sale sau khóa khi Điều khoản Sale cho phép `[ASSUMPTION]` (FR-102, FR-108). Người chịu trách nhiệm: Chủ hệ thống, với luật sư. Xem lại khi soạn mẫu hợp đồng Nhà bán trực tiếp và Điều khoản Sale.
+ 
+@@ -2393 +3042,36 @@ Các phần sau nằm trong [addendum.md](addendum.md):
+ - SM-4: Mục tiêu ≥ 95% Yêu cầu chi trả được chuyển đúng ngày chi; mẫu số trừ các yêu cầu Bị từ chối hoặc Đã hủy.
++
++*Bổ sung ngày 2026-11-26, khi thêm Mạng affiliate trực tiếp, Chính sách phí và Chính sách thuế:*
++- §2.3: UJ-9 và UJ-10 do em soạn từ quyết định của anh và research, chưa kể lại từ phiên thật.
++- §3, §4.1, FR-100: Sale là trạng thái của Thành viên, dùng chung tài khoản và đăng nhập; mỗi Thành viên có tối đa một Hồ sơ Sale.
++- §3, FR-113: Sổ hoa hồng sale tách khỏi Sổ hoàn tiền; mỗi Sổ có Yêu cầu chi trả riêng mỗi Kỳ chi trả.
++- §4.2: Thêm hai Vai trò Quản lý Nhà bán trực tiếp và Kế toán công nợ; Quyền của họ chỉ nằm ở ma trận bổ sung.
++- §4.2, FR-96: Chế độ đội nhỏ không áp cho Chính sách thuế.
++- §4.3: Bản đầu nhập sao kê tài khoản nhận tiền nạp, không tích hợp API ngân hàng; có nhà cung cấp hóa đơn điện tử.
++- §5.19: Mỗi Nhà bán trực tiếp dùng một hình thức thu tiền tại một thời điểm.
++- §8, FR-98, FR-101: Cổng Nhà bán là ứng dụng web riêng, ưu tiên màn hình máy tính; Cổng Sale là khu vực trong web cho Thành viên.
++- FR-28, FR-29, FR-94: Ngưỡng chi trả 50.000đ cho Thành viên và 200.000đ cho Sale; Phí chuyển khoản 0đ, Chủ hệ thống chịu.
++- FR-85: Phải khai quy tắc phí phía Sale trước khi bật cờ "Cho Sale lấy link"; Chương trình khai được "kênh trả thẳng cho Sale", khi đó nền tảng không ghi Hoa hồng sale.
++- FR-94: Biểu phí khởi điểm: Phí dịch vụ 3% GMV hoặc 20% Hoa hồng gốc, thuê bao 0đ, Phí phía Sale 0đ.
++- FR-94: Bên chịu phí có thêm Thành viên với sự kiện chi trả, để giữ Phí chuyển khoản của FR-29.
++- FR-96: Sale doanh nghiệp không bị khấu trừ và mang nhãn "cần hóa đơn đầu vào"; cảnh báo 1 tỷ đồng/năm không chặn chi; cảnh báo sớm ở 80%.
++- FR-97: Xác minh quyền quản lý tên miền; sàng lọc lại Nhà bán trực tiếp mỗi 12 tháng.
++- FR-98: Cổng Nhà bán bắt buộc xác thực hai lớp; khóa postback cũ còn hiệu lực 24 giờ sau khi xoay.
++- FR-99: Đơn từ lượt click trước khi Chiến dịch dừng vẫn được tính trong cookie window; giảm hoa hồng phải báo trước 7 ngày.
++- FR-100: Hồ sơ Sale được duyệt tự động khi không có cờ gian lận.
++- FR-102: Mã sale thắng `click_id` của người khác; postback thiếu `channel` thì đơn được tính cho Mạng trực tiếp.
++- FR-103: Có API gửi lô đơn, xác thực bằng khóa API.
++- FR-104: Cảnh báo khi Chương trình có click mà không nhận postback nào trong 7 ngày.
++- FR-106: Ngưỡng cảnh báo tỉ lệ hủy của Nhà bán trực tiếp là 30% trong 30 ngày, từ 20 đơn.
++- FR-107: Kiểm tra tích hợp chạy lại định kỳ mỗi tháng.
++- FR-108: Tự duyệt tắt thì Chiến dịch bị tạm dừng khi đơn quá hạn duyệt 14 ngày; tiền của Sale hoặc Thành viên chỉ bị điều chỉnh sau khóa khi Điều khoản Sale cho phép.
++- FR-109: Ngưỡng cảnh báo Số dư trả trước bằng Tổng Nhà bán trả của 7 ngày gần nhất; khi tắt công tắc, số dư còn lại được dùng tiếp hoặc được hoàn.
++- FR-110: Hạn thanh toán hóa đơn 15 ngày; thanh toán thiếu phân bổ cho đơn cũ trước; hóa đơn quá hạn 90 ngày vào hàng đợi xử lý nợ.
++- FR-111, §9.3 ĐK-13: Hóa đơn cho Nhà bán trực tiếp xuất trên tổng tiền.
++- FR-113: Cổng Sale không hiện công nợ cụ thể của Nhà bán; Phí gói nâng cấp không tạo số dư âm.
++- FR-114: Sản phẩm không thuộc Chiến dịch nào đang chạy bị ẩn khỏi Cửa hàng hoàn tiền, Deal và Sản phẩm nổi bật; vị trí có Phí hiển thị nổi bật mang nhãn "Được tài trợ".
++- FR-115: Xử lý yêu cầu thông tin của cơ quan quản lý TMĐT trong 24 giờ; Cổng Sale nhắc Sale gắn nhãn quảng cáo.
++- FR-116: Bộ quy tắc gian lận khởi tạo và các ngưỡng của nó (CTC 5 và 15 giây, 30% đơn sau 24 giờ, CVR 3%, 15%, 25%, tỉ lệ hoàn 30% với từ 10 đơn).
++- NFR-16: Sẵn sàng 99,9%; chuyển hướng p95 ≤ 150 ms, p99 ≤ 500 ms; 500 lượt click mỗi giây lúc đỉnh.
++- NFR-17: Sẵn sàng 99,9%; phản hồi p95 ≤ 2 giây; thời điểm gửi lệch tối đa 15 phút khi bật HMAC.
++- §11: Mục tiêu của SM-12 (20 Nhà bán trực tiếp hoạt động ở tháng thứ 6), SM-14 (≥ 90%), SM-15 (≤ 35 ngày).

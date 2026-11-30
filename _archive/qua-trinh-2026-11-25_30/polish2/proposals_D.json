@@ -1,0 +1,150 @@
+{
+ "edits": [
+  {
+   "old": "- Trước khi khóa, Nhà bán trực tiếp hủy, sửa Giá trị thuần, hoặc xác nhận Đã duyệt sớm (FR-103, FR-106).",
+   "new": "- Trước khi khóa, Nhà bán trực tiếp được hủy đơn, sửa Giá trị thuần hoặc xác nhận Đã duyệt sớm (FR-103, FR-106).",
+   "kind": "prose",
+   "why": "Thiếu tân ngữ 'đơn' sau 'hủy'; nói rõ đây là quyền của Nhà bán"
+  },
+  {
+   "old": "Phần Bút toán bị ảnh hưởng chưa chi chuyển về chờ và không vào Kỳ chi trả.",
+   "new": "Phần Bút toán bị ảnh hưởng mà chưa chi thì chuyển về chờ và không vào Kỳ chi trả.",
+   "kind": "prose",
+   "why": "Câu dễ đọc nhầm 'chưa chi chuyển'; thêm 'mà... thì' tách điều kiện"
+  },
+  {
+   "old": "Hệ thống khớp tự động khoản nạp theo Mã nạp, khi file sao kê của tài khoản nhận tiền nạp đã được duyệt (FR-117).",
+   "new": "Hệ thống tự động khớp khoản nạp theo Mã nạp khi file sao kê của tài khoản nhận tiền nạp đã được duyệt (FR-117).",
+   "kind": "prose",
+   "why": "Trật tự từ tự nhiên hơn; bỏ dấu phẩy tách mệnh đề điều kiện"
+  },
+  {
+   "old": "Ngưỡng mặc định bằng tổng Tổng Nhà bán trả của 7 ngày gần nhất",
+   "new": "Ngưỡng mặc định bằng Tổng Nhà bán trả cộng dồn của 7 ngày gần nhất",
+   "kind": "prose",
+   "why": "Bỏ lặp 'tổng Tổng'; giữ nguyên thuật ngữ Tổng Nhà bán trả"
+  },
+  {
+   "old": "Bút toán Hoa hồng sale của Nhà bán bị khớp nhầm đã khả dụng hoặc đã chi được giữ.",
+   "new": "Bút toán Hoa hồng sale đã khả dụng hoặc đã chi của Nhà bán bị khớp nhầm được giữ nguyên.",
+   "kind": "prose",
+   "why": "Đảo trật tự để 'đã khả dụng hoặc đã chi' gắn với Bút toán, không với Nhà bán; 'giữ nguyên' tránh đọc nhầm thành Khóa chi (câu sau nói rõ mục đích không phạt Sale)"
+  },
+  {
+   "old": "- Đổi sang Tài khoản trả trước, hoặc từ Tài khoản trả trước sang, theo FR-119.",
+   "new": "- Việc chuyển giữa Hợp đồng đối soát và Tài khoản trả trước theo FR-119.",
+   "kind": "prose",
+   "why": "Câu cụt, khó đọc; nói thẳng hai chiều chuyển"
+  },
+  {
+   "old": "Kế toán công nợ đề xuất cùng Hạn mức công nợ, Owner duyệt (FR-110).",
+   "new": "Kế toán công nợ đề xuất lần chuyển kèm Hạn mức công nợ, Owner duyệt (FR-110).",
+   "kind": "prose",
+   "why": "Thiếu tân ngữ của 'đề xuất'"
+  },
+  {
+   "old": "  - phần còn dùng được được trừ dần vào các hóa đơn đối soát,",
+   "new": "  - phần còn dùng được sẽ được trừ dần vào các hóa đơn đối soát,",
+   "kind": "prose",
+   "why": "Tránh lặp 'được được' gây khó đọc"
+  },
+  {
+   "old": "Hóa đơn đối soát cuối lập cho các đơn đặt trước ngày hiệu lực.",
+   "new": "Hóa đơn đối soát cuối được lập cho các đơn đặt trước ngày hiệu lực.",
+   "kind": "prose",
+   "why": "Thêm 'được' cho câu bị động rõ nghĩa"
+  },
+  {
+   "old": "nền tảng ghi sổ theo mẫu Admitad: nền tảng chỉ ghi doanh thu và xuất hóa đơn GTGT trên Doanh thu của nền tảng (FR-95).",
+   "new": "nền tảng ghi sổ theo mẫu Admitad: chỉ ghi doanh thu và xuất hóa đơn GTGT trên Doanh thu của nền tảng (FR-95).",
+   "kind": "prose",
+   "why": "Bỏ 'nền tảng' lặp; khớp cách viết ở mô tả §5.19"
+  },
+  {
+   "old": "- Giao dịch bù trừ hoàn Phí đã xuất hóa đơn sinh hóa đơn điều chỉnh giảm trên phần Doanh thu của nền tảng bị hoàn.",
+   "new": "- Giao dịch bù trừ có hoàn Phí đã xuất hóa đơn thì sinh hóa đơn điều chỉnh giảm trên phần Doanh thu của nền tảng bị hoàn.",
+   "kind": "prose",
+   "why": "Chuỗi động từ liền nhau ('hoàn... xuất... sinh') khó tách; thêm 'có... thì'"
+  },
+  {
+   "old": "Một Tài khoản quản trị khác người nhập duyệt file trước khi hệ thống khớp,",
+   "new": "File được một Tài khoản quản trị khác với tài khoản nhập file duyệt trước khi hệ thống khớp,",
+   "kind": "prose",
+   "why": "'khác người nhập duyệt' đọc nhầm được; nói rõ tài khoản duyệt khác tài khoản nhập"
+  },
+  {
+   "old": "- Chấm dứt vì vi phạm thì Số dư trả trước được hoàn hay bị giữ còn chờ căn cứ trong hợp đồng (§13 Q42).",
+   "new": "- Khi chấm dứt vì vi phạm, việc hoàn hay giữ Số dư trả trước còn chờ căn cứ trong hợp đồng (§13 Q42).",
+   "kind": "prose",
+   "why": "Câu lủng củng; đưa chủ đề 'việc hoàn hay giữ' lên trước"
+  },
+  {
+   "old": "Không có Bút toán nào cho Thành viên. Ngoại lệ là Đơn tự mua, ở dưới.",
+   "new": "Không có Bút toán nào cho Thành viên. Ngoại lệ: Đơn tự mua, xem bên dưới.",
+   "kind": "prose",
+   "why": "'ở dưới' cụt; dùng cách chỉ dẫn chuẩn"
+  },
+  {
+   "old": "Đơn được quy như Sub_id loại Thành viên của tài khoản người mua, và chia theo Chính sách hoàn tiền như nhánh Sub_id loại Thành viên.",
+   "new": "Đơn được quy như Sub_id loại Thành viên của tài khoản người mua, và chia theo Chính sách hoàn tiền như nhánh đó.",
+   "kind": "prose",
+   "why": "Bỏ lặp 'Sub_id loại Thành viên' hai lần trong một câu"
+  },
+  {
+   "old": "Theo mẫu ghi sổ kiểu Admitad, Hoa hồng sale",
+   "new": "Theo mẫu Admitad, Hoa hồng sale",
+   "kind": "prose",
+   "why": "Thống nhất với cách gọi 'mẫu Admitad' ở các chỗ khác"
+  },
+  {
+   "old": "  - phần còn lại của Hoa hồng thực tế sau Hoa hồng sale ghi Doanh thu giữ lại;",
+   "new": "  - phần Hoa hồng thực tế còn lại sau khi trừ Hoa hồng sale được ghi vào Doanh thu giữ lại;",
+   "kind": "prose",
+   "why": "Câu thiếu động từ rõ ràng, dễ đọc nhầm 'Hoa hồng sale ghi Doanh thu'"
+  },
+  {
+   "old": "Mạng trực tiếp làm các nghĩa vụ của bên cung cấp dịch vụ tiếp thị liên kết",
+   "new": "Mạng trực tiếp thực hiện các nghĩa vụ của bên cung cấp dịch vụ tiếp thị liên kết",
+   "kind": "prose",
+   "why": "'làm nghĩa vụ' khẩu ngữ; 'thực hiện nghĩa vụ' đúng văn phong pháp lý"
+  },
+  {
+   "old": "- **Điều khoản Nhà bán trực tiếp** có tối thiểu: cung cấp thông tin Sản phẩm trung thực cho Sale (Điều 15a Luật Quảng cáo) [M-102]; có giấy tờ của Sản phẩm đặc biệt (FR-80); không khai sai trạng thái đơn để né hoa hồng; khai đúng trường `channel`; chấp nhận mọi kênh của nền tảng: Sale, app hoàn tiền và Social Publisher (§5.19); không lôi kéo Sale làm việc trực tiếp ngoài nền tảng trong thời hạn hợp đồng và 12 tháng sau đó `[ASSUMPTION]`; điều khoản xử lý dữ liệu cá nhân của người mua (§7, FR-104).",
+   "new": "- **Điều khoản Nhà bán trực tiếp** có tối thiểu:\r\n  - cung cấp thông tin Sản phẩm trung thực cho Sale (Điều 15a Luật Quảng cáo) [M-102];\r\n  - có giấy tờ của Sản phẩm đặc biệt (FR-80);\r\n  - không khai sai trạng thái đơn để né hoa hồng;\r\n  - khai đúng trường `channel`;\r\n  - chấp nhận mọi kênh của nền tảng: Sale, app hoàn tiền và Social Publisher (§5.19);\r\n  - không lôi kéo Sale làm việc trực tiếp ngoài nền tảng trong thời hạn hợp đồng và 12 tháng sau đó `[ASSUMPTION]`;\r\n  - điều khoản xử lý dữ liệu cá nhân của người mua (§7, FR-104).",
+   "kind": "structure",
+   "why": "Gạch đầu dòng gộp 7 điều khoản bằng dấu chấm phẩy; tách thành danh sách con để dễ đối chiếu, giữ nguyên nội dung, tag và trích dẫn"
+  },
+  {
+   "old": "Khoản nạp không được phép nhận, hoặc có tên người chuyển không khớp tên Nhà bán trực tiếp, vào hàng đợi \"chờ hoàn trả\" và không cộng vào Số dư trả trước.",
+   "new": "Khoản nạp không được phép nhận, hoặc có tên người chuyển không khớp tên Nhà bán trực tiếp, được đưa vào hàng đợi \"chờ hoàn trả\" và không cộng vào Số dư trả trước.",
+   "kind": "prose",
+   "why": "Chủ ngữ dài, thiếu động từ chính; thêm 'được đưa'"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "FR-113, danh sách trạng thái hiển thị (dòng ~2785-2789)",
+   "issue": "Viết hoa không đồng đều: *chờ duyệt*, *đã khả dụng*, *bị hủy* viết thường, *Chờ nhãn hàng thanh toán* viết hoa. Có thể là nhãn UI đã chốt nên không sửa."
+  },
+  {
+   "where": "FR-110, dòng 'Có hóa đơn quá hạn thì Chiến dịch tự dừng'",
+   "issue": "'tự dừng' không nêu tên trạng thái; dòng trên dùng *Tạm dừng do thanh toán*. Có thể cùng trạng thái nhưng không chắc, nên không thay."
+  },
+  {
+   "where": "FR-108 câu mở đầu và gạch 'Thời hạn khóa đơn tính ra lớn hơn 90 ngày thì lấy 90 ngày'",
+   "issue": "Lặp ý trần 90 ngày (đã có trong câu mở đầu và §3). Giữ vì là hệ quả kiểm thử được."
+  },
+  {
+   "where": "FR-108 nhánh 'cờ tự duyệt tắt' (dòng 2616) và FR-109 'Đảo khớp khoản nạp' (dòng 2653)",
+   "issue": "Gạch đầu dòng rất dài (5-6 câu); có thể tách thành danh sách con nhưng cần chủ dự án chấp nhận cách nhóm."
+  },
+  {
+   "where": "FR-109 'khóa idempotent'; FR-114 'datafeed'",
+   "issue": "Chữ tiếng Anh, nhưng được dùng nhất quán ở nơi khác trong tài liệu (thuật ngữ kỹ thuật), nên giữ."
+  },
+  {
+   "where": "FR-108 và FR-110, 'Nhà bán trả sau', 'Chiều trả trước sang trả sau'",
+   "issue": "'trả sau' là cách gọi tắt của Hợp đồng đối soát (§3 định nghĩa là 'hình thức thu tiền trả sau'); dùng nhất quán nên giữ."
+  }
+ ]
+}
