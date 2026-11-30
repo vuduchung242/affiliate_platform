@@ -19,4 +19,4 @@ Bản chính thức nằm ở `_bmad-output/planning-artifacts/`. Thư mục nà
 - `claims.txt`, `claims-dated.json`, `stale-market.json`, `sources-market.json`, `cit.json`: dữ liệu trung gian để ghi sổ claim, tính bản đồ lỗi thời và dựng trang HTML.
 - `render_briefing_market.py`: script dựng trang tóm tắt HTML.
 
-Các trang điều khoản Lazada và Shopee đã tải về để kiểm chứng không được đưa vào đây, vì đó là nội dung của bên thứ ba.
+- `laz.html`, `shp.html`: trang điều khoản chương trình affiliate của Lazada và Shopee đã tải về để kiểm chứng. Bản quyền thuộc Lazada và Shopee.
