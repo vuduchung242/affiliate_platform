@@ -2,11 +2,11 @@
 title: Nền tảng Săn Deal, So sánh giá & Hoàn tiền Affiliate
 status: final
 created: 2026-11-17
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # PRD: Nền tảng Săn Deal, So sánh giá & Hoàn tiền Affiliate
-*Tên làm việc — cần xác nhận.*
+*Tên sản phẩm: **Mualavui** ("mua là vui"; tên tắt "Vui"). Khẩu hiệu tạm: "Mua là được hoàn". Chưa đăng ký tên miền và nhãn hiệu.*
 
 ## 0. Mục đích tài liệu
 
