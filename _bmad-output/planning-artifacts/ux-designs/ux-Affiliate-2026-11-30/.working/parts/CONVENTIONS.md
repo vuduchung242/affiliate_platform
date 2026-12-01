@@ -137,3 +137,35 @@ Mỗi khung máy tính là MỘT trang thật người dùng sẽ thấy. CẤM 
 - Thẻ cửa hàng: ảnh bìa (ảnh thật theo ngành của cửa hàng) tràn sát mép trên/trái/phải, bo đủ 4 góc 15, tỉ lệ 2:1, logo trong nhãn trắng góc dưới trái; KHÔNG dải màu kín bề ngang (giống nút). Mức hoàn là số chính 22px màu tiền. Máy tính: lưới cửa hàng 5 cột (.dgrid5), không 6.
 - Logo cửa hàng theo cờ "được phép dùng logo" (FR-80): bật → logo thật trong .lgb (mẫu: Shopee dùng logo Wikimedia, cửa hàng hư cấu dùng logo giả lập); tắt → .lgb.off tên chữ. Lazada mặc định TẮT (khoản 59). Ảnh bìa + logo do Nhà bán tải lên CMS.
 - Logo thương hiệu: nguyên bố cục logo khách gửi (gốc `mockups/assets/mualavui-logo-goc.jpg`); dùng `assets/mualavui-logo.png` = gốc bỏ nền trắng + bớt lề, KHÔNG cắt/tách/ghép. Cỡ: header 52 (điện thoại) / 60 (máy tính), A01 88 (gọn 64), luôn căn giữa, icon app vừa khít ô (`.mk > img`, `img.bmk`). Cần logo ngang / icon vuông thì xin file chính thức.
+
+## 12. TRẠNG THÁI MỞ: ⓘ VÀ Ô CHỌN SỔ RA (01/12)
+Người dùng yêu cầu: mọi nút ⓘ và mọi ô chọn / nút có mũi tên ▾ / hàng có › đang trỏ vào chỗ trống phải có màn "đã mở" vẽ chi tiết, cả điện thoại lẫn máy tính, để giai đoạn code không phải thiết kế thêm. CSS dùng chung mới: mục **4d** trong `<style>` (đọc trước khi vẽ): `.sheet.tall/.mid .sh-h .sbody .sfoot .ssearch p.lead p.fine` · `.opts .og .opt(.on/.dis) .box(.rad) .tick .n .lg36` (+ `.opts.sale`) · `.in.open .ddsel(.on/.open) .srt.open` · `.dmenu(.wide/.auto) .foot .mh` · `.dtip` (mũi neo `--ax`) · `.cal(.two/.sm) .cm .wk .dd span(.o/.dis/.td/.in/.rs/.re/.sel)>i` · `.qr8` · `.stp .strow` · `.rng .fill .th .rngin` · `.doc .dmeta .chg .hl .toc .kv` · `.handoff .hrow .hlogo .dots .tk`.
+
+### Chọn kiểu theo loại
+| Kích hoạt | Điện thoại | Máy tính |
+|---|---|---|
+| ⓘ ngắn (≤3 câu, không có nút) | `.sheet` thường: h2 icon + `p.lead` hoặc `ul>li` 2–4 dòng + nút `Đã hiểu` | `.dtip` neo ngay dưới/cạnh ⓘ (không phủ mờ), `--ax` chỉ mũi về ⓘ |
+| ⓘ dài (bảng, ví dụ số, nhiều mục) | `.sheet` (hoặc `.sheet.mid`) | `.dscrim` + `.dlg` (như C03) |
+| Ô chọn ít mục (≤7, không tìm) | `.sheet` + `.sh-h` + `.opts` radio; chọn xong là đóng (không cần nút) | `.dmenu` neo ngay dưới ô (ô ở trạng thái `.open`), KHÔNG phủ mờ |
+| Ô chọn nhiều mục / có tìm (ngân hàng, đơn, Nhà bán) | `.sheet.tall` + `.ssearch` + `.opts` (nhóm `.og` "Hay dùng"/"Tất cả") | `.dmenu.wide` có `.ssearch` + danh sách cuộn |
+| Chọn nhiều (lọc Ngành hàng, Nhà bán) | `.sheet.tall` + `.opts` checkbox + `.sfoot` [Xóa chọn] [Xem N kết quả] | `.dmenu` checkbox + `.foot` [Xóa] [Áp dụng] |
+| Ngày / khoảng ngày | `.sheet.tall` + `.qr8` lối tắt (7 ngày, 30 ngày, Tháng này…) + `.cal` + `.sfoot` | `.dmenu.wide` hoặc `.dmenu.auto` chứa `.cal.two.sm` + `.qr8` bên trái + `.foot` |
+| Số lượng (khách, phòng) | `.sheet` + `.strow` + `.stp` | `.dmenu` + `.strow` + `.stp` |
+| Khoảng giá | trong sheet lọc: `.rng` + `.rngin` (2 ô `.in`) + `.qr8` mốc nhanh | `.dmenu` cùng thành phần |
+| Hàng › mở văn bản (Điều khoản, Chính sách, trang tĩnh) | màn đẩy vào `.screen.nobar` + `.doc` | `.dbody` 2 cột: `.toc` trái 240 + `.doc` phải (đọc ≤ 720) |
+| Nút đi sang Nhà bán / Mở link gốc | KHÔNG có trang trung gian (FR-9: chỉ 302 phía máy chủ). Bấm là mở thẳng app/web Nhà bán; vẽ màn `.handoff` "Đã mở Shopee" = trạng thái Mualavui khi người dùng QUAY LẠI (nút Mở lại, Về Màn Hoàn tiền). Mở link gốc không hoàn tiền: sheet xác nhận TRƯỚC khi bấm | Nhà bán mở ở tab mới; tab Mualavui hiện hộp thoại "Đã mở … ở tab mới" |
+
+### Cách đặt khung mới
+- Đặt TẤT CẢ khung mới của màn trong 1 khối ở cuối section (ngay trước `</section>`):
+  `<!-- @open ID -->` … `<!-- /@open ID -->`. Bên trong: `<div class="frames">` chứa các `.fcol` điện thoại; sau đó mỗi khung máy tính theo mẫu `<div class="frames"><p class="fcap dcap"><b>MT·x</b>Máy tính · …</p></div><div class="frames"><div class="desk-wrap" id="…-mt"><div class="desk">…</div></div></div>`.
+- Chữ caption NỐI TIẾP dãy chữ đang có của màn (khung cuối là `c` thì khung mới bắt đầu `d`; máy tính cuối `MT·c` thì mới là `MT·d`). Caption ghi rõ cái gì đang mở: `Bấm ⓘ cạnh "Khấu trừ thuế"`, `Mở ô Ngân hàng (tìm "tech")`.
+- Gắn id cho khung mới: điện thoại `<div class="fcol" id="ID-tenngan">`, máy tính `<div class="desk-wrap" id="ID-tenngan-mt">` (tenngan không dấu, gạch nối, vd `L04-thue`, `A04-nganhang`). Id phải duy nhất toàn file.
+- SỬA href của nút kích hoạt trong CÁC khung cũ của màn mình: điện thoại → `#ID-tenngan`, máy tính → `#ID-tenngan-mt`. Không sửa gì ngoài section của mình.
+- Nền phía sau: chép NGUYÊN khung cha chứa nút kích hoạt (cùng dữ liệu), đặt nút ở trạng thái mở (`.in.open`, `.ddsel.open`, `.srt.open`) rồi thêm lớp mở. Sheet điện thoại: `.scrim` + `.sheet` ngay sau `.homebar`. Máy tính `.dmenu/.dtip`: đặt bên trong `.desk` (đã `position:relative`), toạ độ `style="top:…px;left:…px"` sao cho mép trên sát dưới ô kích hoạt 4–8px.
+- Mỗi trạng thái mở có cả bản điện thoại và bản máy tính. Nhiều ⓘ cùng một màn: mỗi ⓘ 1 khung (không ghép 2 sheet trong 1 khung).
+- CSS riêng nếu cần: trong `<style>` của section, mọi bộ chọn bắt đầu `#ID`. Không tạo màu mới. Không sửa CSS chung.
+
+### Nội dung
+- Nội dung THẬT, đúng PRD (đọc mục FR liên quan trong `_bmad-output/planning-artifacts/prds/prd-Affiliate-2026-11-17/prd.md`), đủ để lập trình viên code không phải hỏi: danh sách lựa chọn đầy đủ, thứ tự, mục đang chọn, số đếm, trạng thái rỗng khi tìm không thấy (vẽ thêm khung nếu đáng), nút xóa chọn.
+- Vẫn giữ mục 6: ít chữ (tiêu đề ≤4 từ; mỗi dòng giải thích ≤ ~1 dòng; ⓘ tối đa 4 ý), từ cấm, che dữ liệu, thuật ngữ PRD, không nút rút tiền.
+- Ngân hàng: tên chữ + chữ viết tắt trong ô `.lg36` nền trung tính `var(--field)` chữ `var(--ink)`, KHÔNG logo ngân hàng.

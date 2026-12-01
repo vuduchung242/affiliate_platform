@@ -15,3 +15,7 @@ __pycache__/
 # Env / secrets
 .env
 .env.*
+
+# Bản mockup đóng gói (sinh bởi .working/parts/build-offline.py) và bộ đệm ảnh
+*.dong-goi.html
+_bmad-output/planning-artifacts/ux-designs/*/.working/offline-cache/
