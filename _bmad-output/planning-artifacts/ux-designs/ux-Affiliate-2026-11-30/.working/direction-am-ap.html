@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mualavui · Hướng B · Thân thuộc</title>
+<style>
+/* =====================================================================
+   Mualavui — Hướng thiết kế B: Thân thuộc
+   Ấm áp, chữ to cho người lớn tuổi: nền kem, xanh lá đậm, bo 22px, bóng mềm không viền, mật độ thấp; tab đang chọn là ô đặc dễ thấy.
+   Mã màu (hex) của hướng này — tương phản đã kiểm theo WCAG 2.1 AA:
+     --bg             #FAF6EF                nền kem
+     --surface        #FFFFFF                thẻ
+     --surface-2      #F4EEE4                nền phụ
+     --text           #2A2118                chữ chính (15.6:1)
+     --text-2         #5C4F42                chữ phụ (8.0:1 trên trắng)
+     --border         #E8DDCF                đường kẻ
+     --primary        #1D6B4F                xanh lá đậm — nút, tab (6.6:1 với trắng)
+     --on-primary     #FFFFFF                
+     --primary-soft   #E4F0E9                
+     --money          #1D6B4F                tiền hoàn = màu thương hiệu
+     --money-soft     #E4F0E9                
+     --warn           #A8461A                đất nung — đếm ngược (4.8:1 trên #FBEADF)
+     --warn-soft      #FBEADF                
+     --info           #2F5D8A                đã duyệt
+     --info-soft      #E8EFF6                
+     --danger         #A3311E                bị hủy
+     --danger-soft    #FBE7E3                
+     --ended-bg       #F1EDE7                
+     --ended-fg       #62584E                chữ đã kết thúc (5.6:1)
+     --ended-chip     #E6E0D7                
+     --ended-border   #CFC5B8                
+     --ended-btn      #E6E0D7                
+     --thumb-bg       #F4EEE4                
+     --thumb-fg       #7A6450                
+   Thông số khác: --bar-bg:rgba(250,246,239,.88);--bar-solid:#FAF6EF;--bar-border:rgba(42,33,24,.08);--blur:16px;--r-lg:22px;--r-md:16px;--r-sm:12px;--shadow:0 2px 4px rgba(60,40,20,.04),0 8px 24px rgba(60,40,20,.07);--card-border:0;--paste-border:2px solid #1D6B4F;--pad:18px;--card-pad:20px;--gap:28px;--fs:17px;--w-head:700;--w-num:700;--bg-solid:#FAF6EF;
+   Màu chấm Nhà bán (chỉ là chấm trang trí, chữ vẫn dùng --text): Shopee #EE4D2D · Lazada #1A1F71 · TikTok Shop #111111
+   ===================================================================== */
+.dir-am-ap{
+  --bg:#FAF6EF; /* nền kem */
+  --surface:#FFFFFF; /* thẻ */
+  --surface-2:#F4EEE4; /* nền phụ */
+  --text:#2A2118; /* chữ chính (15.6:1) */
+  --text-2:#5C4F42; /* chữ phụ (8.0:1 trên trắng) */
+  --border:#E8DDCF; /* đường kẻ */
+  --primary:#1D6B4F; /* xanh lá đậm — nút, tab (6.6:1 với trắng) */
+  --on-primary:#FFFFFF;
+  --primary-soft:#E4F0E9;
+  --money:#1D6B4F; /* tiền hoàn = màu thương hiệu */
+  --money-soft:#E4F0E9;
+  --warn:#A8461A; /* đất nung — đếm ngược (4.8:1 trên #FBEADF) */
+  --warn-soft:#FBEADF;
+  --info:#2F5D8A; /* đã duyệt */
+  --info-soft:#E8EFF6;
+  --danger:#A3311E; /* bị hủy */
+  --danger-soft:#FBE7E3;
+  --ended-bg:#F1EDE7;
+  --ended-fg:#62584E; /* chữ đã kết thúc (5.6:1) */
+  --ended-chip:#E6E0D7;
+  --ended-border:#CFC5B8;
+  --ended-btn:#E6E0D7;
+  --thumb-bg:#F4EEE4;
+  --thumb-fg:#7A6450;
+  --bar-bg:rgba(250,246,239,.88);
+  --bar-solid:#FAF6EF;
+  --bar-border:rgba(42,33,24,.08);
+  --blur:16px;
+  --r-lg:22px;
+  --r-md:16px;
+  --r-sm:12px;
+  --shadow:0 2px 4px rgba(60,40,20,.04),0 8px 24px rgba(60,40,20,.07);
+  --card-border:0;
+  --paste-border:2px solid #1D6B4F;
+  --pad:18px;
+  --card-pad:20px;
+  --gap:28px;
+  --fs:17px;
+  --w-head:700;
+  --w-num:700;
+  --bg-solid:#FAF6EF;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#E7E9EE;color:#1B1F24;line-height:1.5}
+/* ---------- page chrome (neutral, same for all directions) ---------- */
+.page{max-width:1820px;margin:0 auto;padding:28px 24px 72px}
+.crumb{font-size:14px;color:#4A515C;margin-bottom:8px}.crumb a{color:#1F4FA3}
+.ph1{font-size:30px;line-height:1.2;font-weight:700;color:#14171C}
+.ph1 .tag{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #D3D7DE;vertical-align:middle;margin-left:8px;color:#3B424C}
+.persona{font-size:18px;margin-top:6px;color:#2A3038;font-weight:600}
+.rationale{max-width:900px;margin-top:10px;font-size:16px;color:#2F353D}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.facts span{font-size:14px;background:#fff;border:1px solid #D3D7DE;border-radius:8px;padding:6px 10px;color:#2F353D}
+.facts b{color:#14171C}
+.ia-note{margin-top:14px;max-width:900px;font-size:15px;padding:10px 14px;border-left:4px solid #8A93A3;background:#F4F5F8;color:#2F353D;border-radius:0 8px 8px 0}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;color:#2F353D;background:#fff;border:1px solid #D3D7DE;border-radius:8px;padding:5px 10px 5px 5px}
+.sw i{width:26px;height:26px;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
+.sw code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.stage{display:flex;flex-wrap:wrap;gap:36px 32px;margin-top:30px;align-items:flex-start}
+.fig{display:flex;flex-direction:column;gap:10px}
+.fig figcaption{font-size:15px;font-weight:600;color:#232830;max-width:414px;min-height:96px}
+.fig figcaption small{display:block;font-weight:400;color:#4A515C;font-size:14px}
+.phone{width:414px;height:868px;border-radius:58px;background:#16181C;padding:12px;box-shadow:0 30px 60px -20px rgba(20,25,35,.45),inset 0 0 0 2px #2B2F36;flex:none}
+.desk-wrap{margin-top:44px}
+.desk-wrap h2{font-size:20px;color:#14171C;margin-bottom:4px}
+.desk-wrap p.dsc{font-size:15px;color:#3B424C;margin-bottom:14px;max-width:900px}
+.foot{margin-top:40px;font-size:14px;color:#4A515C;max-width:900px}
+
+/* ---------- app screen ---------- */
+.screen{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--bg);color:var(--text);font-size:var(--fs);line-height:1.45;font-variant-numeric:tabular-nums}
+.scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding-bottom:130px}
+.scroll::-webkit-scrollbar{display:none}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.sm{width:18px;height:18px}
+.pimg{width:100%;height:100%}
+.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+.money{color:var(--money)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bar-bg);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.5);backdrop-filter:blur(var(--blur)) saturate(1.5);border-bottom:1px solid var(--bar-border)}
+.status{height:46px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px 36px;font-size:15px;font-weight:600}
+.status .sys{display:flex;gap:6px;align-items:center}
+.sig{display:flex;gap:2px;align-items:flex-end;height:11px}.sig i{width:3px;background:currentColor;border-radius:1px}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8.5px}.sig i:nth-child(4){height:11px}
+.net{font-size:12px;font-weight:700}
+.bat{width:25px;height:12px;border:1.5px solid currentColor;border-radius:4px;padding:1.5px}.bat i{display:block;height:100%;width:72%;background:currentColor;border-radius:1.5px}
+.appbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 var(--pad)}
+.title{font-size:24px;font-weight:var(--w-head);letter-spacing:-.2px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:var(--r-sm);background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:800;font-size:19px}
+.wordmark{font-size:20px;font-weight:var(--w-head);letter-spacing:-.2px}
+.icon-btn{min-width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:600;border-radius:var(--r-md);padding:0 10px;cursor:pointer}
+.icon-btn.txt{color:var(--primary)}
+.sec{padding:0 var(--pad);margin-top:var(--gap)}
+.sec-tight{margin-top:14px}
+.h2row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.h2{font-size:19px;font-weight:var(--w-head);display:flex;align-items:center;gap:6px}
+.more{display:inline-flex;align-items:center;min-height:48px;color:var(--primary);font-weight:600;font-size:15px;text-decoration:none}
+.stamp{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--text-2);margin-top:-6px;margin-bottom:8px}
+
+/* merchant tag: dot = brand hint, text keeps AA */
+.mtag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--text)}
+.mtag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mc)}
+.shopee{--mc:#EE4D2D}.lazada{--mc:#1A1F71}.tiktok{--mc:#111111}
+
+/* paste */
+.paste-title{font-size:17px;font-weight:var(--w-head);margin-bottom:10px}
+.paste-box{display:flex;align-items:center;gap:10px;min-height:64px;padding:7px 7px 7px 14px;background:var(--surface);border:var(--paste-border);border-radius:var(--r-md);box-shadow:var(--shadow)}
+.paste-ic{color:var(--text-2)}
+.paste-box .ph{flex:1;color:var(--text-2);font-size:16px;line-height:1.35}
+.btn-paste{min-width:78px;height:50px;border:0;border-radius:calc(var(--r-md) - 3px);background:var(--primary);color:var(--on-primary);font:inherit;font-size:17px;font-weight:700;padding:0 18px;cursor:pointer}
+.paste-hint{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;color:var(--text-2)}
+.paste-hint .ico{color:var(--money)}
+
+/* cards */
+.card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);border:var(--card-border)}
+.summary{margin:0 var(--pad);padding:var(--card-pad)}
+.sum-head,.deal-main{display:flex;gap:12px;align-items:flex-start}
+.thumb{width:76px;height:76px;border-radius:var(--r-md);background:var(--thumb-bg);color:var(--thumb-fg);display:grid;place-items:center;flex:none;padding:10px}
+.pname{font-size:18px;font-weight:var(--w-head);line-height:1.3;margin:3px 0 2px}
+.meta{font-size:14px;color:var(--text-2)}
+.suggest{display:flex;align-items:center;gap:10px;min-height:58px;margin-top:12px;padding:10px 10px 10px 12px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--text);text-decoration:none;font-size:15px;line-height:1.35}
+.suggest .sg-ic{color:var(--primary)}
+.suggest .sg-t{flex:1}
+.suggest .sg-p{color:var(--money);white-space:nowrap}
+.btn-primary{margin-top:12px;width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-btn,var(--r-md));background:var(--primary);color:var(--on-primary);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.btn-primary[disabled]{background:var(--ended-btn);color:var(--ended-fg);cursor:not-allowed}
+.caveat{display:flex;gap:6px;align-items:flex-start;margin-top:10px;font-size:14px;line-height:1.4;color:var(--text-2)}
+.caveat .ico{margin-top:1px}
+
+/* numbers: shared variants */
+.nums{margin-top:14px}
+.nl{color:var(--text-2);font-size:14px;line-height:1.3}
+.nv{font-weight:var(--w-num);font-size:17px;white-space:nowrap}
+.disc{display:inline-block;font-size:13px;font-weight:700;color:var(--warn);background:var(--warn-soft);border-radius:var(--r-sm);padding:1px 6px;margin-left:4px;vertical-align:2px}
+.nsub{display:block;font-size:13.5px;color:var(--text-2)}
+.nums-strip{display:grid;grid-template-columns:1fr 1fr 1.08fr;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.nums-strip .n{display:flex;flex-direction:column;gap:2px;padding:10px 8px 10px 10px;border-left:1px solid var(--border)}
+.nums-strip .n:first-child{border-left:0}
+.nums-strip .final{background:var(--primary-soft)}
+.nums-strip .final .nl{color:var(--text);font-weight:600}
+.nums-strip .final .nv{font-size:18px;color:var(--primary)}
+.nums-strip .disc{margin-left:0}
+.nums-steps .n{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;min-height:48px;padding:4px 0;border-bottom:1px dashed var(--border)}
+.nums-steps .nic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--text-2)}
+.nums-steps .nic.money{background:var(--money-soft);color:var(--money)}
+.nums-steps .nl{font-size:16px;color:var(--text)}
+.nums-steps .final{margin-top:8px;border:0;border-radius:var(--r-md);background:var(--money-soft);padding:10px 12px 10px 8px;grid-template-columns:36px 1fr auto}
+.nums-steps .final .nic{background:var(--surface);color:var(--money)}
+.nums-steps .final .nl{font-weight:700}
+.nums-steps .final .nv{font-size:24px;color:var(--money)}
+.nums-hero .final{display:flex;flex-direction:column}
+.nums-hero .final .nl{font-size:15px;font-weight:600;color:var(--text-2)}
+.nums-hero .final .nv{font-size:34px;line-height:1.1;letter-spacing:-.5px;color:var(--text)}
+.nchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nchip{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:6px 10px;border-radius:999px;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.nchip b{color:var(--text);font-weight:700}
+.nchip.money{background:var(--money-soft);color:var(--money);border-color:transparent}
+.nchip.money b{color:var(--money)}
+.nchip .ico{width:16px;height:16px}
+.nsubrow{margin-top:6px}
+.nums-ledger{width:100%;border-collapse:collapse}
+.nums-ledger th{text-align:left;font-weight:400;font-size:15px;color:var(--text-2);padding:7px 0}
+.nums-ledger td{text-align:right;font-weight:var(--w-num);font-size:17px;padding:7px 0;white-space:nowrap}
+.nums-ledger .op{display:inline-block;width:18px;font-weight:700;color:var(--text)}
+.nums-ledger .final th,.nums-ledger .final td{border-top:2px solid var(--text);padding-top:9px;color:var(--text)}
+.nums-ledger .final th{font-weight:700;font-size:16px}
+.nums-ledger .final td{font-size:21px;color:var(--primary)}
+.nums-ledger .nsub{margin-left:18px}
+
+/* featured */
+.hscroll{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 6px}
+.hscroll::-webkit-scrollbar{display:none}
+.feat{flex:none;width:156px;padding:10px;text-decoration:none;color:var(--text);scroll-snap-align:start;display:flex;flex-direction:column;gap:2px}
+.fthumb{position:relative;height:104px;border-radius:calc(var(--r-lg) - 4px);background:var(--thumb-bg);color:var(--thumb-fg);display:grid;place-items:center;padding:18px;margin-bottom:6px}
+.sponsor{position:absolute;left:6px;top:6px;font-size:12.5px;font-weight:700;background:var(--surface-solid,#fff);color:var(--text);border:1px solid var(--border);border-radius:var(--r-sm);padding:1px 6px}
+.fname{font-size:15px;font-weight:600;line-height:1.3;min-height:39px}
+.fl{font-size:13px;color:var(--text-2);margin-top:2px}
+.fafter{font-size:18px;font-weight:var(--w-num);line-height:1.2}
+.fsub{font-size:13.5px;color:var(--text-2);line-height:1.35}
+.fsub .money{font-weight:600}
+
+/* tab bar */
+.tabbar{position:absolute;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px 28px;background:var(--bar-bg);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.5);backdrop-filter:blur(var(--blur)) saturate(1.5);border-top:1px solid var(--bar-border)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:var(--tab-fg,var(--text-2));text-decoration:none;font-size:13px;font-weight:600;letter-spacing:-.25px;white-space:nowrap}
+.tab .pill{display:grid;place-items:center;width:56px;height:32px;border-radius:16px}
+.tab .ico{width:25px;height:25px}
+.tab[aria-current]{color:var(--primary)}
+.tab[aria-current] .pill{background:var(--primary-soft)}
+.home-ind{position:absolute;z-index:31;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--text);opacity:.85}
+
+/* ledger */
+.bal{display:grid;gap:10px}
+.b{display:flex;flex-direction:column}
+.bl{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--text-2);font-weight:600}
+.bv{font-size:20px;font-weight:var(--w-num);line-height:1.25}
+.bh{font-size:13.5px;color:var(--text-2)}
+.payout{padding:var(--card-pad)}
+.po-head{display:flex;align-items:center;gap:8px;font-weight:var(--w-head);font-size:17px}
+.po-head .ico{color:var(--primary)}
+.po-dates{display:flex;gap:8px;margin-top:6px;font-size:16px}
+.po-dates .dot{color:var(--text-2)}
+.po-amt{margin-top:4px;font-size:16px}
+.po-amt .money{font-size:20px}
+.mask{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.po-note{display:flex;gap:6px;align-items:flex-start;margin-top:10px;font-size:15px;color:var(--money);font-weight:600;line-height:1.35}
+.po-note .ico{margin-top:1px}
+.chips{display:flex;gap:8px;margin-top:6px;margin-bottom:12px}
+.chip{position:relative;flex:none;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:var(--r-chip,999px);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chip::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+.chip.on{background:var(--text);border-color:var(--text);color:var(--bg-solid,#fff)}
+.llist{list-style:none;overflow:hidden}
+.lrow{display:grid;grid-template-columns:48px 1fr auto;gap:12px;padding:14px var(--card-pad);border-top:1px solid var(--border)}
+.lrow:first-child{border-top:0}
+.lthumb{width:48px;height:48px;border-radius:var(--r-sm);background:var(--thumb-bg);color:var(--thumb-fg);display:grid;place-items:center;padding:7px}
+.lthumb.gift{background:var(--money-soft);color:var(--money);padding:0}
+.lt{font-size:16px;font-weight:600;line-height:1.3}
+.lm{font-size:13.5px;color:var(--text-2);line-height:1.35;margin-top:1px}
+.lst{margin-top:6px}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;padding:3px 9px 3px 6px;border-radius:var(--r-sm)}
+.st-pend .st{background:var(--warn-soft);color:var(--warn)}
+.st-appr .st{background:var(--info-soft);color:var(--info)}
+.st-avail .st{background:var(--money-soft);color:var(--money)}
+.st-paid .st{background:var(--surface-2);color:var(--text)}
+.st-cancel .st{background:var(--danger-soft);color:var(--danger)}
+.ln{font-size:13.5px;color:var(--text-2);margin-top:4px;line-height:1.35}
+.st-cancel .ln{color:var(--danger)}
+.lamt{font-weight:var(--w-num);font-size:16px;white-space:nowrap}
+.st-avail .lamt,.st-pend .lamt,.st-appr .lamt{color:var(--money)}
+.st-cancel .lamt{color:var(--text-2)}
+
+/* deal */
+.bar-chips{padding:0 var(--pad);margin:0 0 10px}
+.sortrow{display:flex;justify-content:space-between;margin-top:6px}
+.sortrow .icon-btn{padding:0 6px;color:var(--text)}
+.dealintro{font-size:14px;color:var(--text-2);margin-top:0}
+.deal{padding:var(--card-pad)}
+.deal+.deal{margin-top:12px}
+.deal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;min-height:32px}
+.cd{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--warn);background:var(--warn-soft);padding:4px 10px;border-radius:var(--r-sm)}
+.cd b{font-size:16px}
+.cd.muted{color:var(--text-2);background:var(--surface-2);font-weight:500;font-size:14px}
+.cd.end{color:var(--ended-fg);background:var(--ended-chip)}
+.sold{margin-top:12px}
+.bar{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden;border:1px solid var(--border)}
+.bar i{display:block;height:100%;background:var(--warn);border-radius:5px}
+.sold-l{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:600;color:var(--warn)}
+.deal.ended{background:var(--ended-bg);box-shadow:none;border:1px dashed var(--ended-border)}
+.deal.ended .thumb{filter:grayscale(1);opacity:.7}
+.deal.ended .mtag::before{background:#8A9099}
+.deal.ended .pname,.deal.ended .nv,.deal.ended td,.deal.ended .nums-ledger .final td,.deal.ended .nums-strip .final .nv,.deal.ended .nums-steps .final .nv,.deal.ended .money{color:var(--ended-fg)}
+.deal.ended .nums-strip .final,.deal.ended .nums-steps .final{background:var(--ended-chip)}
+.deal.ended .nums-steps .nic.money,.deal.ended .nchip.money{background:var(--ended-chip);color:var(--ended-fg)}
+.deal.ended .nchip.money b{color:var(--ended-fg)}
+.deal.ended .bar i{background:#9AA0A8}
+.deal.ended .sold-l{color:var(--ended-fg)}
+.deal.ended .disc{color:var(--ended-fg);background:var(--ended-chip)}
+.deal.ended .nums-ledger .final th,.deal.ended .nums-ledger .final td{border-top-color:var(--ended-fg)}
+
+/* desktop */
+.desk{width:1200px;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(20,25,35,.45);border:1px solid #C9CED6;flex:none}
+.desk-chrome{height:40px;display:flex;align-items:center;gap:16px;padding:0 16px;background:#DADDE3;border-bottom:1px solid #C9CED6}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#B6BBC4}
+.url{font-size:13px;color:#3B424C}
+.desk-body{position:relative;background:var(--bg);color:var(--text);font-size:var(--fs);line-height:1.45;font-variant-numeric:tabular-nums;min-height:660px}
+.dnav .brand{flex:none}
+.dn{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:var(--r-md);color:var(--text-2);text-decoration:none;font-weight:600;font-size:16px}
+.dn.on{color:var(--primary);background:var(--primary-soft)}
+.desk-body.top .dnav,.desk-body.top-dense .dnav{display:flex;align-items:center;gap:24px;height:68px;padding:0 28px;background:var(--bar-bg);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-bottom:1px solid var(--bar-border)}
+.desk-body.top .dn-items,.desk-body.top-dense .dn-items{display:flex;gap:4px;flex:1}
+.desk-body.rail-wide,.desk-body.rail-glass{display:grid;grid-template-columns:240px 1fr}
+.dnav.rail{padding:22px 14px;display:flex;flex-direction:column;gap:22px;background:var(--bar-bg);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));border-right:1px solid var(--bar-border)}
+.dnav.rail .dn-items{display:flex;flex-direction:column;gap:4px}
+.dmain{padding:28px}
+.dgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:start}
+.dgrid.three{grid-template-columns:1.2fr 1fr .8fr}
+.dcol{display:flex;flex-direction:column;gap:20px;min-width:0}
+.desk .summary{margin:0}
+.desk .summary.wide .thumb{width:96px;height:96px}
+.desk .paste-box{max-width:none}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid .feat{width:auto}
+.dfeat .stamp{margin:0}
+.mini{padding:var(--card-pad)}
+.mini dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.mini dt{font-size:14px;color:var(--text-2)}
+.mini dd{font-size:18px;font-weight:var(--w-num)}
+.three .fgrid{grid-template-columns:1fr 1fr}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-transparency: reduce){.topbar,.tabbar,.dnav{background:var(--bar-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
+/* ---------- riêng hướng B ---------- */
+
+.dir-am-ap .greet{font-size:26px;font-weight:700;line-height:1.2}
+.dir-am-ap .greet-sub{font-size:17px;color:var(--text-2);margin:2px 0 12px;line-height:1.35}
+.dir-am-ap .paste-ic{display:none}
+.dir-am-ap .paste-box{padding-left:18px}
+.dir-am-ap .paste{margin-top:10px}
+.dir-am-ap .paste-box{min-height:72px;border-radius:20px}
+.dir-am-ap .btn-paste{height:56px;min-width:84px;border-radius:16px;font-size:18px}
+.dir-am-ap .sec-tight{margin-top:20px}
+.dir-am-ap .pname{font-size:19px}
+.dir-am-ap .thumb{width:84px;height:84px}
+.dir-am-ap .btn-primary{min-height:58px;font-size:18px;border-radius:16px}
+.dir-am-ap .suggest{border-radius:16px;font-size:16px}
+.dir-am-ap .caveat,.dir-am-ap .meta,.dir-am-ap .nl{font-size:15px}
+.dir-am-ap .feat{width:164px;padding:12px}
+.dir-am-ap .fafter{font-size:19px}
+.dir-am-ap .tabbar{padding:8px 6px 28px;gap:2px}
+.dir-am-ap .tab{min-height:62px;border-radius:16px;gap:4px}
+.dir-am-ap .tab .pill{width:auto;height:auto;background:none!important}
+.dir-am-ap .tab .ico{width:26px;height:26px}
+.dir-am-ap .tab[aria-current]{background:var(--primary);color:#fff}
+.dir-am-ap .title{font-size:26px}
+.dir-am-ap .bal{gap:10px}
+.dir-am-ap .b{display:grid;grid-template-columns:1fr auto;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.dir-am-ap .b .bl{font-size:16px;color:var(--text)}
+.dir-am-ap .b .bv{grid-row:span 2;font-size:22px}
+.dir-am-ap .b .bh{font-size:14px}
+.dir-am-ap .b-avail{background:var(--primary);color:#fff}
+.dir-am-ap .b-avail .bl,.dir-am-ap .b-avail .bh{color:#E6F2EC}
+.dir-am-ap .payout{background:var(--money-soft);box-shadow:none}
+.dir-am-ap .chip{height:44px;font-size:16px}
+.dir-am-ap .chip.on{background:var(--primary);border-color:var(--primary)}
+.dir-am-ap .lrow{grid-template-columns:52px 1fr auto;padding:16px var(--card-pad)}
+.dir-am-ap .lthumb{width:52px;height:52px;border-radius:14px}
+.dir-am-ap .lt{font-size:17px}
+.dir-am-ap .lamt{font-size:17px}
+.dir-am-ap .cd{border-radius:12px}
+.dir-am-ap .deal.ended{border:2px dashed var(--ended-border)}
+.dir-am-ap .dn{font-size:17px;min-height:52px;border-radius:14px}
+.dir-am-ap .dn.on{background:var(--primary);color:#fff}
+
+</style>
+</head>
+<body class="dir-am-ap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+<symbol id="i-deal" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16"/><path d="M6 7l-3 7a3 3 0 0 0 6 0L6 7zM18 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6M9 11h4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M9 11h6M9 15h4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16 9.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="i-hour" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v2.5A4.5 4.5 0 0 0 12 10a4.5 4.5 0 0 0 4.5-4.5V3M7.5 21v-2.5A4.5 4.5 0 0 1 12 14a4.5 4.5 0 0 1 4.5 4.5V21"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M4.5 11a7.5 7.5 0 0 1 13.4-4.2L20 9"/><path d="M20 4v5h-5"/><path d="M19.5 13a7.5 7.5 0 0 1-13.4 4.2L4 15"/><path d="M4 20v-5h5"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4.5" rx="1"/><path d="M5 12.5V21h14v-8.5M12 8v13"/><path d="M12 8C10 4 7 3.5 7 6s3 2 5 2zM12 8c2-4 5-4.5 5-2s-3 2-5 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><path d="M15.7 9.3A6 6 0 1 1 9.3 15.7"/><path d="M9 6.5v5"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.4v.8"/><path d="M12 17v.2"/></symbol>
+<symbol id="p-fryer" viewBox="0 0 64 64"><rect x="14" y="12" width="36" height="42" rx="10" fill="currentColor" opacity=".16"/><rect x="14" y="12" width="36" height="42" rx="10" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="21" y="29" width="22" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="32" cy="20.5" r="3" fill="currentColor"/><path d="M24 54v4M40 54v4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="p-headphones" viewBox="0 0 64 64"><path d="M14 38v-6a18 18 0 0 1 36 0v6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="10" y="35" width="11" height="18" rx="4.5" fill="currentColor" opacity=".85"/><rect x="43" y="35" width="11" height="18" rx="4.5" fill="currentColor" opacity=".85"/></symbol>
+<symbol id="p-earbuds" viewBox="0 0 64 64"><rect x="14" y="26" width="36" height="24" rx="12" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="2.6"/><circle cx="25" cy="38" r="5" fill="currentColor"/><circle cx="39" cy="38" r="5" fill="currentColor"/><path d="M14 34h36" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="p-kettle" viewBox="0 0 64 64"><path d="M19 24h24l4 30H15z" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M23 24c0-6 3.5-10 8-10s8 4 8 10" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M45 29c6 0 8 4 8 9s-3 9-8 9" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+<symbol id="p-rice" viewBox="0 0 64 64"><path d="M12 25v19c0 6 9 10 20 10s20-4 20-10V25" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="2.6"/><ellipse cx="32" cy="25" rx="20" ry="7" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="26" y="37" width="12" height="6" rx="2" fill="currentColor"/></symbol>
+<symbol id="p-keyboard" viewBox="0 0 64 64"><rect x="7" y="21" width="50" height="24" rx="5" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="2.6"/><path d="M14 29h3M21 29h3M28 29h3M35 29h3M42 29h3M49 29h1M14 36h3M21 36h22M47 36h3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="p-dryer" viewBox="0 0 64 64"><circle cx="26" cy="26" r="14" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="2.6"/><circle cx="26" cy="26" r="5" fill="currentColor"/><path d="M40 22h14v8H40M24 40l-3 16h8l3-16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+<symbol id="p-power" viewBox="0 0 64 64"><rect x="20" y="8" width="24" height="48" rx="6" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="2.6"/><path d="M34 20l-6 12h8l-6 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="page">
+  <p class="crumb"><a href="directions-index.html">← Tất cả hướng thiết kế</a> · Mualavui · Web/PWA Thành viên · chế độ Sáng</p>
+  <h1 class="ph1">Hướng B · Thân thuộc<span class="tag">am-ap</span></h1>
+  <p class="persona">Ấm áp như người quen — nền kem, xanh lá đậm, chữ to, bo tròn rộng, rất thoáng.</p>
+  <p class="rationale">Ưu tiên người lớn tuổi và người mới: chữ thân 17px, mỗi con số có biểu tượng + nhãn riêng một dòng, "Giá sau hoàn" được đóng khung xanh lớn để không phải dò. Màu kem và xanh lá đậm gợi cảm giác "tiền về, yên tâm" mà không sặc sỡ; bo tròn rộng và bóng mềm làm app thân thiện như một cửa hàng quen. Kính mờ chỉ ở thanh tab và thanh tiêu đề, phần còn lại là thẻ đặc để chữ luôn rõ.</p>
+  <div class="facts"><span><b>Mật độ:</b> thấp, nhiều khoảng thở</span><span><b>Chữ:</b> thân 17px, tiêu đề 700, số 700</span><span><b>Bo góc:</b> 22 / 16 / 12px</span><span><b>Thẻ:</b> nền trắng, không viền, bóng mềm 2 lớp</span><span><b>Kính mờ:</b> thanh trên + thanh tab (kem 88%, blur 16px)</span><span><b>Giọng:</b> thân mật, chỉ dẫn từng bước</span><span><b>Máy tính:</b> thanh bên rộng có nhãn</span></div>
+  <p class="ia-note"><b>Lưu ý về điều hướng:</b> cả 4 hướng dùng cùng một khung thông tin để so sánh công bằng — thanh tab 5 mục <i>Trang chủ · Deal · So sánh · Sổ hoàn tiền · Tài khoản</i>, ô dán link nổi bật ở Trang chủ. Các phương án điều hướng khác (vd. tab "Dán link" riêng, tab Voucher) được trình bày riêng trong <a href="nav-options-1.html">file phương án điều hướng</a>; ở đây chỉ so sánh phong cách hình ảnh.</p>
+  <div class="swatches" aria-label="Bảng màu"><span class="sw"><i style="background:#1D6B4F"></i><span>primary<br><code>#1D6B4F</code></span></span><span class="sw"><i style="background:#1D6B4F"></i><span>money<br><code>#1D6B4F</code></span></span><span class="sw"><i style="background:#A8461A"></i><span>warn<br><code>#A8461A</code></span></span><span class="sw"><i style="background:#A3311E"></i><span>danger<br><code>#A3311E</code></span></span><span class="sw"><i style="background:#2A2118"></i><span>text<br><code>#2A2118</code></span></span><span class="sw"><i style="background:#5C4F42"></i><span>text-2<br><code>#5C4F42</code></span></span><span class="sw"><i style="background:#FAF6EF"></i><span>bg<br><code>#FAF6EF</code></span></span><span class="sw"><i style="background:#FFFFFF"></i><span>surface<br><code>#FFFFFF</code></span></span><span class="sw"><i style="background:#E8DDCF"></i><span>border<br><code>#E8DDCF</code></span></span><span class="sw"><i style="background:#62584E"></i><span>ended-fg<br><code>#62584E</code></span></span></div>
+
+  <div class="stage">
+    <figure class="fig">
+      <figcaption>1 · Trang chủ — dán link và Thẻ tóm tắt (UJ-1)<small>PWA toàn màn hình. Nội dung cuộn dưới thanh tiêu đề và thanh tab kính mờ; hàng Sản phẩm nổi bật vuốt ngang.</small></figcaption>
+      <div class="phone"><div class="screen home">
+  <div class="scroll">
+    <header class="topbar"><div class="status"><span>14:32</span><span class="sys"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="net">4G</span><span class="bat"><i></i></span></span></div><div class="appbar"><div class="brand"><span class="logo">M</span><span class="wordmark">Mualavui</span></div><button class="icon-btn" type="button" aria-label="Thông báo"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg></button></div></header>
+    <section class="sec paste" aria-label="Dán link"><p class="greet">Chào chị Lan,</p><p class="greet-sub">dán link sản phẩm là biết ngay được hoàn bao nhiêu.</p><div class="paste-box">
+    <svg class="ico paste-ic" aria-hidden="true"><use href="#i-clip"/></svg><span class="ph">Dán link sản phẩm từ Shopee, Lazada, TikTok Shop…</span>
+    <button class="btn-paste" type="button">Dán</button></div>
+  <p class="paste-hint"><svg class="ico sm" aria-hidden="true"><use href="#i-check"/></svg>Vừa dán: <span class="mono">shp.ee/8kQz2Lm</span> · nhận ra Shopee</p></section>
+    <div class="sec-tight"><article class="card summary " aria-label="Thẻ tóm tắt sản phẩm">
+    <div class="sum-head">
+      <div class="thumb"><svg class="pimg" aria-hidden="true"><use href="#p-fryer"/></svg></div>
+      <div class="sum-info">
+        <span class="mtag shopee">Shopee</span>
+        <h3 class="pname">Nồi chiên không dầu 5,5L</h3>
+        <p class="meta">Shop Gia dụng Minh Phát · 4,8/5 điểm</p>
+      </div>
+    </div>
+    <div class="nums nums-steps">
+    <div class="n"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg></span><span class="nl">Giá bán</span><span class="nv">1.290.000đ</span></div>
+    <div class="n"><span class="nic money"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="nl">Hoàn tiền dự kiến</span><span class="nv money">− 18.000đ</span></div>
+    <div class="n final"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></span><span class="nl">Giá sau hoàn</span><span class="nv">1.272.000đ</span></div></div>
+    <a class="suggest" href="#"><svg class="ico sg-ic" aria-hidden="true"><use href="#i-compare"/></svg><span class="sg-t"><b class="sg-m">Lazada</b> đang có sản phẩm tương đương · Giá sau hoàn <b class="sg-p">1.245.000đ</b></span><svg class="ico sm" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <button class="btn-primary" type="button"><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg>Mua trên Shopee</button>
+    <p class="caveat"><svg class="ico sm" aria-hidden="true"><use href="#i-info"/></svg><span>Giá lúc 14:32 · Hoàn tiền theo Chính sách tại thời điểm đặt đơn · Đơn hủy/trả hàng sẽ không được hoàn</span></p>
+  </article></div>
+    <section class="sec featured">
+    <div class="h2row"><h2 class="h2">Sản phẩm nổi bật</h2><a class="more" href="#">Xem tất cả<svg class="ico sm" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+    <p class="stamp"><svg class="ico sm" aria-hidden="true"><use href="#i-clock"/></svg>Giá lúc 14:30</p>
+    <div class="hscroll"><a class="card feat" href="#">
+    <div class="fthumb"><svg class="pimg" aria-hidden="true"><use href="#p-kettle"/></svg></div>
+    <span class="mtag lazada">Lazada</span>
+    <p class="fname">Ấm siêu tốc 1,7L</p>
+    <p class="fl">Giá sau hoàn</p>
+    <p class="fafter">322.500đ</p>
+    <p class="fsub">Giá bán 329.000đ<br><span class="money">Hoàn 6.500đ</span></p>
+  </a><a class="card feat" href="#">
+    <div class="fthumb"><svg class="pimg" aria-hidden="true"><use href="#p-earbuds"/></svg></div>
+    <span class="mtag tiktok">TikTok Shop</span>
+    <p class="fname">Tai nghe nhét tai Bluetooth</p>
+    <p class="fl">Giá sau hoàn</p>
+    <p class="fafter">452.200đ</p>
+    <p class="fsub">Giá bán 459.000đ<br><span class="money">Hoàn 6.800đ</span></p>
+  </a><a class="card feat" href="#">
+    <div class="fthumb"><svg class="pimg" aria-hidden="true"><use href="#p-rice"/></svg><span class="sponsor">Được tài trợ</span></div>
+    <span class="mtag shopee">Shopee</span>
+    <p class="fname">Nồi cơm điện 1,8L</p>
+    <p class="fl">Giá sau hoàn</p>
+    <p class="fafter">1.129.000đ</p>
+    <p class="fsub">Giá bán 1.150.000đ<br><span class="money">Hoàn 21.000đ</span></p>
+  </a><a class="card feat" href="#">
+    <div class="fthumb"><svg class="pimg" aria-hidden="true"><use href="#p-keyboard"/></svg></div>
+    <span class="mtag shopee">Shopee</span>
+    <p class="fname">Bàn phím không dây</p>
+    <p class="fl">Giá sau hoàn</p>
+    <p class="fafter">391.900đ</p>
+    <p class="fsub">Giá bán 399.000đ<br><span class="money">Hoàn 7.100đ</span></p>
+  </a></div>
+  </section>
+  </div>
+  <nav class="tabbar" aria-label="Điều hướng chính"><a class="tab" href="#" aria-current="page"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span><span class="tl">Trang chủ</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg></span><span class="tl">Deal</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-compare"/></svg></span><span class="tl">So sánh</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><span class="tl">Sổ hoàn tiền</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span><span class="tl">Tài khoản</span></a></nav><div class="home-ind"></div>
+</div></div>
+    </figure>
+    <figure class="fig">
+      <figcaption>2 · Sổ hoàn tiền — 3 con số, Kỳ chi trả tới, lịch sử theo từng đơn<small>Người dùng không phải thao tác gì: hệ thống tự chi ngày 20. Hàng lọc trạng thái vuốt ngang.</small></figcaption>
+      <div class="phone"><div class="screen ledger">
+  <div class="scroll">
+    <header class="topbar"><div class="status"><span>14:35</span><span class="sys"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="net">4G</span><span class="bat"><i></i></span></span></div><div class="appbar"><h1 class="title">Sổ hoàn tiền</h1><button class="icon-btn txt" type="button"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg>Cách tính</button></div></header>
+    <section class="sec bal" aria-label="Số dư">
+      <div class="b b-pend"><span class="bl"><svg class="ico sm" aria-hidden="true"><use href="#i-hour"/></svg>Số dư chờ duyệt</span><span class="bv">96.000đ</span><span class="bh">Sàn đang xác nhận đơn</span></div>
+      <div class="b b-avail"><span class="bl"><svg class="ico sm" aria-hidden="true"><use href="#i-check"/></svg>Số dư khả dụng</span><span class="bv">215.000đ</span><span class="bh">Sẽ chi ngày 20/12</span></div>
+      <div class="b b-paid"><span class="bl"><svg class="ico sm" aria-hidden="true"><use href="#i-bank"/></svg>Đã chi</span><span class="bv">1.480.000đ</span><span class="bh">Tổng đã chuyển về tài khoản</span></div>
+    </section>
+    <section class="sec"><div class="card payout" aria-label="Kỳ chi trả tới">
+      <div class="po-head"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg><span>Kỳ chi trả tới</span></div>
+      <p class="po-dates"><span>Chốt <b>15/12</b></span><span class="dot">·</span><span>Chi <b>20/12</b></span></p>
+      <p class="po-amt"><b class="money">215.000đ</b> về tài khoản <span class="mask">•••• 6789</span></p>
+      <p class="po-note"><svg class="ico sm" aria-hidden="true"><use href="#i-check"/></svg><span>Bạn không cần làm gì — hệ thống tự chuyển vào ngày chi.</span></p>
+    </div></section>
+    <section class="sec">
+      <div class="h2row"><h2 class="h2">Lịch sử theo từng đơn</h2></div>
+      <div class="chips hscroll" role="tablist" aria-label="Lọc trạng thái">
+        <a class="chip on" href="#" role="tab" aria-selected="true">Tất cả</a><a class="chip" href="#" role="tab">Chờ duyệt</a><a class="chip" href="#" role="tab">Khả dụng</a><a class="chip" href="#" role="tab">Đã chi</a><a class="chip" href="#" role="tab">Bị hủy</a><a class="chip" href="#" role="tab">Thưởng</a>
+      </div>
+      <ul class="card llist"><li class="lrow st-pend">
+    <div class="lthumb"><svg class="pimg" aria-hidden="true"><use href="#p-fryer"/></svg></div>
+    <div class="lmain">
+      <p class="lt">Nồi chiên không dầu 5,5L</p>
+      <p class="lm">Lazada · đặt 28/11 · đơn ••• 4821</p>
+      <p class="lst"><span class="st"><svg class="ico sm" aria-hidden="true"><use href="#i-hour"/></svg>Chờ duyệt</span></p>
+      <p class="ln">Sàn thường duyệt trong 1–4 tháng · dự kiến chi 20/03/2027 (ước tính)</p>
+    </div>
+    <div class="lamt">+16.000đ</div>
+  </li><li class="lrow st-pend">
+    <div class="lthumb gift"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></div>
+    <div class="lmain">
+      <p class="lt">Thưởng giới thiệu</p>
+      <p class="lm">Từ đơn của bạn Ng***n ngày 29/11 · Chính sách giới thiệu bản 11/2026</p>
+      <p class="lst"><span class="st"><svg class="ico sm" aria-hidden="true"><use href="#i-hour"/></svg>Chờ duyệt</span></p>
+      <p class="ln">Khả dụng cùng lúc với đơn của bạn ấy</p>
+    </div>
+    <div class="lamt">+9.600đ</div>
+  </li><li class="lrow st-appr">
+    <div class="lthumb"><svg class="pimg" aria-hidden="true"><use href="#p-headphones"/></svg></div>
+    <div class="lmain">
+      <p class="lt">Tai nghe Bluetooth chống ồn</p>
+      <p class="lm">TikTok Shop · đặt 12/10 · đơn ••• 7730</p>
+      <p class="lst"><span class="st"><svg class="ico sm" aria-hidden="true"><use href="#i-sync"/></svg>Đã duyệt, chờ sàn trả</span></p>
+      <p class="ln">Dự kiến chi 20/01/2027 (ước tính)</p>
+    </div>
+    <div class="lamt">+24.500đ</div>
+  </li><li class="lrow st-avail">
+    <div class="lthumb"><svg class="pimg" aria-hidden="true"><use href="#p-keyboard"/></svg></div>
+    <div class="lmain">
+      <p class="lt">Bàn phím không dây</p>
+      <p class="lm">Shopee · đặt 03/09 · đơn ••• 1196</p>
+      <p class="lst"><span class="st"><svg class="ico sm" aria-hidden="true"><use href="#i-check"/></svg>Đã khả dụng</span></p>
+      <p class="ln">Sẽ chi ngày 20/12</p>
+    </div>
+    <div class="lamt">+32.000đ</div>
+  </li><li class="lrow st-paid">
+    <div class="lthumb"><svg class="pimg" aria-hidden="true"><use href="#p-kettle"/></svg></div>
+    <div class="lmain">
+      <p class="lt">Ấm siêu tốc 1,7L</p>
+      <p class="lm">Shopee · đặt 14/08 · đơn ••• 5502</p>
+      <p class="lst"><span class="st"><svg class="ico sm" aria-hidden="true"><use href="#i-bank"/></svg>Đã chi ở Kỳ tháng 11</span></p>
+      <p class="ln">Đã chuyển 20/11 về •••• 6789</p>
+    </div>
+    <div class="lamt">+12.000đ</div>
+  </li><li class="lrow st-cancel">
+    <div class="lthumb"><svg class="pimg" aria-hidden="true"><use href="#p-dryer"/></svg></div>
+    <div class="lmain">
+      <p class="lt">Máy sấy tóc 1.800W</p>
+      <p class="lm">Lazada · đặt 01/11 · đơn ••• 3317</p>
+      <p class="lst"><span class="st"><svg class="ico sm" aria-hidden="true"><use href="#i-x"/></svg>Bị hủy</span></p>
+      <p class="ln">Lý do: đơn đã trả hàng cho Shop</p>
+    </div>
+    <div class="lamt"><s>8.500đ</s></div>
+  </li></ul>
+    </section>
+  </div>
+  <nav class="tabbar" aria-label="Điều hướng chính"><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span><span class="tl">Trang chủ</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg></span><span class="tl">Deal</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-compare"/></svg></span><span class="tl">So sánh</span></a><a class="tab" href="#" aria-current="page"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><span class="tl">Sổ hoàn tiền</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span><span class="tl">Tài khoản</span></a></nav><div class="home-ind"></div>
+</div></div>
+    </figure>
+    <figure class="fig">
+      <figcaption>3a · Deal đang diễn ra (UJ-2) — 10:51<small>Đồng hồ đếm ngược, thanh đã bán, ba con số Deal chồng Deal. Thẻ TikTok Shop không có đồng hồ/thanh đã bán.</small></figcaption>
+      <div class="phone"><div class="screen dealscr">
+  <div class="scroll">
+    <header class="topbar"><div class="status"><span>10:51</span><span class="sys"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="net">4G</span><span class="bat"><i></i></span></span></div><div class="appbar"><h1 class="title">Deal</h1><button class="icon-btn txt" type="button"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Tìm</button></div>
+      <div class="chips hscroll bar-chips" role="tablist" aria-label="Ngành hàng">
+        <a class="chip" href="#" role="tab">Tất cả</a><a class="chip on" href="#" role="tab" aria-selected="true">Công nghệ</a><a class="chip" href="#" role="tab">Gia dụng</a><a class="chip" href="#" role="tab">Thời trang</a><a class="chip" href="#" role="tab">Mẹ &amp; bé</a><a class="chip" href="#" role="tab">Làm đẹp</a>
+      </div>
+    </header>
+    <div class="sec sortrow"><button class="icon-btn txt" type="button"><svg class="ico sm" aria-hidden="true"><use href="#i-clock"/></svg>Sắp kết thúc<svg class="ico sm" aria-hidden="true"><use href="#i-down"/></svg></button><button class="icon-btn txt" type="button"><svg class="ico sm" aria-hidden="true"><use href="#i-filter"/></svg>Lọc</button></div>
+    <p class="sec dealintro">Deal chồng Deal: giá giảm của sàn, cộng thêm hoàn tiền từ Mualavui.</p>
+    <div class="sec"><article class="card deal" aria-label="Thẻ Deal">
+    <div class="deal-top"><span class="mtag lazada">Lazada</span><span class="cd"><svg class="ico sm" aria-hidden="true"><use href="#i-clock"/></svg>Còn <b class="mono">01:12:40</b></span></div>
+    <div class="deal-main">
+      <div class="thumb"><svg class="pimg" aria-hidden="true"><use href="#p-headphones"/></svg></div>
+      <div><h3 class="pname">Tai nghe Bluetooth chống ồn ANC</h3><p class="meta">Ngành hàng: Công nghệ</p></div>
+    </div>
+    <div class="sold"><div class="bar"><i style="width:85%"></i></div><p class="sold-l"><svg class="ico sm" aria-hidden="true"><use href="#i-alert"/></svg>Đã bán 85% · Sắp cháy hàng</p></div>
+    <div class="nums nums-steps">
+    <div class="n"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg></span><span class="nl">Giá deal <span class="disc">-40%</span><span class="nsub">Giá gốc <s>1.150.000đ</s></span></span><span class="nv">690.000đ</span></div>
+    <div class="n"><span class="nic money"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="nl">Hoàn tiền dự kiến</span><span class="nv money">− 9.600đ</span></div>
+    <div class="n final"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></span><span class="nl">Giá sau hoàn</span><span class="nv">680.400đ</span></div></div>
+    <button class="btn-primary" type="button"><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg>Mua trên Lazada</button>
+    <p class="caveat"><svg class="ico sm" aria-hidden="true"><use href="#i-info"/></svg><span>Giá lúc 10:48, có thể đã đổi · Hoàn tiền theo Chính sách tại thời điểm đặt đơn</span></p>
+  </article></div>
+    <div class="sec"><article class="card deal" aria-label="Thẻ Deal">
+    <div class="deal-top"><span class="mtag tiktok">TikTok Shop</span><span class="cd muted"><svg class="ico sm" aria-hidden="true"><use href="#i-info"/></svg>Chưa có giờ kết thúc</span></div>
+    <div class="deal-main">
+      <div class="thumb"><svg class="pimg" aria-hidden="true"><use href="#p-power"/></svg></div>
+      <div><h3 class="pname">Sạc dự phòng 10.000mAh</h3><p class="meta">Ngành hàng: Công nghệ</p></div>
+    </div>
+    <div class="nums nums-steps">
+    <div class="n"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg></span><span class="nl">Giá deal <span class="disc">-29%</span><span class="nsub">Giá gốc <s>350.000đ</s></span></span><span class="nv">249.000đ</span></div>
+    <div class="n"><span class="nic money"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="nl">Hoàn tiền dự kiến</span><span class="nv money">− 3.700đ</span></div>
+    <div class="n final"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></span><span class="nl">Giá sau hoàn</span><span class="nv">245.300đ</span></div></div>
+  </article></div>
+  </div>
+  <nav class="tabbar" aria-label="Điều hướng chính"><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span><span class="tl">Trang chủ</span></a><a class="tab" href="#" aria-current="page"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg></span><span class="tl">Deal</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-compare"/></svg></span><span class="tl">So sánh</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><span class="tl">Sổ hoàn tiền</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span><span class="tl">Tài khoản</span></a></nav><div class="home-ind"></div>
+</div></div>
+    </figure>
+    <figure class="fig">
+      <figcaption>3b · Cùng thẻ Deal khi đã kết thúc — 12:05<small>Thẻ chuyển xám tại chỗ, ghi "Đã kết thúc lúc 12:04", nút mua bị tắt.</small></figcaption>
+      <div class="phone"><div class="screen dealscr">
+  <div class="scroll">
+    <header class="topbar"><div class="status"><span>12:05</span><span class="sys"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="net">4G</span><span class="bat"><i></i></span></span></div><div class="appbar"><h1 class="title">Deal</h1><button class="icon-btn txt" type="button"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Tìm</button></div>
+      <div class="chips hscroll bar-chips" role="tablist" aria-label="Ngành hàng">
+        <a class="chip" href="#" role="tab">Tất cả</a><a class="chip on" href="#" role="tab" aria-selected="true">Công nghệ</a><a class="chip" href="#" role="tab">Gia dụng</a><a class="chip" href="#" role="tab">Thời trang</a><a class="chip" href="#" role="tab">Mẹ &amp; bé</a><a class="chip" href="#" role="tab">Làm đẹp</a>
+      </div>
+    </header>
+    <div class="sec sortrow"><button class="icon-btn txt" type="button"><svg class="ico sm" aria-hidden="true"><use href="#i-clock"/></svg>Sắp kết thúc<svg class="ico sm" aria-hidden="true"><use href="#i-down"/></svg></button><button class="icon-btn txt" type="button"><svg class="ico sm" aria-hidden="true"><use href="#i-filter"/></svg>Lọc</button></div>
+    <p class="sec dealintro">Deal chồng Deal: giá giảm của sàn, cộng thêm hoàn tiền từ Mualavui.</p>
+    <div class="sec"><article class="card deal ended" aria-label="Thẻ Deal">
+    <div class="deal-top"><span class="mtag lazada">Lazada</span><span class="cd end"><svg class="ico sm" aria-hidden="true"><use href="#i-x"/></svg>Đã kết thúc lúc 12:04</span></div>
+    <div class="deal-main">
+      <div class="thumb"><svg class="pimg" aria-hidden="true"><use href="#p-headphones"/></svg></div>
+      <div><h3 class="pname">Tai nghe Bluetooth chống ồn ANC</h3><p class="meta">Ngành hàng: Công nghệ</p></div>
+    </div>
+    <div class="sold"><div class="bar"><i style="width:85%"></i></div><p class="sold-l"><svg class="ico sm" aria-hidden="true"><use href="#i-info"/></svg>Đã bán 85% · Deal đã đóng</p></div>
+    <div class="nums nums-steps">
+    <div class="n"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg></span><span class="nl">Giá deal <span class="disc">-40%</span><span class="nsub">Giá gốc <s>1.150.000đ</s></span></span><span class="nv">690.000đ</span></div>
+    <div class="n"><span class="nic money"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="nl">Hoàn tiền dự kiến</span><span class="nv money">− 9.600đ</span></div>
+    <div class="n final"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></span><span class="nl">Giá sau hoàn</span><span class="nv">680.400đ</span></div></div>
+    <button class="btn-primary" type="button" disabled aria-disabled="true"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Deal đã kết thúc</button>
+    <p class="caveat"><svg class="ico sm" aria-hidden="true"><use href="#i-info"/></svg><span>Thẻ tự chuyển trạng thái tại chỗ, không cần tải lại</span></p>
+  </article></div>
+    <div class="sec"><article class="card deal" aria-label="Thẻ Deal">
+    <div class="deal-top"><span class="mtag tiktok">TikTok Shop</span><span class="cd muted"><svg class="ico sm" aria-hidden="true"><use href="#i-info"/></svg>Chưa có giờ kết thúc</span></div>
+    <div class="deal-main">
+      <div class="thumb"><svg class="pimg" aria-hidden="true"><use href="#p-power"/></svg></div>
+      <div><h3 class="pname">Sạc dự phòng 10.000mAh</h3><p class="meta">Ngành hàng: Công nghệ</p></div>
+    </div>
+    <div class="nums nums-steps">
+    <div class="n"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg></span><span class="nl">Giá deal <span class="disc">-29%</span><span class="nsub">Giá gốc <s>350.000đ</s></span></span><span class="nv">249.000đ</span></div>
+    <div class="n"><span class="nic money"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="nl">Hoàn tiền dự kiến</span><span class="nv money">− 3.700đ</span></div>
+    <div class="n final"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></span><span class="nl">Giá sau hoàn</span><span class="nv">245.300đ</span></div></div>
+  </article></div>
+  </div>
+  <nav class="tabbar" aria-label="Điều hướng chính"><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span><span class="tl">Trang chủ</span></a><a class="tab" href="#" aria-current="page"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg></span><span class="tl">Deal</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-compare"/></svg></span><span class="tl">So sánh</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><span class="tl">Sổ hoàn tiền</span></a><a class="tab" href="#"><span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span><span class="tl">Tài khoản</span></a></nav><div class="home-ind"></div>
+</div></div>
+    </figure>
+  </div>
+
+  <section class="desk-wrap">
+    <h2>Trên máy tính (~1200px)</h2>
+    <p class="dsc">Thanh tab dưới chuyển thành thanh bên trái có nhãn; cùng 5 mục. Trang chủ chia cột: ô dán link + Thẻ tóm tắt bên trái, tóm tắt Sổ hoàn tiền + Sản phẩm nổi bật bên phải.</p>
+    <div class="desk">
+    <div class="desk-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">mualavui.vn · ứng dụng đã cài (PWA, cửa sổ riêng)</span></div>
+    <div class="desk-body rail-wide"><nav class="dnav rail" aria-label="Điều hướng chính"><div class="brand"><span class="logo">M</span><span class="wordmark">Mualavui</span></div><div class="dn-items"><a class="dn on" href="#" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Trang chủ</span></a><a class="dn" href="#"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg><span>Deal</span></a><a class="dn" href="#"><svg class="ico" aria-hidden="true"><use href="#i-compare"/></svg><span>So sánh</span></a><a class="dn" href="#"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Sổ hoàn tiền</span></a><a class="dn" href="#"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Tài khoản</span></a></div></nav><main class="dmain"><div class="dgrid"><div class="dcol"><section class="paste" aria-label="Dán link"><p class="paste-title">Dán link sản phẩm để xem hoàn tiền</p><div class="paste-box">
+    <svg class="ico paste-ic" aria-hidden="true"><use href="#i-clip"/></svg><span class="ph">Dán link sản phẩm từ Shopee, Lazada, TikTok Shop…</span>
+    <button class="btn-paste" type="button">Dán</button></div>
+  <p class="paste-hint"><svg class="ico sm" aria-hidden="true"><use href="#i-check"/></svg>Vừa dán: <span class="mono">shp.ee/8kQz2Lm</span> · nhận ra Shopee</p></section><article class="card summary wide" aria-label="Thẻ tóm tắt sản phẩm">
+    <div class="sum-head">
+      <div class="thumb"><svg class="pimg" aria-hidden="true"><use href="#p-fryer"/></svg></div>
+      <div class="sum-info">
+        <span class="mtag shopee">Shopee</span>
+        <h3 class="pname">Nồi chiên không dầu 5,5L</h3>
+        <p class="meta">Shop Gia dụng Minh Phát · 4,8/5 điểm</p>
+      </div>
+    </div>
+    <div class="nums nums-steps">
+    <div class="n"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-deal"/></svg></span><span class="nl">Giá bán</span><span class="nv">1.290.000đ</span></div>
+    <div class="n"><span class="nic money"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="nl">Hoàn tiền dự kiến</span><span class="nv money">− 18.000đ</span></div>
+    <div class="n final"><span class="nic"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></span><span class="nl">Giá sau hoàn</span><span class="nv">1.272.000đ</span></div></div>
+    <a class="suggest" href="#"><svg class="ico sg-ic" aria-hidden="true"><use href="#i-compare"/></svg><span class="sg-t"><b class="sg-m">Lazada</b> đang có sản phẩm tương đương · Giá sau hoàn <b class="sg-p">1.245.000đ</b></span><svg class="ico sm" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <button class="btn-primary" type="button"><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg>Mua trên Shopee</button>
+    <p class="caveat"><svg class="ico sm" aria-hidden="true"><use href="#i-info"/></svg><span>Giá lúc 14:32 · Hoàn tiền theo Chính sách tại thời điểm đặt đơn · Đơn hủy/trả hàng sẽ không được hoàn</span></p>
+  </article></div><div class="dcol"><div class="card mini">
+      <div class="h2row"><h2 class="h2"><svg class="ico sm" aria-hidden="true"><use href="#i-book"/></svg> Sổ hoàn tiền</h2><a class="more" href="#">Xem sổ<svg class="ico sm" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+      <dl><div><dt>Chờ duyệt</dt><dd>96.000đ</dd></div><div><dt>Khả dụng</dt><dd class="money">215.000đ</dd></div><div><dt>Đã chi</dt><dd>1.480.000đ</dd></div></dl>
+      <p class="po-note"><svg class="ico sm" aria-hidden="true"><use href="#i-check"/></svg><span>Chi 20/12 về •••• 6789 — bạn không cần làm gì</span></p>
+    </div><section class="featured dfeat"><div class="h2row"><h2 class="h2">Sản phẩm nổi bật</h2><span class="stamp"><svg class="ico sm" aria-hidden="true"><use href="#i-clock"/></svg>Giá lúc 14:30</span></div><div class="fgrid"><a class="card feat" href="#">
+    <div class="fthumb"><svg class="pimg" aria-hidden="true"><use href="#p-kettle"/></svg></div>
+    <span class="mtag lazada">Lazada</span>
+    <p class="fname">Ấm siêu tốc 1,7L</p>
+    <p class="fl">Giá sau hoàn</p>
+    <p class="fafter">322.500đ</p>
+    <p class="fsub">Giá bán 329.000đ<br><span class="money">Hoàn 6.500đ</span></p>
+  </a><a class="card feat" href="#">
+    <div class="fthumb"><svg class="pimg" aria-hidden="true"><use href="#p-earbuds"/></svg></div>
+    <span class="mtag tiktok">TikTok Shop</span>
+    <p class="fname">Tai nghe nhét tai Bluetooth</p>
+    <p class="fl">Giá sau hoàn</p>
+    <p class="fafter">452.200đ</p>
+    <p class="fsub">Giá bán 459.000đ<br><span class="money">Hoàn 6.800đ</span></p>
+  </a><a class="card feat" href="#">
+    <div class="fthumb"><svg class="pimg" aria-hidden="true"><use href="#p-rice"/></svg><span class="sponsor">Được tài trợ</span></div>
+    <span class="mtag shopee">Shopee</span>
+    <p class="fname">Nồi cơm điện 1,8L</p>
+    <p class="fl">Giá sau hoàn</p>
+    <p class="fafter">1.129.000đ</p>
+    <p class="fsub">Giá bán 1.150.000đ<br><span class="money">Hoàn 21.000đ</span></p>
+  </a><a class="card feat" href="#">
+    <div class="fthumb"><svg class="pimg" aria-hidden="true"><use href="#p-keyboard"/></svg></div>
+    <span class="mtag shopee">Shopee</span>
+    <p class="fname">Bàn phím không dây</p>
+    <p class="fl">Giá sau hoàn</p>
+    <p class="fafter">391.900đ</p>
+    <p class="fsub">Giá bán 399.000đ<br><span class="money">Hoàn 7.100đ</span></p>
+  </a></div></section></div></div></main></div>
+  </div>
+  </section>
+  <p class="foot">Mock tĩnh, không JavaScript, không tải tài nguyên ngoài. Ảnh sản phẩm là hình minh họa đơn giản; tên Nhà bán hiển thị bằng chữ (không dùng logo). Số tiền minh họa theo UJ-1, UJ-2, UJ-4 của PRD.</p>
+</div>
+</body>
+</html>

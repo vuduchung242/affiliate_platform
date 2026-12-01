@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mualavui · Hướng 5 · Tham khảo ShopBack</title>
+<style>
+/* =====================================================================
+   HƯỚNG 5 — "Tham khảo ShopBack" (Mualavui)
+   Cấu trúc + giọng tiết chế học từ goshopback.vn; thương hiệu, màu nhấn,
+   chữ và mọi tài sản là của Mualavui. Chế độ Sáng mặc định.
+
+   BẢNG MÀU (hex)
+   --ink        #111827  chữ chính + NÚT CHÍNH màu gần đen (16.1:1 trên trắng)
+   --ink-2      #374151  chữ phụ đậm
+   --muted      #4B5563  chữ phụ / chú thích (7.6:1 trên trắng, 6.9:1 trên #F2F3F5)
+   --line       #E5E7EB  đường kẻ, viền thẻ
+   --field      #F2F3F5  ô tìm kiếm bo tròn màu xám, nền chip
+   --canvas     #FFFFFF  nền trang (trắng, rất tiết chế)
+   --soft       #F7F8FA  nền khối phụ
+   --brand      #0F766E  Xanh Mualavui — CHỈ dùng cho dấu wordmark và số tiền hoàn (5.5:1)
+   --brand-tint #E7F4F1  nền nhạt cho khối hoàn tiền
+   --link       #1D4ED8  link chữ xanh "Xem thêm" (6.7:1)
+   --link-tint  #EEF3FF
+   --amber      #B45309  đếm ngược, "Còn 6 giờ", chờ duyệt (5.0:1)
+   --amber-tint #FEF5E7
+   --red        #B91C1C  % giảm, bị hủy (6.5:1)
+   --red-tint   #FDEEEE
+   --ok         #166534  đã khả dụng (7.1:1)
+   --ok-tint    #EAF6EE
+   --ended-bg   #F3F4F6  thẻ Deal đã kết thúc (chữ #4B5563 trên nền này = 6.9:1)
+   Kính mờ (chỉ header dính + thanh tab dưới): rgba(255,255,255,.84) + blur 16px,
+   viền rgba(17,24,39,.08). Chữ #111827 trên nền ≥84% trắng luôn > 12:1 (đạt AA).
+
+   CHỮ: font hệ thống. Thân 16px (tối thiểu), chú thích 15px, nhãn tab 13px.
+   Vùng chạm: nút/ô/tab ≥ 48px.
+   ===================================================================== */
+:root{
+  --ink:#111827; --ink-2:#374151; --muted:#4B5563; --line:#E5E7EB; --field:#F2F3F5;
+  --canvas:#FFFFFF; --soft:#F7F8FA; --brand:#0F766E; --brand-tint:#E7F4F1;
+  --link:#1D4ED8; --link-tint:#EEF3FF; --amber:#B45309; --amber-tint:#FEF5E7;
+  --red:#B91C1C; --red-tint:#FDEEEE; --ok:#166534; --ok-tint:#EAF6EE; --ended-bg:#F3F4F6;
+  --glass:rgba(255,255,255,.84); --glass-line:rgba(17,24,39,.08);
+  --r-s:10px; --r-m:14px; --r-l:18px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);font-size:16px;line-height:1.5;color:var(--ink);background:#E9EBEF;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--link);text-decoration:none}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Trang trình bày (ngoài mock) ---------- */
+.doc{max-width:1360px;margin:0 auto;padding:40px 24px 80px}
+.doc h1{font-size:28px;line-height:1.25;margin:0 0 4px}
+.doc .kick{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin:20px 0 40px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:20px 24px}
+.panel h2{font-size:18px;margin:0 0 10px}
+.panel p{margin:0 0 10px}
+.takes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.takes ul{margin:0;padding-left:18px}
+.takes li{margin:0 0 6px;font-size:15px}
+.takes h3{font-size:15px;margin:0 0 8px}
+.takes .yes h3{color:var(--ok)} .takes .no h3{color:var(--red)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sw span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;background:#fff}
+.sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+.sec-title{font-size:20px;margin:48px 0 6px}
+.sec-sub{color:var(--muted);margin:0 0 16px}
+
+/* ---------- Khung trình duyệt (desktop 1280) ---------- */
+.scrollx{overflow-x:auto;padding-bottom:8px}
+.browser{width:1280px;margin:0 auto;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(17,24,39,.16),0 0 0 1px rgba(17,24,39,.06)}
+.chrome{height:44px;background:#F1F2F4;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;background:#D1D5DB}
+.url{margin-left:16px;flex:1;max-width:520px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;align-items:center;padding:0 12px}
+
+/* Wordmark Mualavui (tự thiết kế: ô bo tròn + chữ m mở như nụ cười) */
+.wm{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
+.wm .mk{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
+.wm .mk svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wm b{font-weight:800}
+.wm em{font-style:normal;font-weight:600;color:var(--brand)}
+
+/* Header kính mờ */
+.glass{background:var(--glass);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--glass-line)}
+.dh{position:sticky;top:0;z-index:5}
+.dh-row{display:flex;align-items:center;gap:20px;height:72px;padding:0 48px}
+.search{flex:1;display:flex;align-items:center;gap:10px;height:48px;border-radius:999px;background:var(--field);padding:0 18px;color:var(--muted);font-size:16px;max-width:520px}
+.invite{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:600;background:#fff;white-space:nowrap}
+.invite svg{color:var(--brand)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:999px;background:var(--brand-tint);color:var(--ink);white-space:nowrap}
+.pill small{font-size:14px;color:var(--ink-2)}
+.pill strong{font-size:16px}
+.ava{width:48px;height:48px;border-radius:50%;background:#DDE3EA;display:grid;place-items:center;font-weight:700;color:var(--ink-2);flex:none}
+.dnav{display:flex;gap:4px;padding:0 40px;height:52px;align-items:stretch}
+.dnav a{display:flex;align-items:center;padding:0 14px;color:var(--ink-2);font-weight:600;border-bottom:3px solid transparent}
+.dnav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+
+.dbody{padding:28px 48px 56px}
+
+/* Hàng danh mục ngang */
+.cats{display:flex;gap:12px;margin-bottom:28px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:120px;padding:12px 8px;border-radius:var(--r-m);color:var(--ink);font-size:15px;font-weight:500;text-align:center}
+.cat .ic{width:56px;height:56px;border-radius:16px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2)}
+.cat .ic svg{width:26px;height:26px}
+.cat.on .ic{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Khối dán link */
+.paste{display:grid;grid-template-columns:5fr 6fr;gap:32px;border:1px solid var(--line);border-radius:22px;padding:32px;background:linear-gradient(180deg,#FBFCFC 0%,#fff 100%)}
+.paste h1{font-size:30px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+.paste .lead{color:var(--ink-2);margin:0 0 20px;font-size:17px}
+.inrow{display:flex;gap:10px}
+.inp{flex:1;display:flex;align-items:center;gap:10px;height:56px;border-radius:14px;border:1.5px solid var(--ink);background:#fff;padding:0 16px;font-size:16px;color:var(--ink);min-width:0}
+.inp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;border:0;white-space:nowrap}
+.btn.lg{min-height:56px;border-radius:14px}
+.btn.block{width:100%}
+.btn.off{background:#D1D5DB;color:#374151}
+.hint{font-size:15px;color:var(--muted);margin:10px 0 0}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink-2)}
+.steps b{width:28px;height:28px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-size:14px;color:var(--ink);flex:none}
+
+/* Thẻ tóm tắt (UJ-1) */
+.sum{border:1px solid var(--line);border-radius:var(--r-l);background:#fff;padding:20px;box-shadow:0 8px 24px rgba(17,24,39,.06)}
+.sum-top{display:flex;gap:16px}
+.ph{background:var(--soft);border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:#9CA3AF;flex:none}
+.ph svg{width:44px;height:44px;stroke-width:1.4}
+.sum-name{font-size:18px;font-weight:700;margin:0 0 4px;line-height:1.35}
+.meta{font-size:15px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);background:#fff}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:end;gap:8px;margin:18px 0 14px;padding:16px;border-radius:14px;background:var(--soft)}
+.eq .op{font-size:20px;color:var(--muted);padding-bottom:4px}
+.eq label{display:block;font-size:14px;color:var(--muted);margin-bottom:2px}
+.eq .v{font-size:20px;font-weight:700}
+.eq .cb .v{color:var(--brand);font-size:22px}
+.eq .net .v{font-size:22px}
+.alt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);margin-bottom:14px;font-size:16px}
+.alt b{white-space:nowrap}
+.alt a{display:inline-flex;align-items:center;gap:2px;font-weight:600;min-height:48px;white-space:nowrap}
+.cav{font-size:15px;color:var(--muted);margin:12px 0 0;line-height:1.45}
+
+/* Banner tĩnh, êm */
+.banners{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 8px}
+.bn{border-radius:var(--r-l);padding:20px 22px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.bn h3{margin:0;font-size:18px}
+.bn p{margin:0;color:var(--ink-2)}
+.bn a{font-weight:600;margin-top:auto;display:inline-flex;align-items:center;min-height:44px}
+.bn.t1{background:var(--brand-tint);border-color:#CFE8E2}
+.bn.t2{background:var(--soft)}
+.bn.t3{background:var(--amber-tint);border-color:#F6E3C2}
+
+/* Tiêu đề mục */
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin:40px 0 16px}
+.sh h2{font-size:22px;margin:0}
+.sh a{font-weight:600;display:inline-flex;align-items:center;gap:2px;min-height:48px}
+
+/* Thẻ Deal */
+.deals{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.deal{border:1px solid var(--line);border-radius:var(--r-l);padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.deal-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cd{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--amber);background:var(--amber-tint);border-radius:999px;height:28px;padding:0 10px}
+.cd svg{width:16px;height:16px}
+.deal .ph{height:140px;width:100%}
+.deal h4{margin:0;font-size:16px;font-weight:600;line-height:1.35;min-height:43px}
+.bar{height:8px;border-radius:99px;background:#EEF0F3;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:99px}
+.sold{font-size:14px;color:var(--amber);font-weight:600;margin-top:4px}
+.nosold{font-size:14px;color:var(--muted)}
+.three{display:grid;gap:4px;border-top:1px dashed var(--line);padding-top:10px}
+.three .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px}
+.three .r span{color:var(--muted)}
+.three .r.deal-p b{font-size:16px}
+.off{color:var(--red);font-weight:700;font-size:14px;margin-left:6px}
+.old{color:var(--muted);text-decoration:line-through;font-size:14px}
+.three .r.cb b{color:var(--brand)}
+.three .r.net b{font-size:18px}
+.ts{font-size:14px;color:var(--muted)}
+/* Trạng thái: Deal đã kết thúc */
+.deal.ended{background:var(--ended-bg);border-color:#E2E4E8}
+.deal.ended .ph{filter:grayscale(1);opacity:.55}
+.deal.ended h4,.deal.ended .three b{color:var(--muted)}
+.deal.ended .three .r.cb b{color:var(--muted)}
+.endtag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink-2);background:#E5E7EB;border-radius:999px;height:28px;padding:0 10px}
+
+/* Ô cửa hàng hoàn tiền */
+.stores{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.st{border:1px solid var(--line);border-radius:var(--r-l);padding:16px;background:#fff;display:flex;flex-direction:column;gap:6px;min-height:188px}
+.logo{height:56px;border-radius:12px;background:var(--soft);border:1px dashed #CBD1D8;display:grid;place-items:center;font-weight:700;color:var(--ink-2);font-size:15px;margin-bottom:6px;text-align:center;padding:0 6px;line-height:1.2}
+.st .nm{font-size:15px;color:var(--muted)}
+.st .rate{font-size:17px;font-weight:800;line-height:1.3}
+.st .was{font-size:14px;color:var(--muted)}
+.st .was s{margin-left:2px}
+.boost{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--brand);background:var(--brand-tint);border-radius:6px;padding:2px 8px;align-self:flex-start}
+.left{font-size:14px;color:var(--amber);font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.left svg{width:16px;height:16px}
+.st .note{font-size:14px;color:var(--muted)}
+.dfoot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;justify-content:space-between}
+
+/* ---------- Điện thoại 390 x 844 ---------- */
+.phones{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;margin-top:8px}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pcap{font-size:15px;color:var(--ink-2);font-weight:600;max-width:410px;text-align:center}
+.phone{width:410px;height:864px;border-radius:52px;background:#0B0F17;padding:10px;box-shadow:0 30px 60px rgba(17,24,39,.22)}
+.screen{position:relative;width:390px;height:844px;border-radius:42px;overflow:hidden;background:#fff}
+.scroll{height:100%;overflow-y:auto;padding-bottom:110px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 28px 0 32px;font-size:15px;font-weight:600}
+.sb .ics{display:flex;gap:6px;align-items:center}
+.sb .ics i{display:inline-block;background:var(--ink);border-radius:2px}
+.mh{position:sticky;top:0;z-index:5}
+.mh-row{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 10px;gap:10px}
+.mh .wm{font-size:20px}
+.mh .wm .mk{width:28px;height:28px}
+.mpill{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-end;min-height:48px;padding:4px 14px;border-radius:14px;background:var(--brand-tint);line-height:1.2}
+.mpill small{font-size:13px;color:var(--ink-2)}
+.mpill strong{font-size:16px}
+.mh .search{margin:0 16px 12px;max-width:none;font-size:16px}
+.mh-title{display:flex;align-items:center;gap:6px;padding:0 8px 10px;height:58px}
+.back{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.back svg{width:24px;height:24px}
+.mh-title h1{font-size:18px;margin:0;font-weight:700}
+.mpad{padding:0 16px}
+.mcats{display:flex;gap:4px;overflow-x:auto;padding:12px 10px 4px;scrollbar-width:none}
+.mcats::-webkit-scrollbar{display:none}
+.mcats .cat{min-width:78px;padding:6px 2px;font-size:13px;gap:6px}
+.mcats .cat .ic{width:52px;height:52px}
+.mpaste{margin:14px 16px 0;border:1px solid var(--line);border-radius:20px;padding:16px;background:#FBFCFC}
+.mpaste h2{font-size:19px;line-height:1.3;margin:0 0 4px}
+.mpaste .lead{font-size:15px;color:var(--ink-2);margin:0 0 12px}
+.mpaste .inp{height:52px}
+.mpaste .sum{margin-top:14px;padding:14px;box-shadow:none}
+.mpaste .sum-name{font-size:16px}
+.meq{display:grid;gap:6px;margin:14px 0 12px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.meq .r{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
+.meq .r span{color:var(--muted)}
+.meq .r.cb b{color:var(--brand);font-size:18px}
+.meq .r.net{border-top:1px solid var(--line);padding-top:6px}
+.meq .r.net b{font-size:20px}
+.malt{display:block;padding:10px 12px;border-radius:12px;border:1px solid var(--line);margin-bottom:12px;font-size:15px;color:var(--ink);min-height:48px}
+.malt a{font-weight:600}
+.mbn{margin:16px 16px 0;border-radius:var(--r-l);padding:16px;background:var(--brand-tint);border:1px solid #CFE8E2;display:flex;gap:12px;align-items:center}
+.mbn .gi{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--brand);flex:none}
+.mbn h3{font-size:16px;margin:0}
+.mbn p{font-size:15px;margin:0;color:var(--ink-2)}
+.msh{display:flex;justify-content:space-between;align-items:center;padding:0 16px;margin:24px 0 8px}
+.msh h2{font-size:19px;margin:0}
+.msh a{font-weight:600;min-height:48px;display:inline-flex;align-items:center}
+.mdeals{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.mdeals::-webkit-scrollbar{display:none}
+.mdeals .deal{min-width:268px;width:268px}
+.mdeals .deal .ph{height:120px}
+.mstores{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.mstores .st{min-height:0;padding:14px}
+.mstores .logo{height:48px}
+
+/* Thanh tab dưới (kính mờ) */
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px 26px;border-top:1px solid var(--glass-line);border-bottom:0}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:13px;color:var(--muted);font-weight:500;text-align:center;line-height:1.15}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--ink);font-weight:700}
+.tab.on svg{stroke-width:2.2}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--ink);z-index:7}
+
+/* Cửa hàng hoàn tiền — chi tiết */
+.shead{margin:4px 16px 0;border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center}
+.shead .logo{width:64px;height:64px;margin:0;flex:none}
+.shead h2{margin:0;font-size:20px}
+.big{margin:18px 16px 0}
+.big .lbl{font-size:15px;color:var(--muted)}
+.big .rate{font-size:30px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:2px 0 6px}
+.big .cap{font-size:16px;font-weight:600;color:var(--ink-2)}
+.big .boostline{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--ink-2)}
+.facts{margin:16px 16px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.facts .f{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line);font-size:16px}
+.facts .f:first-child{border-top:0}
+.facts .f span{color:var(--muted)}
+.facts .f b{text-align:right}
+.blk{margin:20px 16px 0}
+.blk h3{font-size:17px;margin:0 0 8px}
+.rates{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rates .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);font-size:16px;min-height:48px}
+.rates .row:first-child{border-top:0}
+.rates .row b{font-variant-numeric:tabular-nums}
+.rates .row.zero{background:var(--soft);flex-wrap:wrap}
+.rates .row.zero b{color:var(--red)}
+.rates .row.zero .ex{flex-basis:100%;font-size:15px;color:var(--muted);margin-top:-2px}
+.warn{border-radius:16px;background:var(--amber-tint);border:1px solid #F3DDB4;padding:14px 16px}
+.warn h3{display:flex;align-items:center;gap:8px;color:#7C3A06;margin:0 0 8px;font-size:17px}
+.warn ul{margin:0;padding-left:20px}
+.warn li{margin:0 0 6px;font-size:16px;color:var(--ink)}
+.tips{border-radius:16px;background:var(--soft);border:1px solid var(--line);padding:14px 16px}
+.tips h3{margin:0 0 8px;font-size:17px}
+.tips ol{margin:0;padding-left:20px}
+.tips li{margin:0 0 6px;font-size:16px;color:var(--ink-2)}
+.ctabar{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:12px 16px 30px;border-top:1px solid var(--glass-line);border-bottom:0}
+.ctabar .sub{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+
+/* Sổ hoàn tiền */
+.bal{margin:4px 16px 0;border-radius:20px;border:1px solid var(--line);padding:16px}
+.bal .main .lbl{font-size:15px;color:var(--muted)}
+.bal .main .v{font-size:32px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.bal .main .s{font-size:15px;color:var(--ok);font-weight:600}
+.bal .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bal .two div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.bal .two span{display:block;font-size:14px;color:var(--muted)}
+.bal .two b{font-size:18px}
+.payout{margin:12px 16px 0;border-radius:20px;background:var(--brand-tint);border:1px solid #CFE8E2;padding:16px}
+.payout .t{font-size:15px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:6px}
+.payout .dates{display:flex;gap:8px;margin:10px 0}
+.payout .dates div{flex:1;background:#fff;border-radius:12px;padding:8px 10px;border:1px solid #D6EBE5}
+.payout .dates span{display:block;font-size:13px;color:var(--muted)}
+.payout .dates b{font-size:17px}
+.payout p{margin:0;font-size:16px}
+.payout .ok{font-size:14px;color:var(--ink-2);margin-top:8px}
+.filt{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 4px;scrollbar-width:none}
+.filt::-webkit-scrollbar{display:none}
+.filt span{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;background:var(--field);font-size:15px;font-weight:600;color:var(--ink-2)}
+.filt span.on{background:var(--ink);color:#fff}
+.orders{margin:8px 16px 0}
+.od{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.od:first-child{border-top:0}
+.od .ph{width:52px;height:52px;border-radius:12px}
+.od .ph svg{width:24px;height:24px}
+.od .bd{flex:1;min-width:0}
+.od .tt{display:flex;justify-content:space-between;gap:8px}
+.od .tt h4{margin:0;font-size:16px;font-weight:600;line-height:1.35}
+.od .tt b{font-size:16px;white-space:nowrap}
+.od .mt{font-size:14px;color:var(--muted);margin:2px 0 6px}
+.stt{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:700}
+.stt.wait{background:var(--amber-tint);color:var(--amber)}
+.stt.appr{background:var(--link-tint);color:var(--link)}
+.stt.avail{background:var(--ok-tint);color:var(--ok)}
+.stt.paid{background:#EEF0F3;color:var(--ink-2)}
+.stt.cancel{background:var(--red-tint);color:var(--red)}
+.od .why{font-size:14px;color:var(--muted);margin-top:4px}
+.od.cx .tt b{color:var(--muted);text-decoration:line-through}
+.note-s{margin:16px 16px 0;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- Bộ biểu tượng nét mảnh dùng chung (tự vẽ, không lấy tài sản bên ngoài) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <!-- danh mục -->
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5L3 11l1.5-1.5 8 .5 4-4.5c1-1 2.5-1 3 0 .5.5 0 2-1 3l-4.5 4 .5 8L13 22l-2.5-7.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1.5 6-1.5 8 0v15c-2-1.5-5-1.5-8 0zM20 5c-3-1.5-6-1.5-8 0v15c2-1.5 5-1.5 8 0z"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 10.5v.5M15 10.5v.5M9.5 15c1.5 1.2 3.5 1.2 5 0M12 3.5c-1 1-1 2.5 0 3"/></symbol>
+  <!-- tab -->
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 8h16M7 8l-3 7h6zM17 8l-3 7h6z"/></symbol>
+  <symbol id="i-ledger" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <!-- ảnh sản phẩm giữ chỗ -->
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M6 17V8l6 6 6-6v9"/></symbol>
+</svg>
+
+<div class="doc">
+  <div class="kick">Mualavui · Hướng thiết kế 5 / tham khảo goshopback.vn</div>
+  <h1>Tham khảo ShopBack: trắng, tiết chế, nút đen, số tiền hoàn bằng đồng</h1>
+
+  <div class="intro">
+    <div class="panel">
+      <h2>Lý do chọn hướng này</h2>
+      <p>Hướng này mượn bộ khung đã quen mắt với người Việt từng dùng ứng dụng hoàn tiền: nền trắng gần như tuyệt đối, header có ô tìm xám bo tròn, pill số dư và nút mời bạn, hàng danh mục ngang, lưới ô cửa hàng có mức hoàn in đậm, nút chính màu gần đen và link "Xem thêm" màu xanh. Màu thương hiệu Mualavui (xanh #0F766E) chỉ xuất hiện ở dấu wordmark và ở các con số tiền hoàn, nên mắt người dùng — kể cả người lớn tuổi — luôn tìm thấy ngay "mình được hoàn bao nhiêu". Khác biệt cốt lõi được đặt lên đầu Trang chủ: thay vì chỉ ghi "Hoàn tiền đến X%" theo cửa hàng, Mualavui cho dán link sản phẩm và trả về con số chính xác bằng đồng (Giá bán − Hoàn tiền dự kiến = Giá sau hoàn).</p>
+      <div class="sw">
+        <span><i style="background:#111827"></i>#111827 chữ + nút chính</span>
+        <span><i style="background:#0F766E"></i>#0F766E Xanh Mualavui</span>
+        <span><i style="background:#1D4ED8"></i>#1D4ED8 link</span>
+        <span><i style="background:#B45309"></i>#B45309 đếm ngược</span>
+        <span><i style="background:#B91C1C"></i>#B91C1C % giảm / bị hủy</span>
+        <span><i style="background:#F2F3F5"></i>#F2F3F5 ô tìm</span>
+        <span><i style="background:#E7F4F1"></i>#E7F4F1 nền hoàn tiền</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Lấy từ ShopBack / Không lấy</h2>
+      <div class="takes">
+        <div class="yes">
+          <h3>Lấy (cấu trúc, giọng)</h3>
+          <ul>
+            <li>Nền trắng, màu thương hiệu dùng rất ít</li>
+            <li>Nút chính gần đen, link chữ xanh "Xem thêm"</li>
+            <li>Header: ô tìm xám bo tròn + CTA mời bạn + pill số dư</li>
+            <li>Hàng danh mục ngang có biểu tượng</li>
+            <li>Ô cửa hàng: "Hoàn tiền đến X%" đậm, % cũ gạch ngang, "Còn 6 giờ"</li>
+            <li>Trang cửa hàng: mức hoàn cỡ lớn, trần mỗi đơn, danh sách ngành hàng 0%, khối mẹo</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>Không lấy</h3>
+          <ul>
+            <li>Tên, logo, dấu tia sét, huy hiệu tím, mọi hình ảnh</li>
+            <li>Carousel banner ảnh rực rỡ → thay bằng thẻ banner chữ, nền nhạt</li>
+            <li>Tiêu đề dùng từ tuyệt đối (thuộc danh sách từ cấm)</li>
+            <li>Lấy cửa hàng + % làm trung tâm → Mualavui lấy sản phẩm + số đồng</li>
+            <li>Đẩy người dùng web di động sang app → Mualavui là web dùng như app</li>
+            <li>Nút yêu cầu nhận tiền → không có; hệ thống tự chi trả ngày 20</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================== 1. DESKTOP =============================== -->
+  <h2 class="sec-title">1 · Trang chủ trên máy tính (khung 1280px)</h2>
+  <p class="sec-sub">Ô dán link nằm ngay dưới hàng danh mục, kèm Thẻ tóm tắt kết quả của UJ-1. Header dính đầu trang dùng kính mờ nhẹ.</p>
+
+  <div class="scrollx">
+  <div class="browser">
+    <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url">mualavui.vn</div></div>
+
+    <header class="dh glass">
+      <div class="dh-row">
+        <span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><b>Muala</b><em>vui</em></span>
+        <div class="search"><svg class="i"><use href="#i-search"/></svg>Tìm sản phẩm hoặc cửa hàng</div>
+        <div style="flex:1"></div>
+        <a class="invite" href="#"><svg class="i"><use href="#i-gift"/></svg>Mời bạn bè</a>
+        <a class="pill num" href="#"><small>Khả dụng</small><strong>215.000đ</strong></a>
+        <span class="ava" title="Tài khoản">L</span>
+      </div>
+      <nav class="dnav">
+        <a class="on" href="#">Trang chủ</a><a href="#">Deal</a><a href="#">So sánh</a><a href="#">Cửa hàng hoàn tiền</a><a href="#">Sổ hoàn tiền</a>
+      </nav>
+    </header>
+
+    <main class="dbody">
+      <div class="cats">
+        <a class="cat on" href="#"><span class="ic"><svg class="i"><use href="#i-cart"/></svg></span>Thương mại điện tử</a>
+        <a class="cat" href="#"><span class="ic"><svg class="i"><use href="#i-plane"/></svg></span>Du lịch</a>
+        <a class="cat" href="#"><span class="ic"><svg class="i"><use href="#i-book"/></svg></span>Giáo dục</a>
+        <a class="cat" href="#"><span class="ic"><svg class="i"><use href="#i-shirt"/></svg></span>Thời trang</a>
+        <a class="cat" href="#"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span>Công nghệ</a>
+        <a class="cat" href="#"><span class="ic"><svg class="i"><use href="#i-baby"/></svg></span>Mẹ &amp; Bé</a>
+      </div>
+
+      <section class="paste">
+        <div>
+          <h1>Dán link sản phẩm, biết chính xác được hoàn bao nhiêu đồng</h1>
+          <p class="lead">Sao chép link từ Shopee, Lazada hoặc TikTok Shop rồi dán vào đây. Mualavui tính Hoàn tiền dự kiến bằng đồng trước khi bạn mua.</p>
+          <div class="inrow">
+            <div class="inp"><svg class="i"><use href="#i-link"/></svg><span>https://shp.ee/k9x2mQa</span></div>
+            <button class="btn lg">Xem hoàn tiền</button>
+          </div>
+          <p class="hint">Nhận cả link rút gọn: shp.ee · s.lazada.vn · vt.tiktok.com</p>
+          <ol class="steps">
+            <li><b>1</b>Dán link sản phẩm bạn đang xem.</li>
+            <li><b>2</b>Xem số tiền hoàn và Giá sau hoàn, so với nơi bán khác.</li>
+            <li><b>3</b>Mua như bình thường. Tiền hoàn vào Sổ hoàn tiền, hệ thống tự chi trả ngày 20 hằng tháng.</li>
+          </ol>
+        </div>
+
+        <article class="sum" aria-label="Thẻ tóm tắt">
+          <div class="sum-top">
+            <div class="ph" style="width:104px;height:104px"><svg class="i"><use href="#i-img"/></svg></div>
+            <div>
+              <p class="sum-name">Nồi chiên không dầu 5,5L lòng chống dính</p>
+              <div class="meta"><span class="chip">Shopee</span>&nbsp; Shop Gia Dụng An Phát · 4,8 (2.140 đánh giá)</div>
+              <div class="meta num" style="margin-top:4px">Giá gốc <s>1.590.000đ</s> · Giá lúc 14:32</div>
+            </div>
+          </div>
+          <div class="eq num">
+            <div><label>Giá bán</label><span class="v">1.290.000đ</span></div>
+            <span class="op">−</span>
+            <div class="cb"><label>Hoàn tiền dự kiến</label><span class="v">18.000đ</span></div>
+            <span class="op">=</span>
+            <div class="net"><label>Giá sau hoàn</label><span class="v">1.272.000đ</span></div>
+          </div>
+          <div class="alt">
+            <span>Lazada đang có sản phẩm tương đương · Giá sau hoàn <b class="num">1.245.000đ</b></span>
+            <a href="#">Xem <svg class="i" style="width:18px;height:18px"><use href="#i-chev"/></svg></a>
+          </div>
+          <button class="btn lg block">Mua trên Shopee</button>
+          <p class="cav">Giá lúc 14:32 · Hoàn tiền theo Chính sách tại thời điểm đặt đơn · Đơn hủy/trả hàng sẽ không được hoàn. Tính trên giá sau voucher, không gồm phí vận chuyển; Shopee thường duyệt trong 1–4 tháng.</p>
+        </article>
+      </section>
+
+      <div class="banners">
+        <div class="bn t1"><h3>Mời bạn bè tháng 12</h3><p>Từ 01/12 đến 31/12: nhận 5% hoa hồng affiliate từ mọi đơn của bạn bè trong 90 ngày kể từ khi bạn bè đăng ký.</p><a href="#">Xem Chính sách giới thiệu</a></div>
+        <div class="bn t2"><h3>Kỳ chi trả tới: ngày 20/12</h3><p>Số dư khả dụng tự chuyển về tài khoản ngân hàng bạn đã khai. Bạn không cần làm gì.</p><a href="#">Mở Sổ hoàn tiền</a></div>
+        <div class="bn t3"><h3>Deal 12.12 mở lúc 0:00 ngày 12/12</h3><p>Bật thông báo qua Zalo hoặc Telegram để không lỡ khung giờ.</p><a href="#">Bật thông báo</a></div>
+      </div>
+
+      <div class="sh"><h2>Deal đang chạy</h2><a href="#">Xem thêm <svg class="i" style="width:18px;height:18px"><use href="#i-chev"/></svg></a></div>
+      <div class="deals">
+        <article class="deal">
+          <div class="deal-top"><span class="chip">Shopee</span><span class="cd num"><svg class="i"><use href="#i-clock"/></svg>01:12:40</span></div>
+          <div class="ph"><svg class="i"><use href="#i-img"/></svg></div>
+          <h4>Máy lọc không khí 40m² có cảm biến bụi mịn</h4>
+          <div><div class="bar"><i style="width:85%"></i></div><div class="sold">Đã bán 85% · Sắp cháy hàng</div></div>
+          <div class="three num">
+            <div class="r deal-p"><span>Giá deal</span><b>1.890.000đ<span class="off">-40%</span></b></div>
+            <div class="r"><span></span><span class="old">3.150.000đ</span></div>
+            <div class="r cb"><span>Hoàn tiền dự kiến</span><b>28.300đ</b></div>
+            <div class="r net"><span>Giá sau hoàn</span><b>1.861.700đ</b></div>
+          </div>
+          <button class="btn block">Mua trên Shopee</button>
+          <div class="ts">Giá lúc 12:15</div>
+        </article>
+        <article class="deal">
+          <div class="deal-top"><span class="chip">Lazada</span><span class="cd num"><svg class="i"><use href="#i-clock"/></svg>00:48:05</span></div>
+          <div class="ph"><svg class="i"><use href="#i-img"/></svg></div>
+          <h4>Sạc dự phòng 20.000mAh sạc nhanh 22,5W</h4>
+          <div><div class="bar"><i style="width:62%"></i></div><div class="sold">Đã bán 62%</div></div>
+          <div class="three num">
+            <div class="r deal-p"><span>Giá deal</span><b>399.000đ<span class="off">-33%</span></b></div>
+            <div class="r"><span></span><span class="old">599.000đ</span></div>
+            <div class="r cb"><span>Hoàn tiền dự kiến</span><b>6.000đ</b></div>
+            <div class="r net"><span>Giá sau hoàn</span><b>393.000đ</b></div>
+          </div>
+          <button class="btn block">Mua trên Lazada</button>
+          <div class="ts">Giá lúc 12:15</div>
+        </article>
+        <article class="deal">
+          <div class="deal-top"><span class="chip">TikTok Shop</span></div>
+          <div class="ph"><svg class="i"><use href="#i-img"/></svg></div>
+          <h4>Tai nghe không dây chống ồn, pin 30 giờ</h4>
+          <div class="nosold">TikTok Shop chưa cung cấp giờ kết thúc và lượng bán</div>
+          <div class="three num">
+            <div class="r deal-p"><span>Giá deal</span><b>590.000đ<span class="off">-41%</span></b></div>
+            <div class="r"><span></span><span class="old">999.000đ</span></div>
+            <div class="r cb"><span>Hoàn tiền dự kiến</span><b>11.800đ</b></div>
+            <div class="r net"><span>Giá sau hoàn</span><b>578.200đ</b></div>
+          </div>
+          <button class="btn block">Mua trên TikTok Shop</button>
+          <div class="ts">Giá lúc 12:10</div>
+        </article>
+        <article class="deal ended" aria-disabled="true">
+          <div class="deal-top"><span class="chip">Shopee</span><span class="endtag">Đã kết thúc lúc 12:04</span></div>
+          <div class="ph"><svg class="i"><use href="#i-img"/></svg></div>
+          <h4>Bàn phím cơ không dây 75%, switch êm</h4>
+          <div><div class="bar"><i style="width:100%;background:#9CA3AF"></i></div><div class="nosold">Đã bán 100%</div></div>
+          <div class="three num">
+            <div class="r deal-p"><span>Giá deal</span><b>650.000đ</b></div>
+            <div class="r"><span></span><span class="old">1.090.000đ</span></div>
+            <div class="r cb"><span>Hoàn tiền dự kiến</span><b>9.700đ</b></div>
+            <div class="r net"><span>Giá sau hoàn</span><b>640.300đ</b></div>
+          </div>
+          <button class="btn block off" disabled>Deal đã kết thúc</button>
+          <div class="ts">Giá lúc 12:04</div>
+        </article>
+      </div>
+
+      <div class="sh"><h2>Cửa hàng hoàn tiền</h2><a href="#">Xem thêm <svg class="i" style="width:18px;height:18px"><use href="#i-chev"/></svg></a></div>
+      <div class="stores">
+        <a class="st" href="#" style="color:inherit">
+          <div class="logo">Shopee</div>
+          <span class="boost"><svg class="i" style="width:14px;height:14px"><use href="#i-up"/></svg>Đang tăng</span>
+          <div class="rate">Hoàn tiền đến 4,2%</div>
+          <div class="was">Trước đây <s>3,0%</s></div>
+          <div class="left"><svg class="i"><use href="#i-clock"/></svg>Còn 6 giờ</div>
+        </a>
+        <a class="st" href="#" style="color:inherit">
+          <div class="logo">Lazada</div>
+          <div class="rate">Hoàn tiền đến 3,5%</div>
+          <div class="note">Tối đa 40.000đ mỗi đơn</div>
+        </a>
+        <a class="st" href="#" style="color:inherit">
+          <div class="logo">TikTok Shop</div>
+          <div class="rate">Hoàn tiền đến 2,8%</div>
+          <div class="note">Tối đa 30.000đ mỗi đơn</div>
+        </a>
+        <a class="st" href="#" style="color:inherit">
+          <div class="logo">Đặt Phòng Xanh</div>
+          <div class="rate">Hoàn tiền đến 5%</div>
+          <div class="note">Duyệt sau ngày trả phòng</div>
+        </a>
+        <a class="st" href="#" style="color:inherit">
+          <div class="logo">Học Anh Ngữ Online</div>
+          <div class="rate">Hoàn 40.000đ mỗi khóa học</div>
+          <div class="note">Giáo dục · Ngoại ngữ</div>
+        </a>
+        <a class="st" href="#" style="color:inherit">
+          <div class="logo">Moda House</div>
+          <div class="rate">Hoàn tiền đến 6%</div>
+          <div class="note">Thời trang · Nhà bán trực tiếp</div>
+        </a>
+      </div>
+
+      <div class="dfoot"><span>Mualavui nhận hoa hồng affiliate từ Nhà bán và chia lại cho bạn dưới dạng tiền hoàn.</span><span>Giới thiệu · Điều khoản · Chính sách hoàn tiền · Bảo mật dữ liệu</span></div>
+    </main>
+  </div>
+  </div>
+
+  <!-- =============================== 2-4. MOBILE =============================== -->
+  <h2 class="sec-title">2–4 · Di động (390 × 844)</h2>
+  <p class="sec-sub">Cuộn được trong từng khung. Header và thanh tab dưới dùng kính mờ; nội dung trôi phía sau vẫn đọc rõ chữ.</p>
+
+  <div class="phones">
+
+    <!-- 2. Trang chủ di động -->
+    <div class="pcol">
+      <div class="phone"><div class="screen">
+        <div class="scroll">
+          <header class="mh glass">
+            <div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
+            <div class="mh-row">
+              <span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><b>Muala</b><em>vui</em></span>
+              <a class="mpill num" href="#"><small>Khả dụng</small><strong>215.000đ</strong></a>
+            </div>
+            <div class="search"><svg class="i"><use href="#i-search"/></svg>Tìm sản phẩm hoặc cửa hàng</div>
+          </header>
+
+          <div class="mcats">
+            <a class="cat on" href="#"><span class="ic"><svg class="i"><use href="#i-cart"/></svg></span>Thương mại điện tử</a>
+            <a class="cat" href="#"><span class="ic"><svg class="i"><use href="#i-plane"/></svg></span>Du lịch</a>
+            <a class="cat" href="#"><span class="ic"><svg class="i"><use href="#i-book"/></svg></span>Giáo dục</a>
+            <a class="cat" href="#"><span class="ic"><svg class="i"><use href="#i-shirt"/></svg></span>Thời trang</a>
+            <a class="cat" href="#"><span class="ic"><svg class="i"><use href="#i-chip"/></svg></span>Công nghệ</a>
+            <a class="cat" href="#"><span class="ic"><svg class="i"><use href="#i-baby"/></svg></span>Mẹ &amp; Bé</a>
+          </div>
+
+          <section class="mpaste">
+            <h2>Dán link, biết chính xác được hoàn bao nhiêu</h2>
+            <p class="lead">Shopee, Lazada, TikTok Shop — cả link rút gọn.</p>
+            <div class="inp"><svg class="i"><use href="#i-link"/></svg><span>https://shp.ee/k9x2mQa</span></div>
+            <div class="sum">
+              <div class="sum-top">
+                <div class="ph" style="width:72px;height:72px"><svg class="i" style="width:32px;height:32px"><use href="#i-img"/></svg></div>
+                <div>
+                  <p class="sum-name">Nồi chiên không dầu 5,5L</p>
+                  <div class="meta"><span class="chip">Shopee</span> 4,8 · Giá lúc 14:32</div>
+                </div>
+              </div>
+              <div class="meq num">
+                <div class="r"><span>Giá bán</span><b>1.290.000đ</b></div>
+                <div class="r cb"><span>Hoàn tiền dự kiến</span><b>− 18.000đ</b></div>
+                <div class="r net"><span>Giá sau hoàn</span><b>1.272.000đ</b></div>
+              </div>
+              <a class="malt" href="#" style="color:inherit">Lazada đang có sản phẩm tương đương · Giá sau hoàn <b class="num">1.245.000đ</b> <span style="color:var(--link);font-weight:600">Xem</span></a>
+              <button class="btn lg block">Mua trên Shopee</button>
+              <p class="cav">Giá lúc 14:32 · Hoàn tiền theo Chính sách tại thời điểm đặt đơn · Đơn hủy/trả hàng sẽ không được hoàn</p>
+            </div>
+          </section>
+
+          <a class="mbn" href="#" style="color:inherit">
+            <span class="gi"><svg class="i"><use href="#i-gift"/></svg></span>
+            <span><h3>Mời bạn bè tháng 12</h3><p>Nhận 5% hoa hồng từ đơn của bạn bè trong 90 ngày.</p></span>
+            <svg class="i" style="margin-left:auto;color:var(--muted)"><use href="#i-chev"/></svg>
+          </a>
+
+          <div class="msh"><h2>Deal đang chạy</h2><a href="#">Xem thêm</a></div>
+          <div class="mdeals">
+            <article class="deal">
+              <div class="deal-top"><span class="chip">Shopee</span><span class="cd num"><svg class="i"><use href="#i-clock"/></svg>01:12:40</span></div>
+              <div class="ph"><svg class="i"><use href="#i-img"/></svg></div>
+              <h4>Máy lọc không khí 40m² có cảm biến bụi mịn</h4>
+              <div><div class="bar"><i style="width:85%"></i></div><div class="sold">Đã bán 85% · Sắp cháy hàng</div></div>
+              <div class="three num">
+                <div class="r deal-p"><span>Giá deal</span><b>1.890.000đ<span class="off">-40%</span></b></div>
+                <div class="r cb"><span>Hoàn tiền dự kiến</span><b>28.300đ</b></div>
+                <div class="r net"><span>Giá sau hoàn</span><b>1.861.700đ</b></div>
+              </div>
+              <button class="btn block">Mua trên Shopee</button>
+            </article>
+            <article class="deal ended" aria-disabled="true">
+              <div class="deal-top"><span class="chip">Shopee</span><span class="endtag">Đã kết thúc lúc 12:04</span></div>
+              <div class="ph"><svg class="i"><use href="#i-img"/></svg></div>
+              <h4>Bàn phím cơ không dây 75%, switch êm</h4>
+              <div class="nosold">Đã bán 100%</div>
+              <div class="three num">
+                <div class="r deal-p"><span>Giá deal</span><b>650.000đ</b></div>
+                <div class="r cb"><span>Hoàn tiền dự kiến</span><b>9.700đ</b></div>
+                <div class="r net"><span>Giá sau hoàn</span><b>640.300đ</b></div>
+              </div>
+              <button class="btn block off" disabled>Deal đã kết thúc</button>
+            </article>
+          </div>
+
+          <div class="msh"><h2>Cửa hàng hoàn tiền</h2><a href="#">Xem thêm</a></div>
+          <div class="mstores">
+            <a class="st" href="#" style="color:inherit">
+              <div class="logo">Shopee</div>
+              <div class="rate">Hoàn tiền đến 4,2%</div>
+              <div class="was">Trước đây <s>3,0%</s></div>
+              <div class="left"><svg class="i"><use href="#i-clock"/></svg>Còn 6 giờ</div>
+            </a>
+            <a class="st" href="#" style="color:inherit">
+              <div class="logo">Lazada</div>
+              <div class="rate">Hoàn tiền đến 3,5%</div>
+              <div class="note">Tối đa 40.000đ mỗi đơn</div>
+            </a>
+            <a class="st" href="#" style="color:inherit">
+              <div class="logo">Đặt Phòng Xanh</div>
+              <div class="rate">Hoàn tiền đến 5%</div>
+              <div class="note">Duyệt sau ngày trả phòng</div>
+            </a>
+            <a class="st" href="#" style="color:inherit">
+              <div class="logo">Học Anh Ngữ Online</div>
+              <div class="rate">Hoàn 40.000đ mỗi khóa học</div>
+            </a>
+          </div>
+        </div>
+
+        <nav class="tabs glass">
+          <a class="tab on" href="#"><svg class="i"><use href="#i-home"/></svg>Trang chủ</a>
+          <a class="tab" href="#"><svg class="i"><use href="#i-tag"/></svg>Deal</a>
+          <a class="tab" href="#"><svg class="i"><use href="#i-scale"/></svg>So sánh</a>
+          <a class="tab" href="#"><svg class="i"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a>
+          <a class="tab" href="#"><svg class="i"><use href="#i-user"/></svg>Tài khoản</a>
+        </nav>
+        <span class="homebar"></span>
+      </div></div>
+      <div class="pcap">2 · Trang chủ — ô dán link + Thẻ tóm tắt ở đầu, Deal cuộn ngang (có thẻ đã kết thúc)</div>
+    </div>
+
+    <!-- 3. Cửa hàng hoàn tiền: Shopee -->
+    <div class="pcol">
+      <div class="phone"><div class="screen">
+        <div class="scroll" style="padding-bottom:140px">
+          <header class="mh glass">
+            <div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
+            <div class="mh-title"><a class="back" href="#" aria-label="Quay lại"><svg class="i"><use href="#i-back"/></svg></a><h1>Cửa hàng hoàn tiền</h1></div>
+          </header>
+
+          <div class="shead">
+            <div class="logo">Shopee</div>
+            <div><h2>Shopee</h2><span class="chip" style="margin-top:4px">Thương mại điện tử</span></div>
+          </div>
+
+          <div class="big">
+            <div class="lbl">Mức hoàn tiền hiện tại</div>
+            <div class="rate num">Hoàn từ 1,5% tới 4,2%</div>
+            <div class="cap num">Tối đa 50.000đ mỗi đơn</div>
+            <div class="boostline"><span class="boost"><svg class="i" style="width:14px;height:14px"><use href="#i-up"/></svg>Đang tăng</span>Thời trang tăng từ <s>3,0%</s> lên 4,2% · <span class="left"><svg class="i"><use href="#i-clock"/></svg>Còn 6 giờ</span></div>
+          </div>
+
+          <div class="facts">
+            <div class="f"><span>Thời gian duyệt dự kiến</span><b>1–4 tháng</b></div>
+            <div class="f"><span>Được tính khi</span><b>Đơn hàng giao thành công</b></div>
+            <div class="f"><span>Tính trên</span><b>Giá sau voucher, không gồm phí vận chuyển</b></div>
+          </div>
+
+          <div class="blk">
+            <h3>Mức hoàn theo Ngành hàng</h3>
+            <div class="rates num">
+              <div class="row"><span>Thời trang</span><b>4,2%</b></div>
+              <div class="row"><span>Mẹ &amp; Bé</span><b>3,5%</b></div>
+              <div class="row"><span>Nhà cửa &amp; Gia dụng</span><b>3,0%</b></div>
+              <div class="row"><span>Sắc đẹp</span><b>2,5%</b></div>
+              <div class="row"><span>Điện thoại &amp; Điện tử</span><b>1,5%</b></div>
+              <div class="row zero"><span>Ngành hàng không được hoàn</span><b>0%</b><span class="ex">Thẻ quà tặng, vàng bạc, sản phẩm số, hàng giao từ nước ngoài</span></div>
+            </div>
+          </div>
+
+          <div class="blk">
+            <div class="warn">
+              <h3><svg class="i"><use href="#i-alert"/></svg>Lưu ý trước khi mua</h3>
+              <ul>
+                <li>Bấm "Đi tới Shopee" ngay trước khi mua và đặt đơn trong cùng lần mở đó.</li>
+                <li>Thêm sản phẩm vào giỏ sau khi đã đi từ Mualavui; sản phẩm có sẵn trong giỏ từ trước có thể không được ghi nhận.</li>
+                <li>Đơn hủy hoặc trả hàng sẽ không được hoàn.</li>
+                <li>Hoàn tiền theo Chính sách tại thời điểm đặt đơn.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="blk">
+            <div class="tips">
+              <h3>Mẹo nhận đủ tiền hoàn</h3>
+              <ol>
+                <li>Dán link sản phẩm ở Trang chủ để biết chính xác số đồng được hoàn trước khi mua.</li>
+                <li>Theo dõi đơn trong Sổ hoàn tiền; đơn thường hiện sau vài giờ.</li>
+                <li>Sau 3 ngày chưa thấy đơn, bạn có thể gửi Khiếu nại.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctabar glass">
+          <button class="btn lg block">Đi tới Shopee</button>
+          <div class="sub">Mở thẳng app Shopee nếu máy bạn đã cài</div>
+        </div>
+        <span class="homebar"></span>
+      </div></div>
+      <div class="pcap">3 · Cửa hàng hoàn tiền: Shopee — mức hoàn lớn, trần mỗi đơn, ngành hàng 0%, lưu ý của Chương trình</div>
+    </div>
+
+    <!-- 4. Sổ hoàn tiền -->
+    <div class="pcol">
+      <div class="phone"><div class="screen">
+        <div class="scroll">
+          <header class="mh glass">
+            <div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
+            <div class="mh-title" style="padding-left:16px"><h1 style="font-size:22px">Sổ hoàn tiền</h1></div>
+          </header>
+
+          <div class="bal num">
+            <div class="main"><div class="lbl">Số dư khả dụng</div><div class="v">215.000đ</div><div class="s">Sẽ chi ở Kỳ chi trả 20/12</div></div>
+            <div class="two">
+              <div><span>Số dư chờ duyệt</span><b>96.000đ</b></div>
+              <div><span>Đã chi</span><b>1.480.000đ</b></div>
+            </div>
+          </div>
+
+          <div class="payout">
+            <div class="t"><svg class="i"><use href="#i-cal"/></svg>Kỳ chi trả tới</div>
+            <div class="dates num">
+              <div><span>Chốt</span><b>15/12</b></div>
+              <div><span>Chi</span><b>20/12</b></div>
+              <div><span>Số tiền</span><b>215.000đ</b></div>
+            </div>
+            <p><b class="num">215.000đ</b> về tài khoản <b class="num">•••• 6789</b> — bạn không cần làm gì.</p>
+            <div class="ok">Đã đạt ngưỡng 50.000đ · Tiền phát sinh sau ngày 15/12 sẽ vào kỳ sau.</div>
+          </div>
+
+          <div class="msh"><h2>Hoàn tiền theo từng đơn</h2></div>
+          <div class="filt" style="padding-top:0">
+            <span class="on">Tất cả</span><span>Chờ duyệt</span><span>Khả dụng</span><span>Đã chi</span><span>Bị hủy</span>
+          </div>
+
+          <div class="orders num">
+            <div class="od">
+              <div class="ph"><svg class="i"><use href="#i-img"/></svg></div>
+              <div class="bd">
+                <div class="tt"><h4>Nồi chiên không dầu 5,5L</h4><b>16.000đ</b></div>
+                <div class="mt">Lazada · đặt 28/11</div>
+                <span class="stt wait">Chờ sàn duyệt</span>
+                <div class="why">Thường mất 1–4 tháng · Dự kiến được chi 20/03/2027 (ước tính)</div>
+              </div>
+            </div>
+            <div class="od">
+              <div class="ph"><svg class="i"><use href="#i-gift"/></svg></div>
+              <div class="bd">
+                <div class="tt"><h4>Thưởng giới thiệu</h4><b>8.500đ</b></div>
+                <div class="mt">Từ đơn của Ng***n · Chính sách giới thiệu tháng 11</div>
+                <span class="stt wait">Chờ duyệt</span>
+                <div class="why">Khả dụng cùng lúc với đơn nguồn</div>
+              </div>
+            </div>
+            <div class="od">
+              <div class="ph"><svg class="i"><use href="#i-book"/></svg></div>
+              <div class="bd">
+                <div class="tt"><h4>Khóa tiếng Anh giao tiếp</h4><b>40.000đ</b></div>
+                <div class="mt">Học Anh Ngữ Online · đăng ký 18/11</div>
+                <span class="stt appr">Đã duyệt, chờ kênh trả</span>
+              </div>
+            </div>
+            <div class="od">
+              <div class="ph"><svg class="i"><use href="#i-plane"/></svg></div>
+              <div class="bd">
+                <div class="tt"><h4>Khách sạn Đà Lạt, 2 đêm</h4><b>31.500đ</b></div>
+                <div class="mt">Đặt Phòng Xanh · đặt 20/11</div>
+                <span class="stt wait">Chờ duyệt</span>
+                <div class="why">Duyệt sau ngày trả phòng 14/12</div>
+              </div>
+            </div>
+            <div class="od">
+              <div class="ph"><svg class="i"><use href="#i-img"/></svg></div>
+              <div class="bd">
+                <div class="tt"><h4>Áo khoác gió nam</h4><b>12.000đ</b></div>
+                <div class="mt">Shopee · đặt 02/09</div>
+                <span class="stt avail">Đã khả dụng</span>
+                <div class="why">Chờ Kỳ chi trả 20/12</div>
+              </div>
+            </div>
+            <div class="od">
+              <div class="ph"><svg class="i"><use href="#i-img"/></svg></div>
+              <div class="bd">
+                <div class="tt"><h4>Tai nghe không dây chống ồn</h4><b>11.800đ</b></div>
+                <div class="mt">TikTok Shop · đặt 12/08</div>
+                <span class="stt paid">Đã chi ở Kỳ chi trả tháng 11</span>
+              </div>
+            </div>
+            <div class="od cx">
+              <div class="ph"><svg class="i"><use href="#i-img"/></svg></div>
+              <div class="bd">
+                <div class="tt"><h4>Sạc dự phòng 20.000mAh</h4><b>6.000đ</b></div>
+                <div class="mt">Shopee · đặt 05/11</div>
+                <span class="stt cancel">Bị hủy</span>
+                <div class="why">Đơn đã trả hàng nên không được hoàn</div>
+              </div>
+            </div>
+          </div>
+          <p class="note-s">Sổ hoàn tiền ghi lại tiền hoàn của bạn. Hệ thống tự tạo Yêu cầu chi trả mỗi kỳ; ngày dự kiến được chi là ước tính.</p>
+        </div>
+
+        <nav class="tabs glass">
+          <a class="tab" href="#"><svg class="i"><use href="#i-home"/></svg>Trang chủ</a>
+          <a class="tab" href="#"><svg class="i"><use href="#i-tag"/></svg>Deal</a>
+          <a class="tab" href="#"><svg class="i"><use href="#i-scale"/></svg>So sánh</a>
+          <a class="tab on" href="#"><svg class="i"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a>
+          <a class="tab" href="#"><svg class="i"><use href="#i-user"/></svg>Tài khoản</a>
+        </nav>
+        <span class="homebar"></span>
+      </div></div>
+      <div class="pcap">4 · Sổ hoàn tiền — ba con số, Kỳ chi trả tự động, từng đơn với 5 trạng thái</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

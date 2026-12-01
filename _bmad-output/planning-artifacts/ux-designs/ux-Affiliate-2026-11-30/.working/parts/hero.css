@@ -1,0 +1,43 @@
+/* ---------- 22. Hero banner (FR-63, 01/12) — Trang chủ H01/H02 + nửa trái Đăng nhập máy tính ----------
+   Ảnh thật phủ kín + lớp tối 1 màu (đen trong suốt) phía có chữ + tiêu đề 1 dòng + 1 dòng phụ + 1 nút.
+   Ảnh lỗi/offline: còn nền xám + icon, lớp tối vẫn giữ chữ trắng đọc được.
+   .hbs = vuốt ngang (điện thoại) + .hb-pg chấm trang bên dưới
+   .hbrow = máy tính: .hb.lg (chạy vòng) + 2 .hb xếp dọc bên phải
+   .art.hbart > .hb.full = nửa trái Đăng nhập máy tính (banner hệ thống) */
+.hb{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;min-width:0;padding:16px;border-radius:16px;background:var(--field);color:#fff}
+.hb > svg.i{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;color:var(--ink2);opacity:.6;z-index:-3}
+.hb .im{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
+.hb::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.64) 72%,rgba(0,0,0,.36) 100%)}
+.hb-t{display:flex;flex-direction:column;gap:2px;max-width:100%;min-width:0}
+.hb-t b{font-size:18px;line-height:1.3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-t span{font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .btn{background:#fff;color:#10302C;box-shadow:none;padding:0 16px}
+.hb > .tag{position:absolute;top:12px;right:12px}
+/* Điện thoại: vuốt ngang tràn lề, thấy mép banner kế tiếp */
+.hbs{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:0 16px;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+.hbs::-webkit-scrollbar{display:none}
+.hbs .hb{flex:none;width:318px;height:168px;scroll-snap-align:start}
+.hb-pg{display:flex;justify-content:center;align-items:center;gap:6px;height:6px;margin-top:8px}
+.hb-pg i{width:6px;height:6px;border-radius:3px;background:var(--hair)}
+.hb-pg i.on{width:18px;background:var(--primary)}
+/* Máy tính: 1 banner lớn 2/3 + 2 banner nhỏ xếp dọc */
+.hbrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;height:320px}
+.hbrow .hb.lg{grid-row:1 / 3}
+.hb.lg,.hb.full{justify-content:center;gap:20px;padding:32px 40px 56px}
+.hb.lg::before{background:linear-gradient(90deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.64) 58%,rgba(0,0,0,0) 92%)}
+.hb.lg .hb-t,.hb.full .hb-t{gap:4px;max-width:480px}
+.hb.lg .hb-t b,.hb.full .hb-t b{font-size:28px;line-height:1.25}
+.hb.lg .hb-t span,.hb.full .hb-t span{font-size:18px}
+.hb.lg > .tag,.hb.full > .tag{top:20px;right:20px}
+/* Điều khiển chạy vòng: chấm trang + nút ‹ › nhỏ (máy tính) */
+.hb-ctl{position:absolute;left:40px;right:20px;bottom:16px;display:flex;align-items:center;gap:8px}
+.hb-dots{display:flex;align-items:center;gap:6px;flex:1}
+.hb-dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.55)}
+.hb-dots i.on{width:20px;background:#fff}
+.hb-ctl .nv{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:#10302C;display:grid;place-items:center;flex:none}
+.hb-ctl .nv svg{width:18px;height:18px}
+/* Nửa trái Đăng nhập máy tính = banner hệ thống cao toàn nửa */
+.dauth .art.hbart{padding:0;gap:0;background:var(--field)}
+.hb.full{flex:1;border-radius:0;justify-content:flex-end;padding:56px 56px 88px}
+.hb.full::before{background:linear-gradient(0deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.64) 44%,rgba(0,0,0,0) 78%)}
+.hb.full .hb-ctl{left:56px;right:40px;bottom:32px}

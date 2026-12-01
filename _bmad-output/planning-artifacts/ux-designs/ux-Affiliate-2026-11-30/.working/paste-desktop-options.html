@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dán link · 3 phương án desktop</title>
+<style>
+/* =====================================================================
+   MUALAVUI — KHỐI "DÁN LINK, XEM TIỀN HOÀN" TRÊN MÁY TÍNH · 3 PHƯƠNG ÁN
+   Token, thang chữ (13/14/16/18/22/28), lưới 4px, bo góc (ô/nút 12, thẻ 16),
+   font hệ thống, ảnh nồi chiên + cách dự phòng ảnh: lấy nguyên từ member-round4.html.
+   Sửa 5 lỗi của vòng 4:
+   1 Không khung lồng khung: tối đa MỘT mặt thẻ (thẻ kết quả).
+   2 Bỏ 3 bước "1 Dán link · 2 Xem tiền hoàn · 3 Mua như thường" -> hàng nhãn sàn hỗ trợ.
+   3 Dải số: nhãn chung một đường chân chữ, giá trị chung một đường chân chữ
+     (grid align-items:baseline), tabular-nums, Giá sau hoàn cỡ lớn hơn cả (28),
+     dấu − và = nằm cùng hàng giá trị, cùng cỡ chữ.
+   4 Bỏ dòng gạch ngang 1.590.000đ -> nhãn nhỏ "−19%" cạnh Giá bán.
+   5 Dùng hết bề ngang 1184px của vùng nội dung.
+   ===================================================================== */
+.th-default{
+  --canvas:#FFFFFF; --base:#F3F8F7; --field:#EAF2F0; --ink:#10302C; --ink2:#475C59; --hair:#D6E5E2;
+  --primary:#0E6E65; --ptint:#E1F0EE; --btn:#0E6E65; --on:#FFFFFF; --link:#2B5C8A;
+  --money:#12703A; --mtint:#E6F3EA; --df:#B3261E;
+  --glass:rgba(255,255,255,.70); --glass-line:rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;color:#10302C;background:#E6ECEB;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Trang trình bày ---------- */
+.doc{max-width:1360px;margin:0 auto;padding:40px 24px 96px}
+.doc > h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+.lede{color:#2E4744;margin:0 0 8px}
+.opt{margin-top:56px}
+.opt h2{font-size:22px;line-height:1.3;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+.opt h2 .n{width:32px;height:32px;border-radius:8px;background:#10302C;color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.cap{margin:0 0 20px;color:#2E4744}
+.state{width:1280px;margin:0 auto 8px;font-size:14px;font-weight:600;color:#475C59}
+.frame + .state{margin-top:28px}
+
+/* ---------- Khung trình duyệt + header (từ round4) ---------- */
+.frame{width:1280px;margin:0 auto;border-radius:12px;overflow:hidden;background:var(--base);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.13),0 0 0 1px rgba(0,0,0,.05)}
+.chrome{height:44px;background:#EEF2F1;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--hair)}
+.dot{width:12px;height:12px;border-radius:50%;background:#C9D3D1}
+.url{margin-left:16px;flex:1;max-width:520px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--hair);font-size:13px;color:var(--ink2);display:flex;align-items:center;padding:0 12px}
+.glass{background:var(--glass);-webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px)}
+.dh{border-bottom:1px solid var(--glass-line)}
+.dh-row{display:flex;align-items:center;gap:12px;height:76px;padding:0 40px}
+.wm{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:22px;color:var(--ink)}
+.wm .mk{width:30px;height:32px;border-radius:8px;background:var(--primary);display:grid;place-items:center}
+.wm .mk svg{width:19px;height:20px;stroke:var(--on);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wm em{font-style:normal;font-weight:600;color:var(--primary)}
+.search{display:flex;align-items:center;gap:8px;height:48px;border-radius:12px;background:var(--field);padding:0 16px;color:var(--ink2);font-size:16px;white-space:nowrap;overflow:hidden;flex:1;max-width:440px;min-width:280px}
+.dseg{display:grid;grid-template-columns:1fr 1fr;background:var(--field);border-radius:12px;padding:4px;width:236px;flex:none}
+.dseg span{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;color:var(--ink2);font-weight:600;font-size:16px}
+.dseg span.on{background:var(--canvas);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.dseg span.on svg{color:var(--primary)}
+.invite{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--hair);color:var(--ink);font-weight:600;background:var(--canvas);white-space:nowrap}
+.invite svg{color:var(--primary)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;background:var(--ptint);color:var(--ink);white-space:nowrap}
+.pill small{font-size:14px;color:var(--ink2)}
+.dava{width:48px;height:48px;border-radius:50%;background:var(--ptint);display:grid;place-items:center;font-weight:600;color:var(--primary);flex:none}
+.dnav{display:flex;gap:4px;padding:0 32px;height:56px;align-items:stretch}
+.dnav a{display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--ink2);font-weight:600;border-bottom:3px solid transparent}
+.dnav a.on{color:var(--ink);border-bottom-color:var(--primary)}
+.dnav a.on svg{color:var(--primary)}
+.dnav .sp{flex:1}
+.dbody{padding:32px 48px 48px}
+
+/* ---------- Thành phần dùng chung ---------- */
+.hl{font-size:28px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0}
+/* Thanh dán: nút nằm TRONG thanh */
+.bar{display:flex;align-items:center;gap:12px;height:64px;border-radius:12px;border:1.5px solid var(--primary);background:var(--canvas);padding:0 8px 0 20px;font-size:18px;color:var(--ink);min-width:0}
+.bar > svg.i{width:24px;height:24px;color:var(--primary)}
+.bar .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tx.ph-t{color:var(--ink2)}
+.bar .clr{width:48px;height:48px;display:grid;place-items:center;color:var(--ink2);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;background:var(--btn);color:var(--on);font-weight:600;font-size:16px;border:0;white-space:nowrap}
+.btn.lg{min-height:52px}
+.btn.block{width:100%}
+/* Nhãn sàn */
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:8px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.chip.lg{height:32px;padding:0 12px;font-size:14px}
+.mk-shopee{background:#D0341A}.mk-lazada{background:#0F146D}.mk-tiktok{background:#111111}
+.mkts{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink2)}
+/* Ảnh + dự phòng */
+.ph{position:relative;overflow:hidden;background:var(--base);border:1px solid var(--hair);border-radius:12px;display:grid;place-items:center;color:var(--ink2);flex:none}
+.ph svg{width:32px;height:32px;stroke-width:1.4;opacity:.6}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pname{font-size:18px;font-weight:600;line-height:1.35;margin:0 0 8px}
+.meta{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--ink2)}
+.tm{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.tm svg{width:16px;height:16px}
+/* Nút ⓘ: biểu tượng 18px trong dòng chữ, vùng chạm 48px bằng ::after, không đẩy đường chân chữ */
+.ii{position:relative;display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-left:4px;color:var(--link)}
+.ii svg{width:18px;height:18px;display:block}
+.ii::after{content:"";position:absolute;inset:-15px}
+.off{color:var(--df);font-weight:600;font-size:14px;margin-left:8px}
+/* Gợi ý nơi bán khác: một dòng chữ, không đóng khung */
+.sugg{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-size:16px;color:var(--ink);white-space:nowrap}
+.sugg b{font-weight:600}
+.sugg .s{color:var(--ink2)}
+.sugg .chev{color:var(--link);width:18px;height:18px}
+.cav{display:flex;align-items:center;font-size:16px;color:var(--ink2);margin:0;white-space:nowrap}
+/* Thẻ kết quả: CHỈ MỘT MẶT THẺ */
+.card{background:var(--canvas);border:1px solid var(--hair);border-radius:16px}
+
+/* Phương trình nằm ngang: hàng 1 = nhãn, hàng 2 = giá trị + dấu; mỗi hàng chung đường chân chữ */
+/* ô căn giữa: khoảng hai bên dấu − và = bằng nhau dù nhãn dài hơn số */
+.eqh{display:grid;grid-template-columns:repeat(5,auto);column-gap:16px;row-gap:4px;align-items:baseline;justify-content:start;justify-items:center}
+.eqh .l{grid-row:1;font-size:16px;color:var(--ink2);white-space:nowrap;line-height:1.5}
+.eqh .v,.eqh .op{grid-row:2;font-size:22px;line-height:1.2;white-space:nowrap}
+.eqh .v{font-weight:600}
+.eqh .op{color:var(--ink2);font-weight:400}
+.eqh .v.cb{color:var(--money)}
+.eqh .v.net{font-size:28px}
+.eqh .c1{grid-column:1}.eqh .c2{grid-column:2}.eqh .c3{grid-column:3}.eqh .c4{grid-column:4}.eqh .c5{grid-column:5}
+
+/* ================= A · Thanh dán lớn + kết quả nằm ngang ================= */
+.a-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.a-res{margin-top:24px;display:grid;grid-template-columns:96px minmax(176px,1fr) auto 256px;column-gap:24px;align-items:center;padding:24px}
+.a-res .eqwrap{display:grid;gap:12px}
+.a-act{border-left:1px solid var(--hair);padding-left:24px;display:grid;gap:4px;justify-items:start}
+
+/* ================= B · Hai cột cân bằng ================= */
+.b-hero{display:grid;grid-template-columns:5fr 7fr;column-gap:48px;align-items:start}
+.b-left{padding-top:24px;display:grid;gap:20px}
+.b-card{padding:24px}
+.b-prod{display:flex;gap:16px;align-items:center}
+.rcpt{margin:20px 0 16px}
+.rrow{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:baseline;padding:8px 0}
+.rrow .l{font-size:16px;color:var(--ink2)}
+.rrow .v{font-size:18px;font-weight:600;justify-self:end;white-space:nowrap}
+.rrow .v.cb{color:var(--money)}
+.rrow.tot{border-top:1px solid var(--hair);margin-top:8px;padding-top:16px}
+.rrow.tot .l{font-size:18px;font-weight:600;color:var(--ink)}
+.rrow.tot .v{font-size:28px}
+.b-foot{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}
+.b-foot .btn{min-width:232px}
+.b-card .cav{margin-top:12px}
+/* Thẻ chờ (trạng thái trống) */
+.sk{background:var(--field);border-radius:8px;display:block}
+.ph.empty{border-style:dashed}
+.rrow .v.dash{color:var(--ink2);font-weight:400}
+.b-card.idle .b-foot .btn{background:#D5DCDB;color:#33413F}
+
+/* ================= C · Dải nhấn + thẻ nổi ================= */
+.c-band{background:#E1F0EE;padding:40px 48px 112px;text-align:center}
+.c-band.idle{padding-bottom:48px}
+.c-band .bar{max-width:760px;margin:20px auto 0;text-align:left}
+.c-band .mkts{justify-content:center;margin-top:16px}
+.c-body{padding:0 48px 48px}
+.c-card{margin-top:-80px;position:relative;border-color:rgba(16,48,44,.06);box-shadow:0 12px 32px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04)}
+.c-r1{display:grid;grid-template-columns:64px 1fr auto;column-gap:16px;align-items:center;padding:16px 24px;border-bottom:1px solid var(--hair)}
+.c-r1 .pname{margin:0 0 4px}
+.c-r2{display:grid;grid-template-columns:1fr 256px;column-gap:32px;align-items:end;padding:24px 24px 0}
+.c-r3{padding:12px 24px 20px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 8h16M7 8l-3 7h6zM17 8l-3 7h6z"/></symbol>
+  <symbol id="i-ledger" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+</svg>
+
+<!-- Header + thanh điều hướng dùng chung (chép từ round4, bỏ số chú thích đỏ) -->
+<template id="hdr">
+  <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url">mualavui.vn</div></div>
+  <header class="dh glass">
+    <div class="dh-row">
+      <span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><b>Muala</b><em>vui</em></span>
+      <div class="search"><svg class="i"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div>
+      <div style="flex:1"></div>
+      <div class="dseg" role="tablist" aria-label="Chế độ">
+        <span class="on"><svg class="i"><use href="#i-bag"/></svg>Mua sắm</span>
+        <span><svg class="i"><use href="#i-case"/></svg>Bán hàng</span>
+      </div>
+      <a class="invite" href="#"><svg class="i"><use href="#i-gift"/></svg>Mời bạn bè</a>
+      <a class="pill num" href="#"><small>Khả dụng</small><strong>215.000đ</strong></a>
+      <span class="dava" title="Tài khoản">V</span>
+    </div>
+    <nav class="dnav">
+      <a class="on" href="#"><svg class="i"><use href="#i-home"/></svg>Trang chủ</a>
+      <a href="#"><svg class="i"><use href="#i-tag"/></svg>Deal</a>
+      <a href="#"><svg class="i"><use href="#i-scale"/></svg>So sánh</a>
+      <a href="#"><svg class="i"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a>
+      <a href="#"><svg class="i"><use href="#i-user"/></svg>Tài khoản</a>
+      <span class="sp"></span>
+      <a href="#"><svg class="i"><use href="#i-grid"/></svg>Tất cả tính năng</a>
+    </nav>
+  </header>
+</template>
+
+<main class="doc">
+  <h1>Dán link, xem tiền hoàn · 3 phương án máy tính</h1>
+  <p class="lede">Mỗi phương án: trên là trước khi dán, dưới là sau khi dán link Shopee. Chỉ một mặt thẻ, không khung lồng khung.</p>
+
+  <!-- =================================================================
+       A · THANH DÁN LỚN + KẾT QUẢ NẰM NGANG
+       ================================================================= -->
+  <section class="opt">
+    <h2><span class="n">A</span>Thanh dán lớn + kết quả nằm ngang</h2>
+    <p class="cap">Tối ưu tốc độ: ô dán là tâm điểm, kết quả đọc một lượt trái sang phải và tốn ít chiều cao, phần dưới trang vẫn lộ ra.</p>
+
+    <div class="state">Trước khi dán</div>
+    <div class="frame th-default" data-hdr>
+      <div class="dbody">
+        <div class="a-top">
+          <h1 class="hl">Dán link, xem tiền hoàn</h1>
+          <div class="mkts">Hỗ trợ<span class="chip lg mk-shopee">Shopee</span><span class="chip lg mk-lazada">Lazada</span><span class="chip lg mk-tiktok">TikTok Shop</span></div>
+        </div>
+        <div class="bar"><svg class="i"><use href="#i-link"/></svg><span class="tx ph-t">Dán link sản phẩm</span><button class="btn">Xem tiền hoàn</button></div>
+      </div>
+    </div>
+
+    <div class="state">Sau khi dán</div>
+    <div class="frame th-default" data-hdr>
+      <div class="dbody">
+        <div class="a-top">
+          <h1 class="hl">Dán link, xem tiền hoàn</h1>
+          <div class="mkts">Hỗ trợ<span class="chip lg mk-shopee">Shopee</span><span class="chip lg mk-lazada">Lazada</span><span class="chip lg mk-tiktok">TikTok Shop</span></div>
+        </div>
+        <div class="bar"><svg class="i"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="clr" href="#" aria-label="Xóa link"><svg class="i"><use href="#i-x"/></svg></a><button class="btn">Xem tiền hoàn</button></div>
+
+        <article class="card a-res" aria-label="Thẻ tóm tắt">
+          <div class="ph" style="width:96px;height:96px"><svg class="i"><use href="#i-img"/></svg><img src="https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=192&h=192&fit=crop" alt="Nồi chiên không dầu đang nướng gà" decoding="async" onerror="this.remove()"></div>
+          <div>
+            <p class="pname">Nồi chiên không dầu 5,5L</p>
+            <div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i"><use href="#i-clock"/></svg>14:32</span></div>
+          </div>
+          <div class="eqwrap">
+            <div class="eqh num">
+              <span class="l c1">Giá bán<span class="off">−19%</span></span>
+              <span class="l c3">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i"><use href="#i-info"/></svg></a></span>
+              <span class="l c5">Giá sau hoàn</span>
+              <span class="v c1">1.290.000đ</span>
+              <span class="op c2">−</span>
+              <span class="v cb c3">18.000đ</span>
+              <span class="op c4">=</span>
+              <span class="v net c5">1.272.000đ</span>
+            </div>
+            <p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Chi tiết"><svg class="i"><use href="#i-info"/></svg></a></p>
+          </div>
+          <div class="a-act">
+            <button class="btn lg block">Mua trên Shopee</button>
+            <a class="sugg" href="#"><span class="chip mk-lazada">Lazada</span><b class="num">1.245.000đ</b><span class="s">sau hoàn</span><svg class="i chev"><use href="#i-chev"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       B · HAI CỘT CÂN BẰNG, KHÔNG KHUNG LỒNG
+       ================================================================= -->
+  <section class="opt">
+    <h2><span class="n">B</span>Hai cột cân bằng, không khung lồng</h2>
+    <p class="cap">Tối ưu độ rõ của con số: đọc như hóa đơn, số thẳng một cột bên phải, Giá sau hoàn lớn; bố cục không nhảy khi có kết quả.</p>
+
+    <div class="state">Trước khi dán</div>
+    <div class="frame th-default" data-hdr>
+      <div class="dbody">
+        <section class="b-hero">
+          <div class="b-left">
+            <h1 class="hl">Dán link, xem tiền hoàn</h1>
+            <div class="bar"><svg class="i"><use href="#i-link"/></svg><span class="tx ph-t">Dán link sản phẩm</span><button class="btn">Xem</button></div>
+            <div class="mkts">Hỗ trợ<span class="chip lg mk-shopee">Shopee</span><span class="chip lg mk-lazada">Lazada</span><span class="chip lg mk-tiktok">TikTok Shop</span></div>
+          </div>
+          <article class="card b-card idle" aria-label="Thẻ tóm tắt (chờ link)">
+            <div class="b-prod">
+              <div class="ph empty" style="width:88px;height:88px"><svg class="i"><use href="#i-img"/></svg></div>
+              <div style="flex:1">
+                <span class="sk" style="width:62%;height:20px"></span>
+                <span class="sk" style="width:36%;height:16px;margin-top:12px"></span>
+              </div>
+            </div>
+            <div class="rcpt num">
+              <div class="rrow"><span class="l">Giá bán</span><span class="v dash">—</span></div>
+              <div class="rrow"><span class="l">Hoàn tiền dự kiến</span><span class="v dash">—</span></div>
+              <div class="rrow tot"><span class="l">Giá sau hoàn</span><span class="v dash">—</span></div>
+            </div>
+            <div class="b-foot"><span></span><button class="btn lg" disabled>Mua</button></div>
+          </article>
+        </section>
+      </div>
+    </div>
+
+    <div class="state">Sau khi dán</div>
+    <div class="frame th-default" data-hdr>
+      <div class="dbody">
+        <section class="b-hero">
+          <div class="b-left">
+            <h1 class="hl">Dán link, xem tiền hoàn</h1>
+            <div class="bar"><svg class="i"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="clr" href="#" aria-label="Xóa link"><svg class="i"><use href="#i-x"/></svg></a><button class="btn">Xem</button></div>
+            <div class="mkts">Hỗ trợ<span class="chip lg mk-shopee">Shopee</span><span class="chip lg mk-lazada">Lazada</span><span class="chip lg mk-tiktok">TikTok Shop</span></div>
+          </div>
+          <article class="card b-card" aria-label="Thẻ tóm tắt">
+            <div class="b-prod">
+              <div class="ph" style="width:88px;height:88px"><svg class="i"><use href="#i-img"/></svg><img src="https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=176&h=176&fit=crop" alt="Nồi chiên không dầu đang nướng gà" decoding="async" onerror="this.remove()"></div>
+              <div>
+                <p class="pname">Nồi chiên không dầu 5,5L</p>
+                <div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i"><use href="#i-clock"/></svg>14:32</span></div>
+              </div>
+            </div>
+            <div class="rcpt num">
+              <div class="rrow"><span class="l">Giá bán<span class="off">−19%</span></span><span class="v">1.290.000đ</span></div>
+              <div class="rrow"><span class="l">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i"><use href="#i-info"/></svg></a></span><span class="v cb">−18.000đ</span></div>
+              <div class="rrow tot"><span class="l">Giá sau hoàn</span><span class="v">1.272.000đ</span></div>
+            </div>
+            <div class="b-foot">
+              <a class="sugg" href="#"><span class="chip mk-lazada">Lazada</span><b class="num">1.245.000đ</b><span class="s">sau hoàn</span><svg class="i chev"><use href="#i-chev"/></svg></a>
+              <button class="btn lg">Mua trên Shopee</button>
+            </div>
+            <p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Chi tiết"><svg class="i"><use href="#i-info"/></svg></a></p>
+          </article>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       C · DẢI NHẤN + THẺ NỔI
+       ================================================================= -->
+  <section class="opt">
+    <h2><span class="n">C</span>Dải nhấn + thẻ nổi</h2>
+    <p class="cap">Tối ưu điểm nhấn: dải màu cho trang chủ một hero rõ ràng, thẻ kết quả nổi lên thành tiêu điểm chính.</p>
+
+    <div class="state">Trước khi dán</div>
+    <div class="frame th-default" data-hdr>
+      <div class="c-band idle">
+        <h1 class="hl">Dán link, xem tiền hoàn</h1>
+        <div class="bar"><svg class="i"><use href="#i-link"/></svg><span class="tx ph-t">Dán link sản phẩm</span><button class="btn">Xem tiền hoàn</button></div>
+        <div class="mkts">Hỗ trợ<span class="chip lg mk-shopee">Shopee</span><span class="chip lg mk-lazada">Lazada</span><span class="chip lg mk-tiktok">TikTok Shop</span></div>
+      </div>
+    </div>
+
+    <div class="state">Sau khi dán</div>
+    <div class="frame th-default" data-hdr>
+      <div class="c-band">
+        <h1 class="hl">Dán link, xem tiền hoàn</h1>
+        <div class="bar"><svg class="i"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="clr" href="#" aria-label="Xóa link"><svg class="i"><use href="#i-x"/></svg></a><button class="btn">Xem tiền hoàn</button></div>
+        <div class="mkts">Hỗ trợ<span class="chip lg mk-shopee">Shopee</span><span class="chip lg mk-lazada">Lazada</span><span class="chip lg mk-tiktok">TikTok Shop</span></div>
+      </div>
+      <div class="c-body">
+        <article class="card c-card" aria-label="Thẻ tóm tắt">
+          <div class="c-r1">
+            <div class="ph" style="width:64px;height:64px"><svg class="i"><use href="#i-img"/></svg><img src="https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=128&h=128&fit=crop" alt="Nồi chiên không dầu đang nướng gà" decoding="async" onerror="this.remove()"></div>
+            <div>
+              <p class="pname">Nồi chiên không dầu 5,5L</p>
+              <div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i"><use href="#i-clock"/></svg>14:32</span></div>
+            </div>
+            <a class="sugg" href="#"><span class="chip mk-lazada">Lazada</span><b class="num">1.245.000đ</b><span class="s">sau hoàn</span><svg class="i chev"><use href="#i-chev"/></svg></a>
+          </div>
+          <div class="c-r2">
+            <div class="eqh num" style="column-gap:32px">
+              <span class="l c1">Giá bán<span class="off">−19%</span></span>
+              <span class="l c3">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i"><use href="#i-info"/></svg></a></span>
+              <span class="l c5">Giá sau hoàn</span>
+              <span class="v c1">1.290.000đ</span>
+              <span class="op c2">−</span>
+              <span class="v cb c3">18.000đ</span>
+              <span class="op c4">=</span>
+              <span class="v net c5">1.272.000đ</span>
+            </div>
+            <button class="btn lg block">Mua trên Shopee</button>
+          </div>
+          <div class="c-r3"><p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Chi tiết"><svg class="i"><use href="#i-info"/></svg></a></p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* Chèn header + thanh điều hướng chung vào đầu mỗi khung trình duyệt */
+(function(){
+  var t=document.getElementById('hdr');
+  document.querySelectorAll('[data-hdr]').forEach(function(f){
+    f.insertBefore(t.content.cloneNode(true), f.firstChild);
+  });
+})();
+</script>
+</body>
+</html>

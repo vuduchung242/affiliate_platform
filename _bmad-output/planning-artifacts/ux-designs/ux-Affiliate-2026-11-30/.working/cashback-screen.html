@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn Hoàn tiền</title>
+<style>
+/* =====================================================================
+   MUALAVUI — MÀN HOÀN TIỀN (30/11)
+   Token, thang chữ 13/14/16/18/22/28, lưới 4px, bo góc (ô/nút 12, thẻ 16),
+   font hệ thống, huy hiệu sàn, ảnh stock: lấy từ member-round4.html và
+   phương án C (paste-desktop-options.html).
+   Không JS: ảnh là nền CSS phủ lên ô xám + biểu tượng ảnh -> ảnh lỗi/offline
+   vẫn còn ô dự phòng. Nhãn giá trên biểu đồ hiện bằng :hover thuần CSS.
+   Quy tắc căn: phép tính = lưới 5 cột, nhãn chung một đường chân chữ, giá trị
+   chung một đường chân chữ; dòng danh sách cao cố định; mỗi khối tối đa MỘT
+   mặt thẻ (không khung lồng khung).
+   ===================================================================== */
+.th-default{
+  --canvas:#FFFFFF; --base:#F3F8F7; --field:#EAF2F0; --ink:#10302C; --ink2:#475C59; --hair:#D6E5E2;
+  --primary:#0E6E65; --ptint:#E1F0EE; --btn:#0E6E65; --on:#FFFFFF; --link:#2B5C8A;
+  --money:#12703A; --mtint:#E6F3EA; --pf:#7A4F00; --pb:#FFF3D6; --df:#B3261E;
+  --glass:rgba(255,255,255,.72); --glass-line:rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;color:#10302C;background:#E6ECEB;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+h1,h2,p,dl,dd{margin:0}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Trang trình bày ---------- */
+.doc{max-width:1360px;margin:0 auto;padding:40px 24px 96px}
+.doc > h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+.lede{color:#2E4744}
+.sec{margin-top:56px}
+.stl{font-size:22px;line-height:1.3;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+.stl .n{width:32px;height:32px;border-radius:8px;background:#10302C;color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.cap{margin:0 0 20px;color:#2E4744}
+
+/* ---------- Khung trình duyệt + header ---------- */
+.frame{width:1280px;margin:0 auto;border-radius:12px;overflow:hidden;background:var(--base);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.13),0 0 0 1px rgba(0,0,0,.05)}
+.chrome{height:44px;background:#EEF2F1;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--hair)}
+.dot{width:12px;height:12px;border-radius:50%;background:#C9D3D1}
+.url{margin-left:16px;flex:1;max-width:560px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--hair);font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:8px;padding:0 12px;white-space:nowrap;overflow:hidden}
+.url svg.ulk{width:14px;height:14px}
+.glass{background:var(--glass);-webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px)}
+.dh{border-bottom:1px solid var(--glass-line)}
+.dh-row{display:flex;align-items:center;gap:12px;height:76px;padding:0 40px}
+.wm{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:22px;color:var(--ink)}
+.wm .mk{width:30px;height:32px;border-radius:8px;background:var(--primary);display:grid;place-items:center}
+.wm .mk svg{width:19px;height:20px;stroke:var(--on);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wm em{font-style:normal;color:var(--primary)}
+.search{display:flex;align-items:center;gap:8px;height:48px;border-radius:12px;background:var(--field);padding:0 16px;color:var(--ink2);white-space:nowrap;overflow:hidden;flex:1;max-width:440px;min-width:280px}
+.dseg{display:grid;grid-template-columns:1fr 1fr;background:var(--field);border-radius:12px;padding:4px;width:236px;flex:none}
+.dseg span{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;color:var(--ink2);font-weight:600}
+.dseg span.on{background:var(--canvas);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.dseg span.on svg{color:var(--primary)}
+.invite{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--hair);font-weight:600;background:var(--canvas);white-space:nowrap}
+.invite svg{color:var(--primary)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;background:var(--ptint);white-space:nowrap}
+.pill small{font-size:14px;color:var(--ink2)}
+.dava{width:48px;height:48px;border-radius:50%;background:var(--ptint);display:grid;place-items:center;font-weight:600;color:var(--primary);flex:none}
+.dnav{display:flex;gap:4px;padding:0 32px;height:56px;align-items:stretch}
+.dnav a{display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--ink2);font-weight:600;border-bottom:3px solid transparent}
+.dnav a.on{color:var(--ink);border-bottom-color:var(--primary)}
+.dnav a.on svg{color:var(--primary)}
+.dnav .sp{flex:1}
+
+/* ---------- Thành phần chung ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;background:var(--btn);color:var(--on);font-weight:600;font-size:16px;border:0;white-space:nowrap}
+.btn.lg{min-height:52px}
+.btn.block{width:100%}
+.btn.ghost{background:var(--canvas);color:var(--ink);border:1.5px solid var(--hair);padding:0 16px}
+.btn.ghost svg{color:var(--primary)}
+.btn.off{background:#D5DCDB;color:#33413F}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:8px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;flex:none}
+.chip.lg{height:32px;padding:0 12px;font-size:14px}
+.mk-shopee{background:#D0341A}.mk-lazada{background:#0F146D}.mk-tiktok{background:#111111}
+.mkts{display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.ph{position:relative;overflow:hidden;background:var(--field);border-radius:12px;display:grid;place-items:center;color:var(--ink2);flex:none}
+.ph svg{width:32px;height:32px;stroke-width:1.4;opacity:.6}
+.ph .im{position:absolute;inset:0;background-size:cover;background-position:center}
+.card{background:var(--canvas);border:1px solid var(--hair);border-radius:16px}
+.meta{display:flex;align-items:center;gap:16px;color:var(--ink2);margin-top:8px;white-space:nowrap}
+.tm{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.tm svg{width:16px;height:16px}
+.tm svg.st{stroke:#9A6500;fill:#F3C04A;stroke-width:1.4}
+.offc{display:inline-block;color:var(--df);font-weight:600;font-size:14px;margin-left:8px}
+/* Nút ⓘ: biểu tượng 18px trong dòng chữ; vùng chạm 48px bằng ::after, không đẩy đường chân chữ */
+.ii{position:relative;display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-left:4px;color:var(--link)}
+.ii svg{width:18px;height:18px;display:block}
+.ii::after{content:"";position:absolute;inset:-15px}
+.cav{display:flex;align-items:center;color:var(--ink2);white-space:nowrap}
+.tagm,.tagn{display:inline-flex;align-items:center;height:28px;padding:0 8px;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.tagm{background:var(--mtint);color:var(--money)}
+.tagn{background:var(--field);color:var(--ink2)}
+.mute{color:var(--ink2)}
+.retry{display:inline-flex;align-items:center;gap:4px;min-height:48px;color:var(--link);font-weight:600;white-space:nowrap}
+.retry svg{width:18px;height:18px}
+.chev{color:var(--ink2)}
+.seg2{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--field);border-radius:12px;padding:4px}
+.seg2 span{min-height:40px;display:flex;align-items:center;justify-content:center;padding:0 16px;border-radius:10px;color:var(--ink2);font-weight:600;white-space:nowrap}
+.seg2 span.on{background:var(--canvas);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.since{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
+.since svg{width:16px;height:16px}
+.sk{display:block;background:var(--field);border-radius:8px}
+
+/* ---------- Biểu đồ Lịch sử giá (một đường nhấn, lưới nhạt) ---------- */
+.hchart{display:block;overflow:visible;font-family:inherit}
+.hchart .gl{stroke:#E3ECEA;stroke-width:1}
+.hchart .yt,.hchart .xt{font-size:13px;fill:var(--ink2)}
+.hchart .ln{fill:none;stroke:var(--primary);stroke-width:2;stroke-linejoin:round}
+.hchart .avg{stroke:var(--ink2);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
+.hchart .dmin{fill:var(--canvas);stroke:var(--ink);stroke-width:2}
+.hchart .dnow{fill:var(--primary);stroke:var(--canvas);stroke-width:2}
+.hchart .hit{fill:transparent}
+.hchart .tip{opacity:0;pointer-events:none}
+.hchart .hv:hover .tip{opacity:1}
+.hchart .hv:hover .hit{fill:rgba(14,110,101,.05)}
+.hchart .cx{stroke:var(--ink2);stroke-width:1;stroke-dasharray:2 3}
+.hchart .cd{fill:var(--primary);stroke:var(--canvas);stroke-width:2}
+.hchart .tb{fill:#10302C}
+.hchart .t1{font-size:13px;fill:#C9DAD7}
+.hchart .t2{font-size:16px;font-weight:600;fill:#fff}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.sw.now{background:var(--primary)}
+.sw.min{border:2px solid var(--ink);background:var(--canvas)}
+.sw.avg{border-radius:0;height:0;border-top:1.5px dashed var(--ink2)}
+
+/* =================== DESKTOP · MÀN HOÀN TIỀN =================== */
+.rb-band{background:#E1F0EE;padding:16px 48px 80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.dback{display:inline-flex;align-items:center;gap:4px;min-height:48px;padding:0 12px 0 4px;margin-left:-4px;border-radius:12px;font-weight:600;color:var(--ink)}
+.dback svg{width:22px;height:22px}
+.dlnk{display:flex;align-items:center;gap:12px;height:48px;width:480px;border-radius:12px;border:1.5px solid var(--primary);background:var(--canvas);padding:0 4px 0 16px;color:var(--ink);min-width:0}
+.dlnk > svg{color:var(--primary)}
+.dlnk .tx,.lnk .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;color:var(--link);font-weight:600;white-space:nowrap}
+.rb-body{padding:0 48px 48px}
+.hero{margin-top:-64px;position:relative;display:grid;grid-template-columns:264px 1fr;column-gap:40px;padding:24px;border-color:rgba(16,48,44,.06);box-shadow:0 12px 32px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04)}
+.hcol{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.pn{font-size:22px;line-height:1.3;font-weight:600}
+.shop{color:var(--ink2)}
+/* Phép tính ngang: hàng 1 nhãn, hàng 2 giá trị + dấu; mỗi hàng chung đường chân chữ */
+.eqh{display:grid;grid-template-columns:repeat(5,auto);column-gap:32px;row-gap:4px;align-items:baseline;justify-content:start;justify-items:center}
+.eqh .l{grid-row:1;color:var(--ink2);white-space:nowrap}
+.eqh .v,.eqh .op{grid-row:2;font-size:22px;line-height:1.2;white-space:nowrap}
+.eqh .v{font-weight:600}
+.eqh .op{color:var(--ink2)}
+.eqh .v.cb{color:var(--money)}
+.eqh .v.net{font-size:28px}
+.eqh .c1{grid-column:1}.eqh .c2{grid-column:2}.eqh .c3{grid-column:3}.eqh .c4{grid-column:4}.eqh .c5{grid-column:5}
+.hbuy{display:flex;align-items:center;gap:24px}
+.hbuy .btn{min-width:280px}
+.shd{display:flex;align-items:center;gap:16px;margin:32px 0 12px;min-height:48px}
+.shd h2{font-size:18px;line-height:1.3}
+.shd .sp{flex:1}
+.orows{padding:0 24px}
+.orow{display:grid;grid-template-columns:136px 240px 1fr auto 120px;column-gap:16px;align-items:center;height:64px;border-top:1px solid var(--hair)}
+.orow:first-child{border-top:0}
+.ov{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.ov b{font-size:18px;font-weight:600}
+.ov span{color:var(--ink2)}
+.orow .end{justify-self:end;display:flex;align-items:center}
+.hist{display:grid;grid-template-columns:840px 1fr;column-gap:40px;padding:24px 24px 20px}
+.hside{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:4px}
+.hstats > div{display:flex;align-items:center;justify-content:space-between;height:56px;border-top:1px solid var(--hair)}
+.hstats > div:first-child{border-top:0}
+.hstats dt{display:flex;align-items:center;gap:12px;color:var(--ink2)}
+.hstats dd{font-weight:600}
+
+/* Trang chủ (luồng) — phương án C */
+.c-band{background:#E1F0EE;padding:40px 48px 48px;text-align:center}
+.hl{font-size:28px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.bar{display:flex;align-items:center;gap:12px;height:64px;max-width:760px;margin:20px auto 0;text-align:left;border-radius:12px;border:1.5px solid var(--primary);background:var(--canvas);padding:0 8px 0 20px;font-size:18px}
+.bar > svg{width:24px;height:24px;color:var(--primary)}
+.bar .tx{flex:1}
+.bar .clr{width:48px;height:48px;display:grid;place-items:center;color:var(--ink2)}
+.btn.press{box-shadow:0 0 0 4px rgba(14,110,101,.25)}
+.c-band .mkts{justify-content:center;margin-top:16px}
+.home-body{padding:8px 48px 48px}
+.hdeals{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.hd{padding:12px}
+.hn{font-weight:600;margin-top:12px}
+.hp{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.hp span{color:var(--ink2)}
+.flow{display:flex;align-items:center;justify-content:center;gap:24px}
+.flow figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.flow figcaption{font-size:16px;color:#2E4744;text-align:center}
+.thumb{zoom:.4}
+.thumb .frame{height:900px}
+.farrow{display:flex;flex-direction:column;align-items:center;gap:8px;color:#10302C;font-weight:600;font-size:14px}
+.farrow svg{width:48px;height:48px;padding:12px;border-radius:50%;background:#10302C;color:#fff;stroke-width:2.2}
+.farrow.v{align-self:center}
+
+/* =================== ĐIỆN THOẠI =================== */
+.phones{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start}
+.phones.z{gap:24px}
+.phones.z .phone{zoom:.72}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pcap{font-size:16px;color:#2E4744}
+.pcap b{color:#10302C;margin-right:4px}
+.phone{width:410px;height:864px;border-radius:52px;background:#0B1312;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.18);flex:none}
+.screen{position:relative;width:390px;height:844px;border-radius:42px;overflow:hidden;background:var(--base);color:var(--ink)}
+.scroll{height:100%;overflow-y:auto;padding:108px 0 120px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.tall-foot .scroll{padding-bottom:160px}
+.nofoot .scroll{padding-bottom:40px}
+.mc{padding:12px 16px 0}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 28px 0 32px;font-weight:600}
+.sb .ics{display:flex;gap:8px;align-items:center}
+.sb .ics i{display:inline-block;background:var(--ink);border-radius:2px}
+.mh{position:absolute;top:0;left:0;right:0;z-index:5;border-bottom:1px solid var(--glass-line)}
+.mrow{display:flex;align-items:center;gap:4px;height:56px;padding:0 16px 0 4px;margin-bottom:8px}
+.back{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:var(--ink);flex:none}
+.back svg{width:24px;height:24px}
+.lnk{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:48px;border-radius:12px;background:var(--canvas);border:1px solid var(--hair);padding:0 2px 0 12px}
+.lnk > svg{color:var(--primary)}
+.lnk .lk{padding:0 10px}
+.mphoto{border-radius:16px}
+.pn.m{font-size:18px;margin-top:16px}
+.rcard{margin-top:16px;padding:8px 16px 16px}
+.rr{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline;padding:8px 0}
+.rr .l{color:var(--ink2);white-space:nowrap}
+.rr .v{font-size:18px;font-weight:600;white-space:nowrap}
+.rr .v.cb{color:var(--money)}
+.rr.tot{border-top:1px solid var(--hair);margin-top:4px;padding-top:12px;align-items:baseline}
+.rr.tot .l{color:var(--ink);font-weight:600;font-size:18px}
+.rr.tot .v{font-size:28px;line-height:1.2}
+.rcard .cav{margin-top:8px}
+.mh2{font-size:18px;line-height:1.3;margin:24px 0 12px}
+.mh2.row{display:flex;align-items:center;justify-content:space-between}
+.mh2.row h2{font-size:18px}
+.seg2.sm span{min-height:40px;padding:0 12px}
+.mrows{padding:0 8px 0 16px}
+.mro{display:grid;grid-template-columns:112px 1fr auto;column-gap:12px;align-items:center;height:76px;border-top:1px solid var(--hair)}
+.mro:first-child{border-top:0}
+.mro .chip{justify-self:start}
+.mv{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.mv .l1{white-space:nowrap;color:var(--ink2)}
+.mv .l1 b{font-size:18px;font-weight:600;color:var(--ink)}
+.mv .tagm,.mv .tagn{height:24px}
+.mro .chev{margin-right:4px}
+.mro.pressed{background:var(--field);margin:0 -8px 0 -16px;padding:0 8px 0 16px;border-radius:0;box-shadow:inset 0 0 0 2px var(--primary)}
+.mhist{padding:16px}
+.mstats{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;margin-top:12px}
+.mstats > div{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-top:1px solid var(--hair)}
+.mstats dt{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:14px}
+.mstats .sw{width:10px;height:10px}
+.mstats .sw.avg{height:0}
+.mstats dd{font-weight:600;font-size:16px}
+.mhist .since{margin:12px 0 16px}
+.buy{position:absolute;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;padding:12px 16px 28px;border-top:1px solid var(--glass-line)}
+.buy .bp{display:flex;flex-direction:column;line-height:1.2}
+.buy .bp small{font-size:14px;color:var(--ink2)}
+.buy .bp b{font-size:22px;font-weight:600;margin-top:4px}
+.buy .btn{min-width:180px}
+.buy:has(> .btn.block:only-child){grid-template-columns:1fr}
+.buy.col{display:flex;flex-direction:column;align-items:stretch;padding-bottom:24px}
+.quiet{display:flex;align-items:center;justify-content:center;min-height:48px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:4px;border-radius:4px;background:var(--ink);z-index:7}
+.loadrow{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:8px 0;color:var(--ink2)}
+.spin{color:var(--primary);stroke-width:2.4}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 8px 0;gap:16px}
+.eic{width:80px;height:80px;border-radius:50%;background:var(--field);display:grid;place-items:center;color:var(--ink2)}
+.eic svg{width:36px;height:36px;stroke-width:1.6}
+.empty h2{font-size:22px;line-height:1.3}
+.mkts.sm{justify-content:center;margin-bottom:16px}
+.empty .quiet{margin-top:-8px}
+.npcard{margin-top:16px;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px}
+.npi{color:var(--pf);display:grid}
+.npt{flex:1;font-weight:600;font-size:18px}
+.scrim{position:absolute;inset:0;background:rgba(8,20,18,.45);z-index:8}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:var(--canvas);border-radius:24px 24px 0 0;padding:8px 20px 36px;box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--hair);margin:0 auto 16px}
+.sheet h2{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sheet ul{list-style:none;margin:0 0 16px;padding:0}
+.sheet li{display:flex;align-items:center;gap:12px;min-height:52px;border-top:1px solid var(--hair)}
+.sheet li:first-child{border-top:0}
+.sheet .lic{width:36px;height:36px;border-radius:10px;background:var(--base);display:grid;place-items:center;flex:none}
+
+/* vòng sửa 1 */
+.orow .chip{justify-self:start}
+.mro.pressed{border-radius:15px 15px 0 0}
+.mro .retry{padding:0 8px}
+.mh2.row{margin-bottom:12px}
+.seg2.full{display:grid;width:100%;margin-bottom:16px}
+.mhist .since{margin:12px 0 0}
+.mstats dd{padding-left:18px}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 8h16M7 8l-3 7h6zM17 8l-3 7h6z"/></symbol>
+<symbol id="i-ledger" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M12 3a9 9 0 0 1 9 9"/></symbol>
+<symbol id="i-store-x" viewBox="0 0 24 24"><path d="M4 10v10h9M20 10v3M3 6l1.5-3h15L21 6v1.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M16 16l5 5M21 16l-5 5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+</svg>
+<main class="doc">
+  <h1>Màn Hoàn tiền</h1>
+  <p class="lede">Dán link ở Trang chủ, bấm "Xem tiền hoàn" → mở màn riêng của sản phẩm. Quay lại vẫn giữ link.</p>
+
+  <section class="sec">
+    <h2 class="stl"><span class="n">1</span>Luồng</h2>
+    <p class="cap">Trang chủ chỉ dán link; kết quả mở ở màn riêng có URL và nút quay lại.</p>
+    <div class="flow">
+      <figure><div class="thumb"><div class="frame th-default" style=""><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url"><svg class="i ulk" aria-hidden="true"><use href="#i-lock"/></svg>mualavui.vn</div></div>
+<header class="dh glass">
+  <div class="dh-row"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><b>Muala</b><em>vui</em></span>
+    <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div><div style="flex:1"></div>
+    <div class="dseg"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Mua sắm</span><span><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Bán hàng</span></div>
+    <a class="invite" href="#"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Mời bạn bè</a>
+    <a class="pill num" href="#"><small>Khả dụng</small><strong>215.000đ</strong></a><span class="dava">V</span>
+  </div>
+  <nav class="dnav"><a class="on" href="#"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a><span class="sp"></span><a href="#"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Tất cả tính năng</a></nav>
+</header><div class="c-band">
+  <h1 class="hl">Dán link, xem tiền hoàn</h1>
+  <div class="bar"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="clr" href="#"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></a><button class="btn press">Xem tiền hoàn</button></div>
+  <div class="mkts">Hỗ trợ<span class="chip lg mk-shopee">Shopee</span><span class="chip lg mk-lazada">Lazada</span><span class="chip lg mk-tiktok">TikTok Shop</span></div>
+</div>
+<div class="home-body"><div class="shd"><h2>Deal</h2></div><div class="hdeals">
+<div class="card hd"><div class="ph " style="width:100%;height:140px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Máy lọc không khí" style="background-image:url('https://images.unsplash.com/photo-1765153155226-f617921051b3?w=560&h=280&fit=crop&crop=right&auto=format&q=70')"></i></div><p class="hn">Máy lọc không khí</p><p class="hp num"><span>Giá sau hoàn</span><b>1.890.000đ</b></p></div><div class="card hd"><div class="ph " style="width:100%;height:140px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Sạc dự phòng 20.000mAh" style="background-image:url('https://images.unsplash.com/photo-1760708825913-65a50b3dc39b?w=560&h=280&fit=crop&auto=format&q=70')"></i></div><p class="hn">Sạc dự phòng 20.000mAh</p><p class="hp num"><span>Giá sau hoàn</span><b>459.000đ</b></p></div><div class="card hd"><div class="ph " style="width:100%;height:140px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tai nghe không dây" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=560&h=280&fit=crop&auto=format&q=70')"></i></div><p class="hn">Tai nghe không dây</p><p class="hp num"><span>Giá sau hoàn</span><b>790.000đ</b></p></div><div class="card hd"><div class="ph " style="width:100%;height:140px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Bàn phím cơ" style="background-image:url('https://images.unsplash.com/photo-1595044426077-d36d9236d54a?w=560&h=280&fit=crop&auto=format&q=70')"></i></div><p class="hn">Bàn phím cơ</p><p class="hp num"><span>Giá sau hoàn</span><b>1.150.000đ</b></p></div>
+</div></div></div></div><figcaption>Trang chủ · mualavui.vn</figcaption></figure>
+      <div class="farrow"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span>Xem tiền hoàn</span></div>
+      <figure><div class="thumb"><div class="frame th-default" style=""><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url"><svg class="i ulk" aria-hidden="true"><use href="#i-lock"/></svg>mualavui.vn/hoan-tien/shopee/noi-chien-khong-dau-5-5l-k9x2mQa</div></div>
+<header class="dh glass">
+  <div class="dh-row"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><b>Muala</b><em>vui</em></span>
+    <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div><div style="flex:1"></div>
+    <div class="dseg"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Mua sắm</span><span><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Bán hàng</span></div>
+    <a class="invite" href="#"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Mời bạn bè</a>
+    <a class="pill num" href="#"><small>Khả dụng</small><strong>215.000đ</strong></a><span class="dava">V</span>
+  </div>
+  <nav class="dnav"><a class="on" href="#"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a><span class="sp"></span><a href="#"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Tất cả tính năng</a></nav>
+</header><div class="rb-band">
+  <a class="dback" href="#"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Trang chủ</a>
+  <div class="dlnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="lk" href="#">Dán link khác</a></div>
+</div>
+<div class="rb-body">
+  <article class="card hero" aria-label="Hoàn tiền cho sản phẩm">
+    <div class="ph " style="width:264px;height:264px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=528&h=528&fit=crop')"></i></div>
+    <div class="hcol">
+      <div><h1 class="pn">Nồi chiên không dầu 5,5L</h1><div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span><span class="tm"><svg class="i st" aria-hidden="true"><use href="#i-star"/></svg>4,8</span><span class="shop">Gia Dụng An Phát</span></div></div>
+      <div class="eqh num">
+  <span class="l c1">Giá bán<span class="offc">−19%</span></span>
+  <span class="l c3">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></span>
+  <span class="l c5">Giá sau hoàn</span>
+  <span class="v c1">1.290.000đ</span><span class="op c2">−</span><span class="v cb c3">18.000đ</span><span class="op c4">=</span><span class="v net c5">1.272.000đ</span>
+</div>
+      <div class="hbuy"><button class="btn lg">Mua trên Shopee</button><p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Điều kiện Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></p></div>
+    </div>
+  </article>
+
+  <div class="shd"><h2>Nơi khác</h2></div>
+  <div class="card orows">
+    <a class="orow" href="#"><span class="chip lg mk-lazada">Lazada</span><span class="ov num"><b>1.245.000đ</b><span>sau hoàn</span></span><span><span class="tagm num">Thấp hơn 27.000đ</span></span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:30</span><span class="end"><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></span></a>
+    <div class="orow"><span class="chip lg mk-tiktok">TikTok Shop</span><span class="ov mute">Chưa lấy được giá</span><span></span><span></span><span class="end"><a class="retry" href="#"><svg class="i" aria-hidden="true"><use href="#i-retry"/></svg>Thử lại</a></span></div>
+  </div>
+
+  <div class="shd"><h2>Lịch sử giá</h2><div class="seg2"><span>30 ngày</span><span class="on">90 ngày</span></div><span class="sp"></span><a class="btn ghost" href="#"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Cảnh báo giá</a></div>
+  <div class="card hist">
+    <div class="hplot"><svg class="hchart num" width="840" height="288" viewBox="0 0 840 288" role="img" aria-label="Lịch sử giá 90 ngày: hiện tại 1.290.000đ, thấp 1.250.000đ, cao 1.590.000đ, trung bình 1.471.000đ">
+<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E6E65" stop-opacity=".14"/><stop offset="1" stop-color="#0E6E65" stop-opacity="0"/></linearGradient></defs>
+<line class="gl" x1="96" x2="824" y1="252" y2="252"/><text class="yt" x="84" y="256.5" text-anchor="end">1.200.000đ</text><line class="gl" x1="96" x2="824" y1="193" y2="193"/><text class="yt" x="84" y="197.5" text-anchor="end">1.300.000đ</text><line class="gl" x1="96" x2="824" y1="134" y2="134"/><text class="yt" x="84" y="138.5" text-anchor="end">1.400.000đ</text><line class="gl" x1="96" x2="824" y1="75" y2="75"/><text class="yt" x="84" y="79.5" text-anchor="end">1.500.000đ</text><line class="gl" x1="96" x2="824" y1="16" y2="16"/><text class="yt" x="84" y="20.5" text-anchor="end">1.600.000đ</text><path d="M96,80.9H152.6V139.9H168.8V80.9H330.6V104.5H403.4V222.5H419.6V104.5H581.3V21.9H662.2V198.9H678.4V45.5H775.5V198.9H824V252H96Z" fill="url(#gd)"/><line class="avg" x1="96" x2="824" y1="92.1" y2="92.1"/><path class="ln" d="M96,80.9H152.6V139.9H168.8V80.9H330.6V104.5H403.4V222.5H419.6V104.5H581.3V21.9H662.2V198.9H678.4V45.5H775.5V198.9H824"/><circle class="dmin" cx="411.5" cy="222.5" r="5"/><circle class="dnow" cx="824" cy="198.9" r="5.5"/><text class="xt" x="96" y="282" text-anchor="start">02/09</text><text class="xt" x="330.6" y="282" text-anchor="middle">01/10</text><text class="xt" x="581.3" y="282" text-anchor="middle">01/11</text><text class="xt" x="824" y="282" text-anchor="end">30/11</text><g class="hv"><rect class="hit" x="96" y="16" width="56.6" height="236"/><g class="tip"><line class="cx" x1="124.3" x2="124.3" y1="72" y2="252"/><circle class="cd" cx="124.3" cy="80.9" r="5"/><rect class="tb" x="96" y="16" width="144" height="50" rx="8"/><text class="t1" x="108" y="36">02/09–08/09</text><text class="t2" x="108" y="57">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="152.6" y="16" width="16.2" height="236"/><g class="tip"><line class="cx" x1="160.7" x2="160.7" y1="72" y2="252"/><circle class="cd" cx="160.7" cy="139.9" r="5"/><rect class="tb" x="96" y="16" width="144" height="50" rx="8"/><text class="t1" x="108" y="36">09/09–10/09</text><text class="t2" x="108" y="57">1.390.000đ</text></g></g><g class="hv"><rect class="hit" x="168.8" y="16" width="161.8" height="236"/><g class="tip"><line class="cx" x1="249.7" x2="249.7" y1="72" y2="252"/><circle class="cd" cx="249.7" cy="80.9" r="5"/><rect class="tb" x="177.7" y="16" width="144" height="50" rx="8"/><text class="t1" x="189.7" y="36">11/09–30/09</text><text class="t2" x="189.7" y="57">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="330.6" y="16" width="72.8" height="236"/><g class="tip"><line class="cx" x1="367" x2="367" y1="72" y2="252"/><circle class="cd" cx="367" cy="104.5" r="5"/><rect class="tb" x="295" y="16" width="144" height="50" rx="8"/><text class="t1" x="307" y="36">01/10–09/10</text><text class="t2" x="307" y="57">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="403.4" y="16" width="16.2" height="236"/><g class="tip"><line class="cx" x1="411.5" x2="411.5" y1="72" y2="252"/><circle class="cd" cx="411.5" cy="222.5" r="5"/><rect class="tb" x="339.5" y="16" width="144" height="50" rx="8"/><text class="t1" x="351.5" y="36">10/10–11/10</text><text class="t2" x="351.5" y="57">1.250.000đ</text></g></g><g class="hv"><rect class="hit" x="419.6" y="16" width="161.7" height="236"/><g class="tip"><line class="cx" x1="500.4" x2="500.4" y1="72" y2="252"/><circle class="cd" cx="500.4" cy="104.5" r="5"/><rect class="tb" x="428.4" y="16" width="144" height="50" rx="8"/><text class="t1" x="440.4" y="36">12/10–31/10</text><text class="t2" x="440.4" y="57">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="581.3" y="16" width="80.9" height="236"/><g class="tip"><line class="cx" x1="621.8" x2="621.8" y1="72" y2="252"/><circle class="cd" cx="621.8" cy="21.9" r="5"/><rect class="tb" x="549.8" y="16" width="144" height="50" rx="8"/><text class="t1" x="561.8" y="36">01/11–10/11</text><text class="t2" x="561.8" y="57">1.590.000đ</text></g></g><g class="hv"><rect class="hit" x="662.2" y="16" width="16.2" height="236"/><g class="tip"><line class="cx" x1="670.3" x2="670.3" y1="72" y2="252"/><circle class="cd" cx="670.3" cy="198.9" r="5"/><rect class="tb" x="598.3" y="16" width="144" height="50" rx="8"/><text class="t1" x="610.3" y="36">11/11–12/11</text><text class="t2" x="610.3" y="57">1.290.000đ</text></g></g><g class="hv"><rect class="hit" x="678.4" y="16" width="97.1" height="236"/><g class="tip"><line class="cx" x1="726.9" x2="726.9" y1="72" y2="252"/><circle class="cd" cx="726.9" cy="45.5" r="5"/><rect class="tb" x="654.9" y="16" width="144" height="50" rx="8"/><text class="t1" x="666.9" y="36">13/11–24/11</text><text class="t2" x="666.9" y="57">1.550.000đ</text></g></g><g class="hv"><rect class="hit" x="775.5" y="16" width="48.5" height="236"/><g class="tip"><line class="cx" x1="799.7" x2="799.7" y1="72" y2="252"/><circle class="cd" cx="799.7" cy="198.9" r="5"/><rect class="tb" x="680" y="16" width="144" height="50" rx="8"/><text class="t1" x="692" y="36">25/11–30/11</text><text class="t2" x="692" y="57">1.290.000đ</text></g></g></svg></div>
+    <div class="hside"><dl class="hstats num">
+  <div><dt><i class="sw now"></i>Hiện tại</dt><dd>1.290.000đ</dd></div>
+  <div><dt><i class="sw min"></i>Thấp</dt><dd>1.250.000đ</dd></div>
+  <div><dt><i class="sw"></i>Cao</dt><dd>1.590.000đ</dd></div>
+  <div><dt><i class="sw avg"></i>Trung bình</dt><dd>1.471.000đ</dd></div>
+</dl><p class="since"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Theo dõi từ 02/09</p></div>
+  </div>
+</div></div></div><figcaption>Màn Hoàn tiền · /hoan-tien/shopee/…</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="stl"><span class="n">2</span>Máy tính · 1280px</h2>
+    <p class="cap">Một thẻ chính: phép tính + nút mua. Bên dưới: Nơi khác, Lịch sử giá (rê chuột lên biểu đồ để xem giá từng đoạn).</p>
+    <div class="frame th-default" style=""><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url"><svg class="i ulk" aria-hidden="true"><use href="#i-lock"/></svg>mualavui.vn/hoan-tien/shopee/noi-chien-khong-dau-5-5l-k9x2mQa</div></div>
+<header class="dh glass">
+  <div class="dh-row"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><b>Muala</b><em>vui</em></span>
+    <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div><div style="flex:1"></div>
+    <div class="dseg"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Mua sắm</span><span><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Bán hàng</span></div>
+    <a class="invite" href="#"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Mời bạn bè</a>
+    <a class="pill num" href="#"><small>Khả dụng</small><strong>215.000đ</strong></a><span class="dava">V</span>
+  </div>
+  <nav class="dnav"><a class="on" href="#"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a href="#"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a><span class="sp"></span><a href="#"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Tất cả tính năng</a></nav>
+</header><div class="rb-band">
+  <a class="dback" href="#"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Trang chủ</a>
+  <div class="dlnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="lk" href="#">Dán link khác</a></div>
+</div>
+<div class="rb-body">
+  <article class="card hero" aria-label="Hoàn tiền cho sản phẩm">
+    <div class="ph " style="width:264px;height:264px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=528&h=528&fit=crop')"></i></div>
+    <div class="hcol">
+      <div><h1 class="pn">Nồi chiên không dầu 5,5L</h1><div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span><span class="tm"><svg class="i st" aria-hidden="true"><use href="#i-star"/></svg>4,8</span><span class="shop">Gia Dụng An Phát</span></div></div>
+      <div class="eqh num">
+  <span class="l c1">Giá bán<span class="offc">−19%</span></span>
+  <span class="l c3">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></span>
+  <span class="l c5">Giá sau hoàn</span>
+  <span class="v c1">1.290.000đ</span><span class="op c2">−</span><span class="v cb c3">18.000đ</span><span class="op c4">=</span><span class="v net c5">1.272.000đ</span>
+</div>
+      <div class="hbuy"><button class="btn lg">Mua trên Shopee</button><p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Điều kiện Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></p></div>
+    </div>
+  </article>
+
+  <div class="shd"><h2>Nơi khác</h2></div>
+  <div class="card orows">
+    <a class="orow" href="#"><span class="chip lg mk-lazada">Lazada</span><span class="ov num"><b>1.245.000đ</b><span>sau hoàn</span></span><span><span class="tagm num">Thấp hơn 27.000đ</span></span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:30</span><span class="end"><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></span></a>
+    <div class="orow"><span class="chip lg mk-tiktok">TikTok Shop</span><span class="ov mute">Chưa lấy được giá</span><span></span><span></span><span class="end"><a class="retry" href="#"><svg class="i" aria-hidden="true"><use href="#i-retry"/></svg>Thử lại</a></span></div>
+  </div>
+
+  <div class="shd"><h2>Lịch sử giá</h2><div class="seg2"><span>30 ngày</span><span class="on">90 ngày</span></div><span class="sp"></span><a class="btn ghost" href="#"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Cảnh báo giá</a></div>
+  <div class="card hist">
+    <div class="hplot"><svg class="hchart num" width="840" height="288" viewBox="0 0 840 288" role="img" aria-label="Lịch sử giá 90 ngày: hiện tại 1.290.000đ, thấp 1.250.000đ, cao 1.590.000đ, trung bình 1.471.000đ">
+<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E6E65" stop-opacity=".14"/><stop offset="1" stop-color="#0E6E65" stop-opacity="0"/></linearGradient></defs>
+<line class="gl" x1="96" x2="824" y1="252" y2="252"/><text class="yt" x="84" y="256.5" text-anchor="end">1.200.000đ</text><line class="gl" x1="96" x2="824" y1="193" y2="193"/><text class="yt" x="84" y="197.5" text-anchor="end">1.300.000đ</text><line class="gl" x1="96" x2="824" y1="134" y2="134"/><text class="yt" x="84" y="138.5" text-anchor="end">1.400.000đ</text><line class="gl" x1="96" x2="824" y1="75" y2="75"/><text class="yt" x="84" y="79.5" text-anchor="end">1.500.000đ</text><line class="gl" x1="96" x2="824" y1="16" y2="16"/><text class="yt" x="84" y="20.5" text-anchor="end">1.600.000đ</text><path d="M96,80.9H152.6V139.9H168.8V80.9H330.6V104.5H403.4V222.5H419.6V104.5H581.3V21.9H662.2V198.9H678.4V45.5H775.5V198.9H824V252H96Z" fill="url(#gd)"/><line class="avg" x1="96" x2="824" y1="92.1" y2="92.1"/><path class="ln" d="M96,80.9H152.6V139.9H168.8V80.9H330.6V104.5H403.4V222.5H419.6V104.5H581.3V21.9H662.2V198.9H678.4V45.5H775.5V198.9H824"/><circle class="dmin" cx="411.5" cy="222.5" r="5"/><circle class="dnow" cx="824" cy="198.9" r="5.5"/><text class="xt" x="96" y="282" text-anchor="start">02/09</text><text class="xt" x="330.6" y="282" text-anchor="middle">01/10</text><text class="xt" x="581.3" y="282" text-anchor="middle">01/11</text><text class="xt" x="824" y="282" text-anchor="end">30/11</text><g class="hv"><rect class="hit" x="96" y="16" width="56.6" height="236"/><g class="tip"><line class="cx" x1="124.3" x2="124.3" y1="72" y2="252"/><circle class="cd" cx="124.3" cy="80.9" r="5"/><rect class="tb" x="96" y="16" width="144" height="50" rx="8"/><text class="t1" x="108" y="36">02/09–08/09</text><text class="t2" x="108" y="57">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="152.6" y="16" width="16.2" height="236"/><g class="tip"><line class="cx" x1="160.7" x2="160.7" y1="72" y2="252"/><circle class="cd" cx="160.7" cy="139.9" r="5"/><rect class="tb" x="96" y="16" width="144" height="50" rx="8"/><text class="t1" x="108" y="36">09/09–10/09</text><text class="t2" x="108" y="57">1.390.000đ</text></g></g><g class="hv"><rect class="hit" x="168.8" y="16" width="161.8" height="236"/><g class="tip"><line class="cx" x1="249.7" x2="249.7" y1="72" y2="252"/><circle class="cd" cx="249.7" cy="80.9" r="5"/><rect class="tb" x="177.7" y="16" width="144" height="50" rx="8"/><text class="t1" x="189.7" y="36">11/09–30/09</text><text class="t2" x="189.7" y="57">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="330.6" y="16" width="72.8" height="236"/><g class="tip"><line class="cx" x1="367" x2="367" y1="72" y2="252"/><circle class="cd" cx="367" cy="104.5" r="5"/><rect class="tb" x="295" y="16" width="144" height="50" rx="8"/><text class="t1" x="307" y="36">01/10–09/10</text><text class="t2" x="307" y="57">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="403.4" y="16" width="16.2" height="236"/><g class="tip"><line class="cx" x1="411.5" x2="411.5" y1="72" y2="252"/><circle class="cd" cx="411.5" cy="222.5" r="5"/><rect class="tb" x="339.5" y="16" width="144" height="50" rx="8"/><text class="t1" x="351.5" y="36">10/10–11/10</text><text class="t2" x="351.5" y="57">1.250.000đ</text></g></g><g class="hv"><rect class="hit" x="419.6" y="16" width="161.7" height="236"/><g class="tip"><line class="cx" x1="500.4" x2="500.4" y1="72" y2="252"/><circle class="cd" cx="500.4" cy="104.5" r="5"/><rect class="tb" x="428.4" y="16" width="144" height="50" rx="8"/><text class="t1" x="440.4" y="36">12/10–31/10</text><text class="t2" x="440.4" y="57">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="581.3" y="16" width="80.9" height="236"/><g class="tip"><line class="cx" x1="621.8" x2="621.8" y1="72" y2="252"/><circle class="cd" cx="621.8" cy="21.9" r="5"/><rect class="tb" x="549.8" y="16" width="144" height="50" rx="8"/><text class="t1" x="561.8" y="36">01/11–10/11</text><text class="t2" x="561.8" y="57">1.590.000đ</text></g></g><g class="hv"><rect class="hit" x="662.2" y="16" width="16.2" height="236"/><g class="tip"><line class="cx" x1="670.3" x2="670.3" y1="72" y2="252"/><circle class="cd" cx="670.3" cy="198.9" r="5"/><rect class="tb" x="598.3" y="16" width="144" height="50" rx="8"/><text class="t1" x="610.3" y="36">11/11–12/11</text><text class="t2" x="610.3" y="57">1.290.000đ</text></g></g><g class="hv"><rect class="hit" x="678.4" y="16" width="97.1" height="236"/><g class="tip"><line class="cx" x1="726.9" x2="726.9" y1="72" y2="252"/><circle class="cd" cx="726.9" cy="45.5" r="5"/><rect class="tb" x="654.9" y="16" width="144" height="50" rx="8"/><text class="t1" x="666.9" y="36">13/11–24/11</text><text class="t2" x="666.9" y="57">1.550.000đ</text></g></g><g class="hv"><rect class="hit" x="775.5" y="16" width="48.5" height="236"/><g class="tip"><line class="cx" x1="799.7" x2="799.7" y1="72" y2="252"/><circle class="cd" cx="799.7" cy="198.9" r="5"/><rect class="tb" x="680" y="16" width="144" height="50" rx="8"/><text class="t1" x="692" y="36">25/11–30/11</text><text class="t2" x="692" y="57">1.290.000đ</text></g></g></svg></div>
+    <div class="hside"><dl class="hstats num">
+  <div><dt><i class="sw now"></i>Hiện tại</dt><dd>1.290.000đ</dd></div>
+  <div><dt><i class="sw min"></i>Thấp</dt><dd>1.250.000đ</dd></div>
+  <div><dt><i class="sw"></i>Cao</dt><dd>1.590.000đ</dd></div>
+  <div><dt><i class="sw avg"></i>Trung bình</dt><dd>1.471.000đ</dd></div>
+</dl><p class="since"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Theo dõi từ 02/09</p></div>
+  </div>
+</div></div>
+  </section>
+
+  <section class="sec">
+    <h2 class="stl"><span class="n">3</span>Điện thoại · 390 × 844</h2>
+    <p class="cap">Màn đẩy vào: có nút quay lại, ẩn thanh tab; thanh mua dính đáy.</p>
+    <div class="phones">
+      <div class="pcol"><div class="phone"><div class="screen th-default "><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div><div class="mrow"><a class="back" href="#" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="lnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="lk" href="#">Dán link khác</a></div></div></header><div class="scroll"><div class="mc" style="margin-top:0px">
+  <div class="ph mphoto" style="width:358px;height:240px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=716&h=480&fit=crop')"></i></div>
+  <h1 class="pn m">Nồi chiên không dầu 5,5L</h1><div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span><span class="tm"><svg class="i st" aria-hidden="true"><use href="#i-star"/></svg>4,8</span></div>
+  <div class="card rcard num">
+  <div class="rr"><span class="l">Giá bán<span class="offc">−19%</span></span><span class="v">1.290.000đ</span></div>
+  <div class="rr"><span class="l">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></span><span class="v cb">−18.000đ</span></div>
+  <div class="rr tot"><span class="l">Giá sau hoàn</span><span class="v">1.272.000đ</span></div>
+  <p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Điều kiện Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></p>
+</div>
+  <h2 class="mh2">Nơi khác</h2><div class="card mrows">
+  <a class="mro" href="#"><span class="chip lg mk-lazada">Lazada</span><span class="mv num"><span class="l1"><b>1.245.000đ</b> sau hoàn</span><span class="tagm">Thấp hơn 27.000đ</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <div class="mro"><span class="chip lg mk-tiktok">TikTok Shop</span><span class="mv mute">Chưa lấy được giá</span><a class="retry" href="#">Thử lại</a></div></div>
+  <div class="mh2 row"><h2>Lịch sử giá</h2><a class="btn ghost" href="#"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Cảnh báo giá</a></div>
+<div class="card mhist">
+  <div class="seg2 full"><span>30 ngày</span><span class="on">90 ngày</span></div>
+  <svg class="hchart num" width="326" height="208" viewBox="0 0 326 208" role="img" aria-label="Lịch sử giá 90 ngày: hiện tại 1.290.000đ, thấp 1.250.000đ, cao 1.590.000đ, trung bình 1.471.000đ">
+<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E6E65" stop-opacity=".14"/><stop offset="1" stop-color="#0E6E65" stop-opacity="0"/></linearGradient></defs>
+<line class="gl" x1="84" x2="318" y1="178" y2="178"/><text class="yt" x="72" y="182.5" text-anchor="end">1.200.000đ</text><line class="gl" x1="84" x2="318" y1="93" y2="93"/><text class="yt" x="72" y="97.5" text-anchor="end">1.400.000đ</text><line class="gl" x1="84" x2="318" y1="8" y2="8"/><text class="yt" x="72" y="12.5" text-anchor="end">1.600.000đ</text><path d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318V178H84Z" fill="url(#gm)"/><line class="avg" x1="84" x2="318" y1="62.8" y2="62.8"/><path class="ln" d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318"/><circle class="dmin" cx="185.4" cy="156.8" r="5"/><circle class="dnow" cx="318" cy="139.8" r="5.5"/><text class="xt" x="84" y="202" text-anchor="start">02/09</text><text class="xt" x="159.4" y="202" text-anchor="middle">01/10</text><text class="xt" x="240" y="202" text-anchor="middle">01/11</text><text class="xt" x="318" y="202" text-anchor="end">30/11</text><g class="hv"><rect class="hit" x="84" y="8" width="18.2" height="170"/><g class="tip"><line class="cx" x1="93.1" x2="93.1" y1="64" y2="178"/><circle class="cd" cx="93.1" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">02/09–08/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="102.2" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="104.8" x2="104.8" y1="64" y2="178"/><circle class="cd" cx="104.8" cy="97.3" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">09/09–10/09</text><text class="t2" x="96" y="49">1.390.000đ</text></g></g><g class="hv"><rect class="hit" x="107.4" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="133.4" x2="133.4" y1="64" y2="178"/><circle class="cd" cx="133.4" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">11/09–30/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="159.4" y="8" width="23.4" height="170"/><g class="tip"><line class="cx" x1="171.1" x2="171.1" y1="64" y2="178"/><circle class="cd" cx="171.1" cy="71.8" r="5"/><rect class="tb" x="105.1" y="8" width="132" height="50" rx="8"/><text class="t1" x="117.1" y="28">01/10–09/10</text><text class="t2" x="117.1" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="182.8" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="185.4" x2="185.4" y1="64" y2="178"/><circle class="cd" cx="185.4" cy="156.8" r="5"/><rect class="tb" x="119.4" y="8" width="132" height="50" rx="8"/><text class="t1" x="131.4" y="28">10/10–11/10</text><text class="t2" x="131.4" y="49">1.250.000đ</text></g></g><g class="hv"><rect class="hit" x="188" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="214" x2="214" y1="64" y2="178"/><circle class="cd" cx="214" cy="71.8" r="5"/><rect class="tb" x="148" y="8" width="132" height="50" rx="8"/><text class="t1" x="160" y="28">12/10–31/10</text><text class="t2" x="160" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="240" y="8" width="26.0" height="170"/><g class="tip"><line class="cx" x1="253" x2="253" y1="64" y2="178"/><circle class="cd" cx="253" cy="12.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">01/11–10/11</text><text class="t2" x="198" y="49">1.590.000đ</text></g></g><g class="hv"><rect class="hit" x="266" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="268.6" x2="268.6" y1="64" y2="178"/><circle class="cd" cx="268.6" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">11/11–12/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g><g class="hv"><rect class="hit" x="271.2" y="8" width="31.2" height="170"/><g class="tip"><line class="cx" x1="286.8" x2="286.8" y1="64" y2="178"/><circle class="cd" cx="286.8" cy="29.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">13/11–24/11</text><text class="t2" x="198" y="49">1.550.000đ</text></g></g><g class="hv"><rect class="hit" x="302.4" y="8" width="15.6" height="170"/><g class="tip"><line class="cx" x1="310.2" x2="310.2" y1="64" y2="178"/><circle class="cd" cx="310.2" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">25/11–30/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g></svg>
+  <dl class="mstats num">
+  <div><dt><i class="sw now"></i>Hiện tại</dt><dd>1.290.000đ</dd></div>
+  <div><dt><i class="sw min"></i>Thấp</dt><dd>1.250.000đ</dd></div>
+  <div><dt><i class="sw"></i>Cao</dt><dd>1.590.000đ</dd></div>
+  <div><dt><i class="sw avg"></i>Trung bình</dt><dd>1.471.000đ</dd></div>
+</dl>
+  <p class="since"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Theo dõi từ 02/09</p>
+</div></div></div><div class="buy glass"><div class="bp num"><small>Giá sau hoàn</small><b>1.272.000đ</b></div><button class="btn lg">Mua trên Shopee</button></div><div class="homebar"></div></div></div><p class="pcap"><b>Mở màn</b> cuộn được</p></div>
+      <div class="pcol"><div class="phone"><div class="screen th-default "><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div><div class="mrow"><a class="back" href="#" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="lnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="lk" href="#">Dán link khác</a></div></div></header><div class="scroll"><div class="mc" style="margin-top:-610px">
+  <div class="ph mphoto" style="width:358px;height:240px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=716&h=480&fit=crop')"></i></div>
+  <h1 class="pn m">Nồi chiên không dầu 5,5L</h1><div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span><span class="tm"><svg class="i st" aria-hidden="true"><use href="#i-star"/></svg>4,8</span></div>
+  <div class="card rcard num">
+  <div class="rr"><span class="l">Giá bán<span class="offc">−19%</span></span><span class="v">1.290.000đ</span></div>
+  <div class="rr"><span class="l">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></span><span class="v cb">−18.000đ</span></div>
+  <div class="rr tot"><span class="l">Giá sau hoàn</span><span class="v">1.272.000đ</span></div>
+  <p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Điều kiện Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></p>
+</div>
+  <h2 class="mh2">Nơi khác</h2><div class="card mrows">
+  <a class="mro" href="#"><span class="chip lg mk-lazada">Lazada</span><span class="mv num"><span class="l1"><b>1.245.000đ</b> sau hoàn</span><span class="tagm">Thấp hơn 27.000đ</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <div class="mro"><span class="chip lg mk-tiktok">TikTok Shop</span><span class="mv mute">Chưa lấy được giá</span><a class="retry" href="#">Thử lại</a></div></div>
+  <div class="mh2 row"><h2>Lịch sử giá</h2><a class="btn ghost" href="#"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Cảnh báo giá</a></div>
+<div class="card mhist">
+  <div class="seg2 full"><span>30 ngày</span><span class="on">90 ngày</span></div>
+  <svg class="hchart num" width="326" height="208" viewBox="0 0 326 208" role="img" aria-label="Lịch sử giá 90 ngày: hiện tại 1.290.000đ, thấp 1.250.000đ, cao 1.590.000đ, trung bình 1.471.000đ">
+<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E6E65" stop-opacity=".14"/><stop offset="1" stop-color="#0E6E65" stop-opacity="0"/></linearGradient></defs>
+<line class="gl" x1="84" x2="318" y1="178" y2="178"/><text class="yt" x="72" y="182.5" text-anchor="end">1.200.000đ</text><line class="gl" x1="84" x2="318" y1="93" y2="93"/><text class="yt" x="72" y="97.5" text-anchor="end">1.400.000đ</text><line class="gl" x1="84" x2="318" y1="8" y2="8"/><text class="yt" x="72" y="12.5" text-anchor="end">1.600.000đ</text><path d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318V178H84Z" fill="url(#gm)"/><line class="avg" x1="84" x2="318" y1="62.8" y2="62.8"/><path class="ln" d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318"/><circle class="dmin" cx="185.4" cy="156.8" r="5"/><circle class="dnow" cx="318" cy="139.8" r="5.5"/><text class="xt" x="84" y="202" text-anchor="start">02/09</text><text class="xt" x="159.4" y="202" text-anchor="middle">01/10</text><text class="xt" x="240" y="202" text-anchor="middle">01/11</text><text class="xt" x="318" y="202" text-anchor="end">30/11</text><g class="hv"><rect class="hit" x="84" y="8" width="18.2" height="170"/><g class="tip"><line class="cx" x1="93.1" x2="93.1" y1="64" y2="178"/><circle class="cd" cx="93.1" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">02/09–08/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="102.2" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="104.8" x2="104.8" y1="64" y2="178"/><circle class="cd" cx="104.8" cy="97.3" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">09/09–10/09</text><text class="t2" x="96" y="49">1.390.000đ</text></g></g><g class="hv"><rect class="hit" x="107.4" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="133.4" x2="133.4" y1="64" y2="178"/><circle class="cd" cx="133.4" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">11/09–30/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="159.4" y="8" width="23.4" height="170"/><g class="tip"><line class="cx" x1="171.1" x2="171.1" y1="64" y2="178"/><circle class="cd" cx="171.1" cy="71.8" r="5"/><rect class="tb" x="105.1" y="8" width="132" height="50" rx="8"/><text class="t1" x="117.1" y="28">01/10–09/10</text><text class="t2" x="117.1" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="182.8" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="185.4" x2="185.4" y1="64" y2="178"/><circle class="cd" cx="185.4" cy="156.8" r="5"/><rect class="tb" x="119.4" y="8" width="132" height="50" rx="8"/><text class="t1" x="131.4" y="28">10/10–11/10</text><text class="t2" x="131.4" y="49">1.250.000đ</text></g></g><g class="hv"><rect class="hit" x="188" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="214" x2="214" y1="64" y2="178"/><circle class="cd" cx="214" cy="71.8" r="5"/><rect class="tb" x="148" y="8" width="132" height="50" rx="8"/><text class="t1" x="160" y="28">12/10–31/10</text><text class="t2" x="160" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="240" y="8" width="26.0" height="170"/><g class="tip"><line class="cx" x1="253" x2="253" y1="64" y2="178"/><circle class="cd" cx="253" cy="12.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">01/11–10/11</text><text class="t2" x="198" y="49">1.590.000đ</text></g></g><g class="hv"><rect class="hit" x="266" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="268.6" x2="268.6" y1="64" y2="178"/><circle class="cd" cx="268.6" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">11/11–12/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g><g class="hv"><rect class="hit" x="271.2" y="8" width="31.2" height="170"/><g class="tip"><line class="cx" x1="286.8" x2="286.8" y1="64" y2="178"/><circle class="cd" cx="286.8" cy="29.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">13/11–24/11</text><text class="t2" x="198" y="49">1.550.000đ</text></g></g><g class="hv"><rect class="hit" x="302.4" y="8" width="15.6" height="170"/><g class="tip"><line class="cx" x1="310.2" x2="310.2" y1="64" y2="178"/><circle class="cd" cx="310.2" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">25/11–30/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g></svg>
+  <dl class="mstats num">
+  <div><dt><i class="sw now"></i>Hiện tại</dt><dd>1.290.000đ</dd></div>
+  <div><dt><i class="sw min"></i>Thấp</dt><dd>1.250.000đ</dd></div>
+  <div><dt><i class="sw"></i>Cao</dt><dd>1.590.000đ</dd></div>
+  <div><dt><i class="sw avg"></i>Trung bình</dt><dd>1.471.000đ</dd></div>
+</dl>
+  <p class="since"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Theo dõi từ 02/09</p>
+</div></div></div><div class="buy glass"><div class="bp num"><small>Giá sau hoàn</small><b>1.272.000đ</b></div><button class="btn lg">Mua trên Shopee</button></div><div class="homebar"></div></div></div><p class="pcap"><b>Cuộn xuống</b> Nơi khác, Lịch sử giá</p></div>
+      <div class="pcol"><div class="phone"><div class="screen th-default "><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div><div class="mrow"><a class="back" href="#" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="lnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="lk" href="#">Dán link khác</a></div></div></header><div class="scroll"><div class="mc" style="margin-top:0px">
+  <div class="ph mphoto" style="width:358px;height:240px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=716&h=480&fit=crop')"></i></div>
+  <h1 class="pn m">Nồi chiên không dầu 5,5L</h1><div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span><span class="tm"><svg class="i st" aria-hidden="true"><use href="#i-star"/></svg>4,8</span></div>
+  <div class="card rcard num">
+  <div class="rr"><span class="l">Giá bán<span class="offc">−19%</span></span><span class="v">1.290.000đ</span></div>
+  <div class="rr"><span class="l">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></span><span class="v cb">−18.000đ</span></div>
+  <div class="rr tot"><span class="l">Giá sau hoàn</span><span class="v">1.272.000đ</span></div>
+  <p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Điều kiện Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></p>
+</div>
+  <h2 class="mh2">Nơi khác</h2><div class="card mrows">
+  <a class="mro" href="#"><span class="chip lg mk-lazada">Lazada</span><span class="mv num"><span class="l1"><b>1.245.000đ</b> sau hoàn</span><span class="tagm">Thấp hơn 27.000đ</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <div class="mro"><span class="chip lg mk-tiktok">TikTok Shop</span><span class="mv mute">Chưa lấy được giá</span><a class="retry" href="#">Thử lại</a></div></div>
+  <div class="mh2 row"><h2>Lịch sử giá</h2><a class="btn ghost" href="#"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Cảnh báo giá</a></div>
+<div class="card mhist">
+  <div class="seg2 full"><span>30 ngày</span><span class="on">90 ngày</span></div>
+  <svg class="hchart num" width="326" height="208" viewBox="0 0 326 208" role="img" aria-label="Lịch sử giá 90 ngày: hiện tại 1.290.000đ, thấp 1.250.000đ, cao 1.590.000đ, trung bình 1.471.000đ">
+<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E6E65" stop-opacity=".14"/><stop offset="1" stop-color="#0E6E65" stop-opacity="0"/></linearGradient></defs>
+<line class="gl" x1="84" x2="318" y1="178" y2="178"/><text class="yt" x="72" y="182.5" text-anchor="end">1.200.000đ</text><line class="gl" x1="84" x2="318" y1="93" y2="93"/><text class="yt" x="72" y="97.5" text-anchor="end">1.400.000đ</text><line class="gl" x1="84" x2="318" y1="8" y2="8"/><text class="yt" x="72" y="12.5" text-anchor="end">1.600.000đ</text><path d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318V178H84Z" fill="url(#gm)"/><line class="avg" x1="84" x2="318" y1="62.8" y2="62.8"/><path class="ln" d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318"/><circle class="dmin" cx="185.4" cy="156.8" r="5"/><circle class="dnow" cx="318" cy="139.8" r="5.5"/><text class="xt" x="84" y="202" text-anchor="start">02/09</text><text class="xt" x="159.4" y="202" text-anchor="middle">01/10</text><text class="xt" x="240" y="202" text-anchor="middle">01/11</text><text class="xt" x="318" y="202" text-anchor="end">30/11</text><g class="hv"><rect class="hit" x="84" y="8" width="18.2" height="170"/><g class="tip"><line class="cx" x1="93.1" x2="93.1" y1="64" y2="178"/><circle class="cd" cx="93.1" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">02/09–08/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="102.2" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="104.8" x2="104.8" y1="64" y2="178"/><circle class="cd" cx="104.8" cy="97.3" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">09/09–10/09</text><text class="t2" x="96" y="49">1.390.000đ</text></g></g><g class="hv"><rect class="hit" x="107.4" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="133.4" x2="133.4" y1="64" y2="178"/><circle class="cd" cx="133.4" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">11/09–30/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="159.4" y="8" width="23.4" height="170"/><g class="tip"><line class="cx" x1="171.1" x2="171.1" y1="64" y2="178"/><circle class="cd" cx="171.1" cy="71.8" r="5"/><rect class="tb" x="105.1" y="8" width="132" height="50" rx="8"/><text class="t1" x="117.1" y="28">01/10–09/10</text><text class="t2" x="117.1" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="182.8" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="185.4" x2="185.4" y1="64" y2="178"/><circle class="cd" cx="185.4" cy="156.8" r="5"/><rect class="tb" x="119.4" y="8" width="132" height="50" rx="8"/><text class="t1" x="131.4" y="28">10/10–11/10</text><text class="t2" x="131.4" y="49">1.250.000đ</text></g></g><g class="hv"><rect class="hit" x="188" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="214" x2="214" y1="64" y2="178"/><circle class="cd" cx="214" cy="71.8" r="5"/><rect class="tb" x="148" y="8" width="132" height="50" rx="8"/><text class="t1" x="160" y="28">12/10–31/10</text><text class="t2" x="160" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="240" y="8" width="26.0" height="170"/><g class="tip"><line class="cx" x1="253" x2="253" y1="64" y2="178"/><circle class="cd" cx="253" cy="12.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">01/11–10/11</text><text class="t2" x="198" y="49">1.590.000đ</text></g></g><g class="hv"><rect class="hit" x="266" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="268.6" x2="268.6" y1="64" y2="178"/><circle class="cd" cx="268.6" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">11/11–12/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g><g class="hv"><rect class="hit" x="271.2" y="8" width="31.2" height="170"/><g class="tip"><line class="cx" x1="286.8" x2="286.8" y1="64" y2="178"/><circle class="cd" cx="286.8" cy="29.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">13/11–24/11</text><text class="t2" x="198" y="49">1.550.000đ</text></g></g><g class="hv"><rect class="hit" x="302.4" y="8" width="15.6" height="170"/><g class="tip"><line class="cx" x1="310.2" x2="310.2" y1="64" y2="178"/><circle class="cd" cx="310.2" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">25/11–30/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g></svg>
+  <dl class="mstats num">
+  <div><dt><i class="sw now"></i>Hiện tại</dt><dd>1.290.000đ</dd></div>
+  <div><dt><i class="sw min"></i>Thấp</dt><dd>1.250.000đ</dd></div>
+  <div><dt><i class="sw"></i>Cao</dt><dd>1.590.000đ</dd></div>
+  <div><dt><i class="sw avg"></i>Trung bình</dt><dd>1.471.000đ</dd></div>
+</dl>
+  <p class="since"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Theo dõi từ 02/09</p>
+</div></div></div><div class="buy glass"><div class="bp num"><small>Giá sau hoàn</small><b>1.272.000đ</b></div><button class="btn lg">Mua trên Shopee</button></div><div class="homebar"></div><div class="scrim"></div><div class="sheet" role="dialog" aria-label="Trước khi mua"><div class="grab"></div>
+  <h2><svg class="i" style="color:#7A4F00" aria-hidden="true"><use href="#i-alert"/></svg>Trước khi mua</h2>
+  <ul><li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span>Đặt bằng tài khoản của bạn</li><li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span>Thanh toán trên máy này</li><li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>Không mở link khác trước khi đặt</li></ul>
+  <button class="btn lg block">Đi tới Shopee</button></div></div></div><p class="pcap"><b>Bấm Mua</b> → Trước khi mua</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="stl"><span class="n">4</span>Trạng thái</h2>
+    <p class="cap">Đang tải ≤ 3 giây · Khách · Nhà bán chưa có hoàn tiền · Chưa lấy được giá.</p>
+    <div class="phones z">
+      <div class="pcol"><div class="phone"><div class="screen th-default "><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div><div class="mrow"><a class="back" href="#" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="lnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="lk" href="#">Dán link khác</a></div></div></header><div class="scroll"><div class="mc" style="margin-top:0px"><div class="sk" style="width:358px;height:240px;border-radius:16px"></div>
+  <p class="loadrow"><svg class="i spin" aria-hidden="true"><use href="#i-spin"/></svg>Đang lấy giá…</p>
+  <span class="sk" style="width:78%;height:22px"></span><span class="sk" style="width:46%;height:24px;margin-top:12px"></span>
+  <div class="card rcard"><div class="rr"><span class="sk" style="width:34%;height:18px"></span><span class="sk" style="width:30%;height:18px"></span></div><div class="rr"><span class="sk" style="width:46%;height:18px"></span><span class="sk" style="width:24%;height:18px"></span></div><div class="rr tot"><span class="sk" style="width:38%;height:18px"></span><span class="sk" style="width:40%;height:30px"></span></div></div></div></div><div class="buy glass"><div class="bp"><span class="sk" style="width:84px;height:14px"></span><span class="sk" style="width:120px;height:24px;margin-top:8px"></span></div><button class="btn lg off" disabled>Mua trên Shopee</button></div><div class="homebar"></div></div></div><p class="pcap"><b>a · Đang tải</b></p></div>
+      <div class="pcol"><div class="phone"><div class="screen th-default tall-foot"><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div><div class="mrow"><a class="back" href="#" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="lnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="lk" href="#">Dán link khác</a></div></div></header><div class="scroll"><div class="mc" style="margin-top:0px">
+  <div class="ph mphoto" style="width:358px;height:240px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=716&h=480&fit=crop')"></i></div>
+  <h1 class="pn m">Nồi chiên không dầu 5,5L</h1><div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span><span class="tm"><svg class="i st" aria-hidden="true"><use href="#i-star"/></svg>4,8</span></div>
+  <div class="card rcard num">
+  <div class="rr"><span class="l">Giá bán<span class="offc">−19%</span></span><span class="v">1.290.000đ</span></div>
+  <div class="rr"><span class="l">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></span><span class="v cb">−18.000đ</span></div>
+  <div class="rr tot"><span class="l">Giá sau hoàn</span><span class="v">1.272.000đ</span></div>
+  <p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Điều kiện Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></p>
+</div>
+  <h2 class="mh2">Nơi khác</h2><div class="card mrows">
+  <a class="mro" href="#"><span class="chip lg mk-lazada">Lazada</span><span class="mv num"><span class="l1"><b>1.245.000đ</b> sau hoàn</span><span class="tagm">Thấp hơn 27.000đ</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <div class="mro"><span class="chip lg mk-tiktok">TikTok Shop</span><span class="mv mute">Chưa lấy được giá</span><a class="retry" href="#">Thử lại</a></div></div>
+  <div class="mh2 row"><h2>Lịch sử giá</h2><a class="btn ghost" href="#"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Cảnh báo giá</a></div>
+<div class="card mhist">
+  <div class="seg2 full"><span>30 ngày</span><span class="on">90 ngày</span></div>
+  <svg class="hchart num" width="326" height="208" viewBox="0 0 326 208" role="img" aria-label="Lịch sử giá 90 ngày: hiện tại 1.290.000đ, thấp 1.250.000đ, cao 1.590.000đ, trung bình 1.471.000đ">
+<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E6E65" stop-opacity=".14"/><stop offset="1" stop-color="#0E6E65" stop-opacity="0"/></linearGradient></defs>
+<line class="gl" x1="84" x2="318" y1="178" y2="178"/><text class="yt" x="72" y="182.5" text-anchor="end">1.200.000đ</text><line class="gl" x1="84" x2="318" y1="93" y2="93"/><text class="yt" x="72" y="97.5" text-anchor="end">1.400.000đ</text><line class="gl" x1="84" x2="318" y1="8" y2="8"/><text class="yt" x="72" y="12.5" text-anchor="end">1.600.000đ</text><path d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318V178H84Z" fill="url(#gm)"/><line class="avg" x1="84" x2="318" y1="62.8" y2="62.8"/><path class="ln" d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318"/><circle class="dmin" cx="185.4" cy="156.8" r="5"/><circle class="dnow" cx="318" cy="139.8" r="5.5"/><text class="xt" x="84" y="202" text-anchor="start">02/09</text><text class="xt" x="159.4" y="202" text-anchor="middle">01/10</text><text class="xt" x="240" y="202" text-anchor="middle">01/11</text><text class="xt" x="318" y="202" text-anchor="end">30/11</text><g class="hv"><rect class="hit" x="84" y="8" width="18.2" height="170"/><g class="tip"><line class="cx" x1="93.1" x2="93.1" y1="64" y2="178"/><circle class="cd" cx="93.1" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">02/09–08/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="102.2" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="104.8" x2="104.8" y1="64" y2="178"/><circle class="cd" cx="104.8" cy="97.3" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">09/09–10/09</text><text class="t2" x="96" y="49">1.390.000đ</text></g></g><g class="hv"><rect class="hit" x="107.4" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="133.4" x2="133.4" y1="64" y2="178"/><circle class="cd" cx="133.4" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">11/09–30/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="159.4" y="8" width="23.4" height="170"/><g class="tip"><line class="cx" x1="171.1" x2="171.1" y1="64" y2="178"/><circle class="cd" cx="171.1" cy="71.8" r="5"/><rect class="tb" x="105.1" y="8" width="132" height="50" rx="8"/><text class="t1" x="117.1" y="28">01/10–09/10</text><text class="t2" x="117.1" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="182.8" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="185.4" x2="185.4" y1="64" y2="178"/><circle class="cd" cx="185.4" cy="156.8" r="5"/><rect class="tb" x="119.4" y="8" width="132" height="50" rx="8"/><text class="t1" x="131.4" y="28">10/10–11/10</text><text class="t2" x="131.4" y="49">1.250.000đ</text></g></g><g class="hv"><rect class="hit" x="188" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="214" x2="214" y1="64" y2="178"/><circle class="cd" cx="214" cy="71.8" r="5"/><rect class="tb" x="148" y="8" width="132" height="50" rx="8"/><text class="t1" x="160" y="28">12/10–31/10</text><text class="t2" x="160" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="240" y="8" width="26.0" height="170"/><g class="tip"><line class="cx" x1="253" x2="253" y1="64" y2="178"/><circle class="cd" cx="253" cy="12.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">01/11–10/11</text><text class="t2" x="198" y="49">1.590.000đ</text></g></g><g class="hv"><rect class="hit" x="266" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="268.6" x2="268.6" y1="64" y2="178"/><circle class="cd" cx="268.6" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">11/11–12/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g><g class="hv"><rect class="hit" x="271.2" y="8" width="31.2" height="170"/><g class="tip"><line class="cx" x1="286.8" x2="286.8" y1="64" y2="178"/><circle class="cd" cx="286.8" cy="29.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">13/11–24/11</text><text class="t2" x="198" y="49">1.550.000đ</text></g></g><g class="hv"><rect class="hit" x="302.4" y="8" width="15.6" height="170"/><g class="tip"><line class="cx" x1="310.2" x2="310.2" y1="64" y2="178"/><circle class="cd" cx="310.2" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">25/11–30/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g></svg>
+  <dl class="mstats num">
+  <div><dt><i class="sw now"></i>Hiện tại</dt><dd>1.290.000đ</dd></div>
+  <div><dt><i class="sw min"></i>Thấp</dt><dd>1.250.000đ</dd></div>
+  <div><dt><i class="sw"></i>Cao</dt><dd>1.590.000đ</dd></div>
+  <div><dt><i class="sw avg"></i>Trung bình</dt><dd>1.471.000đ</dd></div>
+</dl>
+  <p class="since"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Theo dõi từ 02/09</p>
+</div></div></div><div class="buy glass col"><button class="btn lg block num">Đăng nhập để nhận 18.000đ</button><a class="quiet" href="#">Mua không nhận hoàn tiền</a></div><div class="homebar"></div></div></div><p class="pcap"><b>b · Khách</b></p></div>
+      <div class="pcol"><div class="phone"><div class="screen th-default nofoot"><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div><div class="mrow"><a class="back" href="#" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="lnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">abcshop.vn/p/noi-chien-55l</span><a class="lk" href="#">Dán link khác</a></div></div></header><div class="scroll"><div class="mc" style="margin-top:0px"><div class="empty">
+    <span class="eic"><svg class="i" aria-hidden="true"><use href="#i-store-x"/></svg></span>
+    <h2>Nhà bán này chưa có hoàn tiền</h2>
+    <div class="mkts sm">Hỗ trợ<span class="chip mk-shopee">Shopee</span><span class="chip mk-lazada">Lazada</span><span class="chip mk-tiktok">TikTok Shop</span></div>
+    <button class="btn lg block"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Dán link khác</button>
+    <a class="quiet" href="#">Mở link gốc</a>
+  </div></div></div><div class="homebar"></div></div></div><p class="pcap"><b>c · Chưa có hoàn tiền</b></p></div>
+      <div class="pcol"><div class="phone"><div class="screen th-default "><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div><div class="mrow"><a class="back" href="#" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="lnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="lk" href="#">Dán link khác</a></div></div></header><div class="scroll"><div class="mc" style="margin-top:0px"><div class="ph mphoto" style="width:358px;height:240px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=716&h=480&fit=crop')"></i></div>
+  <h1 class="pn m">Nồi chiên không dầu 5,5L</h1><div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span></div>
+  <div class="card npcard"><span class="npi"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="npt">Chưa lấy được giá</span><a class="btn ghost" href="#"><svg class="i" aria-hidden="true"><use href="#i-retry"/></svg>Thử lại</a></div>
+  <h2 class="mh2">Nơi khác</h2><div class="card mrows">
+  <a class="mro" href="#"><span class="chip lg mk-lazada">Lazada</span><span class="mv num"><span class="l1"><b>1.245.000đ</b> sau hoàn</span><span class="tagm">Thấp hơn 27.000đ</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <div class="mro"><span class="chip lg mk-tiktok">TikTok Shop</span><span class="mv mute">Chưa lấy được giá</span><a class="retry" href="#">Thử lại</a></div></div></div></div><div class="buy glass"><button class="btn lg block">Mua trên Shopee</button></div><div class="homebar"></div></div></div><p class="pcap"><b>d · Chưa lấy được giá</b></p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="stl"><span class="n">5</span>Bấm Nơi khác</h2>
+    <p class="cap">Dòng Lazada mở Màn Hoàn tiền của sản phẩm Lazada, cùng mẫu; quay lại về Shopee.</p>
+    <div class="phones z">
+      <div class="pcol"><div class="phone"><div class="screen th-default "><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div><div class="mrow"><a class="back" href="#" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="lnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="lk" href="#">Dán link khác</a></div></div></header><div class="scroll"><div class="mc" style="margin-top:-452px">
+  <div class="ph mphoto" style="width:358px;height:240px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=716&h=480&fit=crop')"></i></div>
+  <h1 class="pn m">Nồi chiên không dầu 5,5L</h1><div class="meta"><span class="chip mk-shopee">Shopee</span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span><span class="tm"><svg class="i st" aria-hidden="true"><use href="#i-star"/></svg>4,8</span></div>
+  <div class="card rcard num">
+  <div class="rr"><span class="l">Giá bán<span class="offc">−19%</span></span><span class="v">1.290.000đ</span></div>
+  <div class="rr"><span class="l">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></span><span class="v cb">−18.000đ</span></div>
+  <div class="rr tot"><span class="l">Giá sau hoàn</span><span class="v">1.272.000đ</span></div>
+  <p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Điều kiện Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></p>
+</div>
+  <h2 class="mh2">Nơi khác</h2><div class="card mrows">
+  <a class="mro pressed" href="#"><span class="chip lg mk-lazada">Lazada</span><span class="mv num"><span class="l1"><b>1.245.000đ</b> sau hoàn</span><span class="tagm">Thấp hơn 27.000đ</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <div class="mro"><span class="chip lg mk-tiktok">TikTok Shop</span><span class="mv mute">Chưa lấy được giá</span><a class="retry" href="#">Thử lại</a></div></div>
+  <div class="mh2 row"><h2>Lịch sử giá</h2><a class="btn ghost" href="#"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Cảnh báo giá</a></div>
+<div class="card mhist">
+  <div class="seg2 full"><span>30 ngày</span><span class="on">90 ngày</span></div>
+  <svg class="hchart num" width="326" height="208" viewBox="0 0 326 208" role="img" aria-label="Lịch sử giá 90 ngày: hiện tại 1.290.000đ, thấp 1.250.000đ, cao 1.590.000đ, trung bình 1.471.000đ">
+<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E6E65" stop-opacity=".14"/><stop offset="1" stop-color="#0E6E65" stop-opacity="0"/></linearGradient></defs>
+<line class="gl" x1="84" x2="318" y1="178" y2="178"/><text class="yt" x="72" y="182.5" text-anchor="end">1.200.000đ</text><line class="gl" x1="84" x2="318" y1="93" y2="93"/><text class="yt" x="72" y="97.5" text-anchor="end">1.400.000đ</text><line class="gl" x1="84" x2="318" y1="8" y2="8"/><text class="yt" x="72" y="12.5" text-anchor="end">1.600.000đ</text><path d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318V178H84Z" fill="url(#gm)"/><line class="avg" x1="84" x2="318" y1="62.8" y2="62.8"/><path class="ln" d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318"/><circle class="dmin" cx="185.4" cy="156.8" r="5"/><circle class="dnow" cx="318" cy="139.8" r="5.5"/><text class="xt" x="84" y="202" text-anchor="start">02/09</text><text class="xt" x="159.4" y="202" text-anchor="middle">01/10</text><text class="xt" x="240" y="202" text-anchor="middle">01/11</text><text class="xt" x="318" y="202" text-anchor="end">30/11</text><g class="hv"><rect class="hit" x="84" y="8" width="18.2" height="170"/><g class="tip"><line class="cx" x1="93.1" x2="93.1" y1="64" y2="178"/><circle class="cd" cx="93.1" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">02/09–08/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="102.2" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="104.8" x2="104.8" y1="64" y2="178"/><circle class="cd" cx="104.8" cy="97.3" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">09/09–10/09</text><text class="t2" x="96" y="49">1.390.000đ</text></g></g><g class="hv"><rect class="hit" x="107.4" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="133.4" x2="133.4" y1="64" y2="178"/><circle class="cd" cx="133.4" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">11/09–30/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="159.4" y="8" width="23.4" height="170"/><g class="tip"><line class="cx" x1="171.1" x2="171.1" y1="64" y2="178"/><circle class="cd" cx="171.1" cy="71.8" r="5"/><rect class="tb" x="105.1" y="8" width="132" height="50" rx="8"/><text class="t1" x="117.1" y="28">01/10–09/10</text><text class="t2" x="117.1" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="182.8" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="185.4" x2="185.4" y1="64" y2="178"/><circle class="cd" cx="185.4" cy="156.8" r="5"/><rect class="tb" x="119.4" y="8" width="132" height="50" rx="8"/><text class="t1" x="131.4" y="28">10/10–11/10</text><text class="t2" x="131.4" y="49">1.250.000đ</text></g></g><g class="hv"><rect class="hit" x="188" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="214" x2="214" y1="64" y2="178"/><circle class="cd" cx="214" cy="71.8" r="5"/><rect class="tb" x="148" y="8" width="132" height="50" rx="8"/><text class="t1" x="160" y="28">12/10–31/10</text><text class="t2" x="160" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="240" y="8" width="26.0" height="170"/><g class="tip"><line class="cx" x1="253" x2="253" y1="64" y2="178"/><circle class="cd" cx="253" cy="12.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">01/11–10/11</text><text class="t2" x="198" y="49">1.590.000đ</text></g></g><g class="hv"><rect class="hit" x="266" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="268.6" x2="268.6" y1="64" y2="178"/><circle class="cd" cx="268.6" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">11/11–12/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g><g class="hv"><rect class="hit" x="271.2" y="8" width="31.2" height="170"/><g class="tip"><line class="cx" x1="286.8" x2="286.8" y1="64" y2="178"/><circle class="cd" cx="286.8" cy="29.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">13/11–24/11</text><text class="t2" x="198" y="49">1.550.000đ</text></g></g><g class="hv"><rect class="hit" x="302.4" y="8" width="15.6" height="170"/><g class="tip"><line class="cx" x1="310.2" x2="310.2" y1="64" y2="178"/><circle class="cd" cx="310.2" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">25/11–30/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g></svg>
+  <dl class="mstats num">
+  <div><dt><i class="sw now"></i>Hiện tại</dt><dd>1.290.000đ</dd></div>
+  <div><dt><i class="sw min"></i>Thấp</dt><dd>1.250.000đ</dd></div>
+  <div><dt><i class="sw"></i>Cao</dt><dd>1.590.000đ</dd></div>
+  <div><dt><i class="sw avg"></i>Trung bình</dt><dd>1.471.000đ</dd></div>
+</dl>
+  <p class="since"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Theo dõi từ 02/09</p>
+</div></div></div><div class="buy glass"><div class="bp num"><small>Giá sau hoàn</small><b>1.272.000đ</b></div><button class="btn lg">Mua trên Shopee</button></div><div class="homebar"></div></div></div><p class="pcap"><b>Shopee</b> bấm dòng Lazada</p></div>
+      <div class="farrow v"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+      <div class="pcol"><div class="phone"><div class="screen th-default "><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div><div class="mrow"><a class="back" href="#" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="lnk"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">s.lazada.vn/s.Zk3Pq</span><a class="lk" href="#">Dán link khác</a></div></div></header><div class="scroll"><div class="mc" style="margin-top:0px">
+  <div class="ph mphoto" style="width:358px;height:240px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=716&h=480&fit=crop')"></i></div>
+  <h1 class="pn m">Nồi chiên không dầu 5,5L</h1><div class="meta"><span class="chip mk-lazada">Lazada</span><span class="tm"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:30</span></div>
+  <div class="card rcard num">
+  <div class="rr"><span class="l">Giá bán<span class="offc">−25%</span></span><span class="v">1.261.000đ</span></div>
+  <div class="rr"><span class="l">Hoàn tiền dự kiến<a class="ii" href="#" aria-label="Chi tiết Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></span><span class="v cb">−16.000đ</span></div>
+  <div class="rr tot"><span class="l">Giá sau hoàn</span><span class="v">1.245.000đ</span></div>
+  <p class="cav">Ước tính · Hủy/trả không hoàn<a class="ii" href="#" aria-label="Điều kiện Hoàn tiền dự kiến"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></p>
+</div>
+  <h2 class="mh2">Nơi khác</h2><div class="card mrows">
+  <a class="mro" href="#"><span class="chip lg mk-shopee">Shopee</span><span class="mv num"><span class="l1"><b>1.272.000đ</b> sau hoàn</span><span class="tagn">Cao hơn 27.000đ</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <div class="mro"><span class="chip lg mk-tiktok">TikTok Shop</span><span class="mv mute">Chưa lấy được giá</span><a class="retry" href="#">Thử lại</a></div></div>
+  <div class="mh2 row"><h2>Lịch sử giá</h2><a class="btn ghost" href="#"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Cảnh báo giá</a></div>
+<div class="card mhist">
+  <div class="seg2 full"><span>30 ngày</span><span class="on">90 ngày</span></div>
+  <svg class="hchart num" width="326" height="208" viewBox="0 0 326 208" role="img" aria-label="Lịch sử giá 90 ngày: hiện tại 1.290.000đ, thấp 1.250.000đ, cao 1.590.000đ, trung bình 1.471.000đ">
+<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E6E65" stop-opacity=".14"/><stop offset="1" stop-color="#0E6E65" stop-opacity="0"/></linearGradient></defs>
+<line class="gl" x1="84" x2="318" y1="178" y2="178"/><text class="yt" x="72" y="182.5" text-anchor="end">1.200.000đ</text><line class="gl" x1="84" x2="318" y1="93" y2="93"/><text class="yt" x="72" y="97.5" text-anchor="end">1.400.000đ</text><line class="gl" x1="84" x2="318" y1="8" y2="8"/><text class="yt" x="72" y="12.5" text-anchor="end">1.600.000đ</text><path d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318V178H84Z" fill="url(#gm)"/><line class="avg" x1="84" x2="318" y1="62.8" y2="62.8"/><path class="ln" d="M84,54.8H102.2V97.3H107.4V54.8H159.4V71.8H182.8V156.8H188V71.8H240V12.3H266V139.8H271.2V29.3H302.4V139.8H318"/><circle class="dmin" cx="185.4" cy="156.8" r="5"/><circle class="dnow" cx="318" cy="139.8" r="5.5"/><text class="xt" x="84" y="202" text-anchor="start">02/09</text><text class="xt" x="159.4" y="202" text-anchor="middle">01/10</text><text class="xt" x="240" y="202" text-anchor="middle">01/11</text><text class="xt" x="318" y="202" text-anchor="end">30/11</text><g class="hv"><rect class="hit" x="84" y="8" width="18.2" height="170"/><g class="tip"><line class="cx" x1="93.1" x2="93.1" y1="64" y2="178"/><circle class="cd" cx="93.1" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">02/09–08/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="102.2" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="104.8" x2="104.8" y1="64" y2="178"/><circle class="cd" cx="104.8" cy="97.3" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">09/09–10/09</text><text class="t2" x="96" y="49">1.390.000đ</text></g></g><g class="hv"><rect class="hit" x="107.4" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="133.4" x2="133.4" y1="64" y2="178"/><circle class="cd" cx="133.4" cy="54.8" r="5"/><rect class="tb" x="84" y="8" width="132" height="50" rx="8"/><text class="t1" x="96" y="28">11/09–30/09</text><text class="t2" x="96" y="49">1.490.000đ</text></g></g><g class="hv"><rect class="hit" x="159.4" y="8" width="23.4" height="170"/><g class="tip"><line class="cx" x1="171.1" x2="171.1" y1="64" y2="178"/><circle class="cd" cx="171.1" cy="71.8" r="5"/><rect class="tb" x="105.1" y="8" width="132" height="50" rx="8"/><text class="t1" x="117.1" y="28">01/10–09/10</text><text class="t2" x="117.1" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="182.8" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="185.4" x2="185.4" y1="64" y2="178"/><circle class="cd" cx="185.4" cy="156.8" r="5"/><rect class="tb" x="119.4" y="8" width="132" height="50" rx="8"/><text class="t1" x="131.4" y="28">10/10–11/10</text><text class="t2" x="131.4" y="49">1.250.000đ</text></g></g><g class="hv"><rect class="hit" x="188" y="8" width="52.0" height="170"/><g class="tip"><line class="cx" x1="214" x2="214" y1="64" y2="178"/><circle class="cd" cx="214" cy="71.8" r="5"/><rect class="tb" x="148" y="8" width="132" height="50" rx="8"/><text class="t1" x="160" y="28">12/10–31/10</text><text class="t2" x="160" y="49">1.450.000đ</text></g></g><g class="hv"><rect class="hit" x="240" y="8" width="26.0" height="170"/><g class="tip"><line class="cx" x1="253" x2="253" y1="64" y2="178"/><circle class="cd" cx="253" cy="12.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">01/11–10/11</text><text class="t2" x="198" y="49">1.590.000đ</text></g></g><g class="hv"><rect class="hit" x="266" y="8" width="5.2" height="170"/><g class="tip"><line class="cx" x1="268.6" x2="268.6" y1="64" y2="178"/><circle class="cd" cx="268.6" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">11/11–12/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g><g class="hv"><rect class="hit" x="271.2" y="8" width="31.2" height="170"/><g class="tip"><line class="cx" x1="286.8" x2="286.8" y1="64" y2="178"/><circle class="cd" cx="286.8" cy="29.3" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">13/11–24/11</text><text class="t2" x="198" y="49">1.550.000đ</text></g></g><g class="hv"><rect class="hit" x="302.4" y="8" width="15.6" height="170"/><g class="tip"><line class="cx" x1="310.2" x2="310.2" y1="64" y2="178"/><circle class="cd" cx="310.2" cy="139.8" r="5"/><rect class="tb" x="186" y="8" width="132" height="50" rx="8"/><text class="t1" x="198" y="28">25/11–30/11</text><text class="t2" x="198" y="49">1.290.000đ</text></g></g></svg>
+  <dl class="mstats num">
+  <div><dt><i class="sw now"></i>Hiện tại</dt><dd>1.290.000đ</dd></div>
+  <div><dt><i class="sw min"></i>Thấp</dt><dd>1.250.000đ</dd></div>
+  <div><dt><i class="sw"></i>Cao</dt><dd>1.590.000đ</dd></div>
+  <div><dt><i class="sw avg"></i>Trung bình</dt><dd>1.471.000đ</dd></div>
+</dl>
+  <p class="since"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Theo dõi từ 02/09</p>
+</div></div></div><div class="buy glass"><div class="bp num"><small>Giá sau hoàn</small><b>1.245.000đ</b></div><button class="btn lg">Mua trên Lazada</button></div><div class="homebar"></div></div></div><p class="pcap"><b>Lazada</b> cùng mẫu</p></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

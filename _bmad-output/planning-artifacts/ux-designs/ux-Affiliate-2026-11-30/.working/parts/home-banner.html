@@ -1,0 +1,601 @@
+<!-- @screen A05 -->
+<section class="scr" id="A05">
+  <header class="scr-h"><span class="scr-id">A05</span><h2>Cài ứng dụng</h2><span class="scr-ref">NFR-8</span><span class="scr-ref">· Điện thoại + Máy tính</span><p class="scr-note">"Thêm vào màn hình chính", lý do: nhận thông báo trên iPhone</p></header>
+<style>
+#A05 .sf{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:8px 12px 30px;border-top:1px solid var(--glass-line)}
+#A05 .sf .url{height:44px;border-radius:12px;background:var(--canvas);box-shadow:var(--sh1);display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink)}
+#A05 .sf .url svg{width:16px;height:16px;color:var(--ink2)}
+#A05 .sf .tb{display:flex;justify-content:space-around;margin-top:6px;color:var(--link)}
+#A05 .sf .tb span{width:48px;height:40px;display:grid;place-items:center;border-radius:10px}
+#A05 .sf .tb svg{width:24px;height:24px}
+#A05 .sf .tb .hl{background:var(--ptint);box-shadow:0 0 0 2px var(--primary);color:var(--primary)}
+#A05 .sheet.fl{left:12px;right:12px;bottom:140px;border-radius:24px;padding-bottom:20px;box-shadow:var(--sh2)}
+#A05 .sheet.fl::after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--canvas)}
+#A05 .sheet h2 .mk,#A05 .lic .mk{width:32px;height:32px;border-radius:8px;background:var(--primary);display:grid;place-items:center}
+#A05 .lic .mk{width:24px;height:24px;border-radius:6px}
+#A05 .sheet h2 .mk svg,#A05 .lic .mk svg{width:20px;height:20px;stroke:var(--on);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#A05 .lic .mk svg{width:16px;height:16px}
+#A05 .why{display:flex;align-items:center;gap:8px;color:var(--primary);font-weight:600;margin:8px 0 4px}
+#A05 .ios{position:absolute;left:0;right:0;bottom:0;z-index:9;background:var(--base);border-radius:16px 16px 0 0;padding:16px 16px 40px}
+#A05 .ios .hd{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--hair)}
+#A05 .ios .hd .t{flex:1;display:flex;flex-direction:column;line-height:1.3}
+#A05 .ios .hd .t span{font-size:14px;color:var(--ink2)}
+#A05 .ios .hd .x{width:32px;height:32px;border-radius:50%;background:var(--field);display:grid;place-items:center;color:var(--ink2)}
+#A05 .ios .hd .mk{width:44px;height:44px;border-radius:10px;background:var(--primary);display:grid;place-items:center}
+#A05 .ios .hd .mk svg{width:28px;height:28px;stroke:var(--on);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#A05 .ios .apps{display:flex;gap:20px;padding:16px 4px}
+#A05 .ios .apps span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+#A05 .ios .apps i{width:56px;height:56px;border-radius:14px;background:var(--canvas);border:1px solid var(--hair);display:grid;place-items:center;color:var(--ink2)}
+#A05 .ios .act{background:var(--canvas);border-radius:12px;overflow:hidden}
+#A05 .ios .act div{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border-top:1px solid var(--hair)}
+#A05 .ios .act div:first-child{border-top:0}
+#A05 .ios .act .hl{background:var(--ptint);box-shadow:inset 0 0 0 2px var(--primary);font-weight:600;border-radius:12px;color:var(--ink)}
+#A05 .ios .act .hl svg{color:var(--primary)}
+#A05 .home{position:absolute;inset:0;background:linear-gradient(170deg,#24534D,#0D2421);color:#fff}
+#A05 .home .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 12px;padding:28px 20px}
+#A05 .app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.9)}
+#A05 .app i{width:62px;height:62px;border-radius:15px;background:rgba(255,255,255,.2)}
+#A05 .app.me i{background:#0E6E65;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 8px 20px rgba(0,0,0,.35)}
+#A05 .app.me i svg{width:38px;height:38px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#A05 .app.me b{font-weight:600;color:#fff}
+#A05 .dock{position:absolute;left:12px;right:12px;bottom:24px;height:88px;border-radius:28px;background:rgba(255,255,255,.18);display:flex;justify-content:space-around;align-items:center}
+#A05 .dock i{width:62px;height:62px;border-radius:15px;background:rgba(255,255,255,.28)}
+#A05 .home .sb{color:#fff}
+#A05 .newtip{margin:0 20px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:#fff;color:#10302C;font-size:14px;font-weight:600}
+</style>
+<div class="frames">
+  <div class="fcol"><div class="phone"><div class="screen nobar">
+    <div class="scroll"><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div><div class="mh-home"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><a class="mpill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="icbtn" href="#T03" aria-label="Thông báo"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge"></span></a></div><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div></header>
+<section class="pband"><h2>Dán link, xem tiền hoàn</h2><div class="pbar m"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="btn" href="#C01">Xem tiền hoàn</a></div><a class="mkts sup" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a></section>
+<div class="mc">
+  <section class="hbs" aria-label="Banner">
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tay cầm nhiều túi mua sắm" style="background-image:url('https://images.unsplash.com/photo-1760565030346-4b947220fe3a?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Phong cảnh Đà Lạt" style="background-image:url('https://images.unsplash.com/photo-1586595276832-b6840c79bdfc?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+  </section>
+  <div class="hb-pg" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+</div>
+    </div>
+    <div class="sf glass"><div class="url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>mualavui.vn</div><div class="tb"><span><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></span><span style="opacity:.4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="hl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></span><span><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></span></div></div>
+    <span class="homebar"></span>
+    <div class="scrim"></div>
+    <div class="sheet fl" role="dialog" aria-label="Cài Mualavui"><div class="grab"></div>
+      <h2><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span>Cài Mualavui</h2>
+      <p class="why"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Để nhận thông báo trên iPhone</p>
+      <ul>
+        <li><span class="lic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></span>Bấm Chia sẻ</li>
+        <li><span class="lic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>Chọn “Thêm vào màn hình chính”</li>
+        <li><span class="lic"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span></span>Mở từ màn hình chính</li>
+      </ul>
+      <div class="btns2"><a class="btn sec lg" href="#H01">Để sau</a><a class="btn lg" href="#A05">Đã hiểu</a></div>
+    </div>
+  </div></div><p class="fcap"><b>a</b>Safari iPhone · hướng dẫn cài</p></div>
+</div>
+<div class="frames z">
+  <div class="fcol"><div class="phone"><div class="screen nobar">
+    <div class="scroll"><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div><div class="mh-home"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><a class="mpill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="icbtn" href="#T03" aria-label="Thông báo"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge"></span></a></div><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div></header>
+<section class="pband"><h2>Dán link, xem tiền hoàn</h2><div class="pbar m"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="btn" href="#C01">Xem tiền hoàn</a></div><a class="mkts sup" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a></section>
+<div class="mc">
+  <section class="hbs" aria-label="Banner">
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tay cầm nhiều túi mua sắm" style="background-image:url('https://images.unsplash.com/photo-1760565030346-4b947220fe3a?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Phong cảnh Đà Lạt" style="background-image:url('https://images.unsplash.com/photo-1586595276832-b6840c79bdfc?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+  </section>
+  <div class="hb-pg" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+</div>
+    </div>
+    <span class="homebar"></span>
+    <div class="scrim"></div>
+    <div class="ios" role="dialog" aria-label="Chia sẻ">
+      <div class="hd"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="t"><b>Mualavui</b><span>mualavui.vn</span></span><span class="x"><svg class="i s16" aria-hidden="true"><use href="#i-close"/></svg></span></div>
+      <div class="apps"><span><i><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg></i>Tin nhắn</span><span><i><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></i>Mail</span><span><i><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></i>Ghi chú</span><span><i><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></i>Khác</span></div>
+      <div class="act">
+        <div>Sao chép<svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></div>
+        <div>Thêm dấu trang<svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div>
+        <div class="hl">Thêm vào màn hình chính<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></div>
+        <div>Tìm trên trang<svg class="i" aria-hidden="true"><use href="#i-search"/></svg></div>
+      </div>
+    </div>
+  </div></div><p class="fcap"><b>b</b>Bảng Chia sẻ của Safari</p></div>
+  <div class="fcol"><div class="phone"><div class="screen nobar">
+    <div class="home"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div>
+      <div class="grid"><span class="app"><i></i>&nbsp;</span><span class="app"><i></i>&nbsp;</span><span class="app"><i></i>&nbsp;</span><span class="app"><i></i>&nbsp;</span><span class="app"><i></i>&nbsp;</span><span class="app"><i></i>&nbsp;</span><span class="app"><i></i>&nbsp;</span><span class="app"><i></i>&nbsp;</span><span class="app me"><i><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></i><b>Mualavui</b></span><span class="app"><i></i>&nbsp;</span><span class="app"><i></i>&nbsp;</span><span class="app"><i></i>&nbsp;</span></div>
+      <span class="newtip"><svg class="i s16" aria-hidden="true"><use href="#i-check"/></svg>Đã thêm</span>
+      <div class="dock"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <span class="homebar"></span>
+  </div></div><p class="fcap"><b>c</b>Biểu tượng trên màn hình chính</p></div>
+  <div class="fcol"><div class="phone"><div class="screen">
+    <div class="scroll"><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div><div class="mh-home"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><a class="mpill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="icbtn" href="#T03" aria-label="Thông báo"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge"></span></a></div><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div></header>
+<section class="pband"><h2>Dán link, xem tiền hoàn</h2><div class="pbar m"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="btn" href="#C01">Xem tiền hoàn</a></div><a class="mkts sup" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a></section>
+<div class="mc">
+  <section class="hbs" aria-label="Banner">
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tay cầm nhiều túi mua sắm" style="background-image:url('https://images.unsplash.com/photo-1760565030346-4b947220fe3a?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Phong cảnh Đà Lạt" style="background-image:url('https://images.unsplash.com/photo-1586595276832-b6840c79bdfc?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+  </section>
+  <div class="hb-pg" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+</div>
+    </div>
+    <nav class="tabs glass" aria-label="Điều hướng chính"><a class="tab on" href="#H01" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a class="tab" href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a class="tab" href="#S01"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a class="tab" href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a class="tab" href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a></nav>
+    <span class="homebar"></span>
+    <div class="scrim"></div>
+    <div class="sheet" role="dialog" aria-label="Bật thông báo"><div class="grab"></div>
+      <h2><svg class="i s24" aria-hidden="true"><use href="#i-bell"/></svg>Bật thông báo</h2>
+      <ul>
+        <li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></span>Có đơn mới</li>
+        <li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>Tiền đã khả dụng</li>
+        <li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-bank"/></svg></span>Chi trả ngày 20</li>
+      </ul>
+      <a class="btn lg block" href="#T04">Bật thông báo</a>
+      <a class="quiet" href="#H01">Để sau</a>
+    </div>
+  </div></div><p class="fcap"><b>d</b>Mở từ biểu tượng · xin bật thông báo</p></div>
+</div>
+<!-- @desk A05 -->
+<style>
+#A05 .chrome .url .dk-inst{margin-left:auto;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:var(--ptint);color:var(--primary);box-shadow:0 0 0 2px var(--primary);flex:none}
+#A05 .chrome .url .dk-inst svg{width:16px;height:16px}
+#A05 .dk-cpop{position:absolute;z-index:21;top:40px;left:280px;width:380px;background:var(--canvas);border-radius:12px;border:1px solid var(--hair);box-shadow:0 16px 40px rgba(0,0,0,.18);padding:20px 20px 16px;display:flex;flex-direction:column;gap:16px}
+#A05 .dk-cpop::before{content:"";position:absolute;top:-7px;right:28px;width:12px;height:12px;background:var(--canvas);border-left:1px solid var(--hair);border-top:1px solid var(--hair);transform:rotate(45deg)}
+#A05 .dk-cpop h2{font-size:18px;line-height:1.3;font-weight:600}
+#A05 .dk-capp{display:flex;align-items:center;gap:12px}
+#A05 .dk-capp .t{display:flex;flex-direction:column;line-height:1.3}
+#A05 .dk-capp .t span{font-size:14px;color:var(--ink2)}
+#A05 .dk-mk{width:40px;height:40px;border-radius:10px;background:var(--primary);display:grid;place-items:center;flex:none}
+#A05 .dk-mk svg{width:26px;height:26px;stroke:var(--on);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#A05 .dk-cpop .btns2{display:flex;justify-content:flex-end;gap:8px}
+#A05 .dk-wt{margin-left:16px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+#A05 .dk-wt .dk-mk{width:20px;height:20px;border-radius:5px}
+#A05 .dk-wt .dk-mk svg{width:14px;height:14px}
+#A05 .dk-cut{height:96px;overflow:hidden}
+</style>
+<div class="frames"><p class="fcap dcap"><b>MT·a</b>Máy tính · Chrome máy tính · biểu tượng cài trên thanh địa chỉ + hộp thoại cài của trình duyệt</p></div>
+<div class="frames"><div class="desk-wrap"><div class="desk">
+  <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>mualavui.vn<span class="dk-inst" aria-label="Cài đặt Mualavui"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 7v5.5M9.5 10l2.5 2.5 2.5-2.5"/></svg></span></div></div>
+  <header class="dh glass"><div class="dh-row"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div><span class="sp"></span><div class="seg dseg"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Mua sắm</span><span><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Bán hàng</span></div><a class="invite" href="#G01"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Mời bạn bè</a><a class="pill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="ava" href="#T01">V</a></div><nav class="dnav"><a class="on" href="#H01"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a href="#S01"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a><span class="sp"></span><a href="#H03"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Tất cả tính năng</a></nav></header>
+  <section class="c-band">
+    <h1 class="hl">Dán link, xem tiền hoàn</h1>
+    <div class="pbar"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="clr" href="#H01" aria-label="Xóa link"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></a><a class="btn lg" href="#C01">Xem tiền hoàn</a></div>
+    <a class="mkts sup lg" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </section>
+  <div class="dbody">
+    <section class="hbrow" aria-label="Banner">
+      <div class="hb lg"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tay cầm nhiều túi mua sắm" style="background-image:url('https://images.unsplash.com/photo-1760565030346-4b947220fe3a?w=1600&h=640&fit=crop&auto=format&q=70')"></i><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a><div class="hb-ctl"><span class="hb-dots" role="img" aria-label="Banner 1/3"><i class="on"></i><i></i><i></i></span><a class="nv" href="#H01" aria-label="Banner trước"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><a class="nv" href="#H01" aria-label="Banner sau"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div>
+      <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Phong cảnh Đà Lạt" style="background-image:url('https://images.unsplash.com/photo-1586595276832-b6840c79bdfc?w=780&h=310&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+      <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=780&h=310&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+    </section>
+    <div class="dsh"><h2>Tính năng</h2><a class="more" href="#H03">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+    <nav class="dsc card" aria-label="Lối tắt tính năng">
+      <a class="sct" href="#C01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>Dán link</a>
+      <a class="sct" href="#D03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></span>Voucher</a>
+      <a class="sct" href="#R01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>Cửa hàng</a>
+      <a class="sct" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg></span>So sánh</a>
+      <a class="sct" href="#S05"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell-down"/></svg></span>Cảnh báo giá</a>
+      <a class="sct" href="#S02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>Du lịch</a>
+      <a class="sct" href="#S02"><span class="tag new">Mới</span><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>Giáo dục</a>
+      <a class="sct" href="#G01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>Giới thiệu</a>
+      <a class="sct" href="#B02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg></span>Bán hàng</a>
+      <a class="sct" href="#T06"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg></span>Khiếu nại</a>
+      <a class="sct" href="#S03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>Lịch sử giá</a>
+      <a class="sct all" href="#H03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span>Xem tất cả</a>
+    </nav>
+  </div>
+  <div class="dk-cpop" role="dialog" aria-label="Cài đặt ứng dụng">
+    <h2>Cài đặt ứng dụng?</h2>
+    <div class="dk-capp"><span class="dk-mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="t"><b>Mualavui</b><span>mualavui.vn</span></span></div>
+    <div class="btns2"><a class="btn" href="#A05">Cài đặt</a><a class="btn sec" href="#H01">Hủy</a></div>
+  </div>
+</div></div></div>
+<div class="frames"><p class="fcap dcap"><b>MT·b</b>Máy tính · Cửa sổ ứng dụng đã cài (không thanh địa chỉ) · xin bật thông báo</p></div>
+<div class="frames"><div class="desk-wrap"><div class="desk">
+  <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dk-wt"><span class="dk-mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span>Mualavui</span></div>
+  <header class="dh glass"><div class="dh-row"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div><span class="sp"></span><div class="seg dseg"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Mua sắm</span><span><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Bán hàng</span></div><a class="invite" href="#G01"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Mời bạn bè</a><a class="pill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="ava" href="#T01">V</a></div><nav class="dnav"><a class="on" href="#H01"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a href="#S01"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a><span class="sp"></span><a href="#H03"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Tất cả tính năng</a></nav></header>
+  <section class="c-band">
+    <h1 class="hl">Dán link, xem tiền hoàn</h1>
+    <div class="pbar"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="clr" href="#H01" aria-label="Xóa link"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></a><a class="btn lg" href="#C01">Xem tiền hoàn</a></div>
+    <a class="mkts sup lg" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </section>
+  <div class="dbody">
+    <section class="hbrow" aria-label="Banner">
+      <div class="hb lg"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tay cầm nhiều túi mua sắm" style="background-image:url('https://images.unsplash.com/photo-1760565030346-4b947220fe3a?w=1600&h=640&fit=crop&auto=format&q=70')"></i><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a><div class="hb-ctl"><span class="hb-dots" role="img" aria-label="Banner 1/3"><i class="on"></i><i></i><i></i></span><a class="nv" href="#H01" aria-label="Banner trước"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><a class="nv" href="#H01" aria-label="Banner sau"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div>
+      <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Phong cảnh Đà Lạt" style="background-image:url('https://images.unsplash.com/photo-1586595276832-b6840c79bdfc?w=780&h=310&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+      <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=780&h=310&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+    </section>
+    <div class="dsh"><h2>Tính năng</h2><a class="more" href="#H03">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+    <nav class="dsc card" aria-label="Lối tắt tính năng">
+      <a class="sct" href="#C01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>Dán link</a>
+      <a class="sct" href="#D03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></span>Voucher</a>
+      <a class="sct" href="#R01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>Cửa hàng</a>
+      <a class="sct" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg></span>So sánh</a>
+      <a class="sct" href="#S05"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell-down"/></svg></span>Cảnh báo giá</a>
+      <a class="sct" href="#S02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>Du lịch</a>
+      <a class="sct" href="#S02"><span class="tag new">Mới</span><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>Giáo dục</a>
+      <a class="sct" href="#G01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>Giới thiệu</a>
+      <a class="sct" href="#B02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg></span>Bán hàng</a>
+      <a class="sct" href="#T06"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg></span>Khiếu nại</a>
+      <a class="sct" href="#S03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>Lịch sử giá</a>
+      <a class="sct all" href="#H03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span>Xem tất cả</a>
+    </nav>
+  </div>
+  <div class="dscrim"></div>
+  <div class="dlg" role="dialog" aria-label="Bật thông báo">
+    <div class="dlg-h"><h2><svg class="i s24" aria-hidden="true"><use href="#i-bell"/></svg>Bật thông báo</h2><a class="icbtn" href="#H01" aria-label="Đóng"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></a></div>
+    <ul>
+      <li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></span>Có đơn mới</li>
+      <li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>Tiền đã khả dụng</li>
+      <li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-bank"/></svg></span>Chi trả ngày 20</li>
+    </ul>
+    <div class="btns2"><a class="btn sec" href="#H01">Để sau</a><a class="btn" href="#T04">Bật thông báo</a></div>
+  </div>
+</div></div></div>
+<!-- /@desk A05 -->
+</section>
+<!-- /@screen A05 -->
+<!-- @screen H04 -->
+<section class="scr" id="H04">
+  <header class="scr-h"><span class="scr-id">H04</span><h2>Tìm kiếm</h2><span class="scr-ref">· Điện thoại + Máy tính</span><p class="scr-note">ô tìm mở rộng, gợi ý gần đây</p></header>
+<style>
+#H04 .mh-bar{padding-right:16px}
+#H04 .mh-bar .search{margin:0}
+#H04 .search.on{background:var(--canvas);box-shadow:inset 0 0 0 1.5px var(--primary)}
+#H04 .search .tx{flex:none;color:var(--ink)}
+#H04 .search .plh{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#H04 .caret{width:2px;height:22px;background:var(--primary);flex:none}
+#H04 .search .tx + .caret{margin-left:-6px}
+#H04 .pst{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;margin-top:4px;border:1.5px solid var(--primary)}
+#H04 .pst .pic{width:40px;height:40px;border-radius:12px;background:var(--ptint);color:var(--primary);display:grid;place-items:center;flex:none}
+#H04 .pst .t{flex:1;min-width:0;display:flex;flex-direction:column}
+#H04 .pst .t span{color:var(--ink2)}
+#H04 .row .icbtn{margin-right:-12px}
+#H04 .row .icbtn svg{width:20px;height:20px;color:var(--ink2)}
+#H04 .row .ic{color:var(--ink2)}
+#H04 .row .nm{font-weight:400}
+#H04 .row .nm b{font-weight:600}
+#H04 .row .end .sm{font-size:14px;color:var(--ink2)}
+#H04 .filt.wrap{flex-wrap:wrap;margin:0;padding:0;overflow:visible}
+#H04 .filt.wrap span{background:var(--canvas);box-shadow:inset 0 0 0 1px var(--hair);font-weight:500;color:var(--ink)}
+</style>
+<div class="frames">
+  <div class="fcol"><div class="phone"><div class="screen nobar">
+    <div class="scroll">
+      <header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div><div class="mh-bar"><a class="icbtn" href="#H01" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="search on grow"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="caret"></span><span class="plh">Tìm sản phẩm, cửa hàng</span></div></div></header>
+      <div class="mc">
+        <a class="card pst" href="#C01"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span><span class="t"><b>Dán link?</b><span class="ell">shp.ee/k9x2mQa</span></span><span class="btn">Dán</span></a>
+        <div class="sh"><h2>Gần đây</h2><a class="more" href="#H04">Xóa</a></div>
+        <div class="card rows"><a class="row s" href="#H04"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="t"><span class="nm">nồi chiên không dầu</span></span><span class="icbtn" aria-label="Xóa"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></span></a><a class="row s" href="#H04"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="t"><span class="nm">trà ô long</span></span><span class="icbtn" aria-label="Xóa"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></span></a><a class="row s" href="#H04"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="t"><span class="nm">khách sạn Đà Lạt</span></span><span class="icbtn" aria-label="Xóa"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></span></a><a class="row s" href="#H04"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="t"><span class="nm">tai nghe chống ồn</span></span><span class="icbtn" aria-label="Xóa"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></span></a></div>
+        <div class="sh"><h2>Đang được tìm</h2></div>
+        <div class="filt wrap"><span>máy lọc không khí</span><span>sạc dự phòng</span><span>bàn phím cơ</span><span>khóa tiếng Anh</span></div>
+      </div>
+    </div>
+    <span class="homebar"></span>
+  </div></div><p class="fcap"><b>a</b>Ô tìm mở · gợi ý "Dán link?" khi bộ nhớ tạm có link</p></div>
+
+  <div class="fcol"><div class="phone"><div class="screen nobar">
+    <div class="scroll">
+      <header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div><div class="mh-bar"><a class="icbtn" href="#H01" aria-label="Quay lại"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><div class="search on grow"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="tx">trà</span><span class="caret"></span><span class="grow"></span><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></div></div></header>
+      <div class="mc">
+        <div class="card rows"><a class="row s" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><span class="t"><span class="nm"><b>trà</b> ô long</span></span><svg class="i chev" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="row s" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><span class="t"><span class="nm"><b>trà</b> sen</span></span><svg class="i chev" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="row s" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><span class="t"><span class="nm"><b>trà</b> thảo mộc</span></span><svg class="i chev" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="sh"><h2>Sản phẩm</h2><a class="more" href="#S01">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+        <div class="card rows">
+          <a class="row" href="#C01"><div class="ph sm" style="width:40px;height:40px;border-radius:10px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Hộp quà trà ô long kèm bộ ấm chén thủy tinh" style="background-image:url('https://images.pexels.com/photos/31651860/pexels-photo-31651860.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=80&amp;h=80&amp;fit=crop')"></i></div><span class="t"><span class="nm">Hộp <b>trà</b> ô long 6 gói</span><span class="sub"><span class="chip mk-direct">Trà Mộc An</span></span></span><span class="end"><span class="amt">470.000đ</span><span class="sm">sau hoàn</span></span></a>
+          <a class="row" href="#C01"><div class="ph sm" style="width:40px;height:40px;border-radius:10px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=80&amp;h=80&amp;fit=crop&amp;auto=format&amp;q=70')"></i></div><span class="t"><span class="nm"><b>Trà</b> sen 200g</span><span class="sub"><span class="chip mk-direct">Trà Mộc An</span></span></span><span class="end"><span class="amt">300.800đ</span><span class="sm">sau hoàn</span></span></a>
+        </div>
+        <div class="sh"><h2>Cửa hàng</h2></div>
+        <div class="card rows">
+          <a class="row" href="#R02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span><span class="t"><span class="nm"><b>Trà</b> Mộc An</span><span class="sub">Nhà bán trực tiếp</span></span><span class="tag money">Hoàn 6%</span></a>
+          <a class="row s" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="t"><span class="nm">So sánh "trà" trên các sàn</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <span class="homebar"></span>
+  </div></div><p class="fcap"><b>b</b>Gõ "trà" · Sản phẩm / Cửa hàng</p></div>
+</div>
+<!-- @desk H04 -->
+<style>
+#H04 .desk > .dh{position:relative;z-index:22}
+#H04 .dk-sbox{position:relative;flex:1;max-width:440px;min-width:280px}
+#H04 .dh .dk-sbox .search{max-width:none;width:100%}
+#H04 .dk-sbox .dpop{top:56px;left:0;width:520px;padding:12px 0 16px}
+#H04 .dpop .pst{margin:0 16px 4px}
+#H04 .dk-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 16px;margin-top:4px;font-size:14px;font-weight:600;color:var(--ink2)}
+#H04 .dk-ph .more{min-height:44px;font-size:16px}
+#H04 .dpop .rows{padding:0 16px}
+#H04 .dpop .filt.wrap{padding:0 16px}
+#H04 .dpop .row .chip{height:22px}
+</style>
+<div class="frames"><p class="fcap dcap"><b>MT·a</b>Máy tính · Bấm ô tìm trên header · bảng thả xuống: gợi ý "Dán link?", Gần đây, Đang được tìm</p></div>
+<div class="frames"><div class="desk-wrap"><div class="desk">
+  <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>mualavui.vn</div></div>
+  <header class="dh glass"><div class="dh-row"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><div class="dk-sbox"><div class="search on"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="caret"></span><span class="plh">Tìm sản phẩm, cửa hàng</span></div>
+    <div class="dpop" role="dialog" aria-label="Gợi ý tìm kiếm">
+      <a class="card pst" href="#C01"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span><span class="t"><b>Dán link?</b><span class="ell">shp.ee/k9x2mQa</span></span><span class="btn">Dán</span></a>
+      <div class="dk-ph"><span>Gần đây</span><a class="more" href="#H04">Xóa</a></div>
+      <div class="rows"><a class="row s" href="#H04"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="t"><span class="nm">nồi chiên không dầu</span></span><span class="icbtn" aria-label="Xóa"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></span></a><a class="row s" href="#H04"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="t"><span class="nm">trà ô long</span></span><span class="icbtn" aria-label="Xóa"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></span></a><a class="row s" href="#H04"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="t"><span class="nm">khách sạn Đà Lạt</span></span><span class="icbtn" aria-label="Xóa"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></span></a><a class="row s" href="#H04"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="t"><span class="nm">tai nghe chống ồn</span></span><span class="icbtn" aria-label="Xóa"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></span></a></div>
+      <div class="dk-ph"><span>Đang được tìm</span></div>
+      <div class="filt wrap"><span>máy lọc không khí</span><span>sạc dự phòng</span><span>bàn phím cơ</span><span>khóa tiếng Anh</span></div>
+    </div></div><span class="sp"></span><div class="seg dseg"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Mua sắm</span><span><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Bán hàng</span></div><a class="invite" href="#G01"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Mời bạn bè</a><a class="pill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="ava" href="#T01">V</a></div><nav class="dnav"><a class="on" href="#H01"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a href="#S01"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a><span class="sp"></span><a href="#H03"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Tất cả tính năng</a></nav></header>
+  <section class="c-band">
+    <h1 class="hl">Dán link, xem tiền hoàn</h1>
+    <div class="pbar"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="clr" href="#H01" aria-label="Xóa link"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></a><a class="btn lg" href="#C01">Xem tiền hoàn</a></div>
+    <a class="mkts sup lg" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </section>
+  <div class="dbody">
+    <section class="hbrow" aria-label="Banner">
+      <div class="hb lg"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tay cầm nhiều túi mua sắm" style="background-image:url('https://images.unsplash.com/photo-1760565030346-4b947220fe3a?w=1600&h=640&fit=crop&auto=format&q=70')"></i><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a><div class="hb-ctl"><span class="hb-dots" role="img" aria-label="Banner 1/3"><i class="on"></i><i></i><i></i></span><a class="nv" href="#H01" aria-label="Banner trước"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><a class="nv" href="#H01" aria-label="Banner sau"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div>
+      <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Phong cảnh Đà Lạt" style="background-image:url('https://images.unsplash.com/photo-1586595276832-b6840c79bdfc?w=780&h=310&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+      <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=780&h=310&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+    </section>
+    <div class="dsh"><h2>Tính năng</h2><a class="more" href="#H03">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+    <nav class="dsc card" aria-label="Lối tắt tính năng">
+      <a class="sct" href="#C01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>Dán link</a>
+      <a class="sct" href="#D03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></span>Voucher</a>
+      <a class="sct" href="#R01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>Cửa hàng</a>
+      <a class="sct" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg></span>So sánh</a>
+      <a class="sct" href="#S05"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell-down"/></svg></span>Cảnh báo giá</a>
+      <a class="sct" href="#S02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>Du lịch</a>
+      <a class="sct" href="#S02"><span class="tag new">Mới</span><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>Giáo dục</a>
+      <a class="sct" href="#G01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>Giới thiệu</a>
+      <a class="sct" href="#B02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg></span>Bán hàng</a>
+      <a class="sct" href="#T06"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg></span>Khiếu nại</a>
+      <a class="sct" href="#S03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>Lịch sử giá</a>
+      <a class="sct all" href="#H03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span>Xem tất cả</a>
+    </nav>
+  </div>
+</div></div></div>
+<div class="frames"><p class="fcap dcap"><b>MT·b</b>Máy tính · Gõ "trà" · gợi ý, Sản phẩm, Cửa hàng trong cùng bảng thả xuống</p></div>
+<div class="frames"><div class="desk-wrap"><div class="desk">
+  <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>mualavui.vn</div></div>
+  <header class="dh glass"><div class="dh-row"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><div class="dk-sbox"><div class="search on"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="tx">trà</span><span class="caret"></span><span class="grow"></span><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></div>
+    <div class="dpop" role="dialog" aria-label="Kết quả tìm kiếm">
+      <div class="rows"><a class="row s" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><span class="t"><span class="nm"><b>trà</b> ô long</span></span><svg class="i chev" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="row s" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><span class="t"><span class="nm"><b>trà</b> sen</span></span><svg class="i chev" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="row s" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><span class="t"><span class="nm"><b>trà</b> thảo mộc</span></span><svg class="i chev" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <div class="dk-ph"><span>Sản phẩm</span><a class="more" href="#S01">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+      <div class="rows">
+        <a class="row" href="#C01"><div class="ph sm" style="width:40px;height:40px;border-radius:10px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Hộp quà trà ô long kèm bộ ấm chén thủy tinh" style="background-image:url('https://images.pexels.com/photos/31651860/pexels-photo-31651860.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop')"></i></div><span class="t"><span class="nm">Hộp <b>trà</b> ô long 6 gói</span><span class="sub"><span class="chip mk-direct">Trà Mộc An</span></span></span><span class="end"><span class="amt">470.000đ</span><span class="sm">sau hoàn</span></span></a>
+        <a class="row" href="#C01"><div class="ph sm" style="width:40px;height:40px;border-radius:10px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=80&h=80&fit=crop&auto=format&q=70')"></i></div><span class="t"><span class="nm"><b>Trà</b> sen 200g</span><span class="sub"><span class="chip mk-direct">Trà Mộc An</span></span></span><span class="end"><span class="amt">300.800đ</span><span class="sm">sau hoàn</span></span></a>
+      </div>
+      <div class="dk-ph"><span>Cửa hàng</span></div>
+      <div class="rows">
+        <a class="row" href="#R02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span><span class="t"><span class="nm"><b>Trà</b> Mộc An</span><span class="sub">Nhà bán trực tiếp</span></span><span class="tag money">Hoàn 6%</span></a>
+        <a class="row s" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="t"><span class="nm">So sánh "trà" trên các sàn</span></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div>
+    </div></div><span class="sp"></span><div class="seg dseg"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Mua sắm</span><span><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Bán hàng</span></div><a class="invite" href="#G01"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Mời bạn bè</a><a class="pill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="ava" href="#T01">V</a></div><nav class="dnav"><a class="on" href="#H01"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a href="#S01"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a><span class="sp"></span><a href="#H03"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Tất cả tính năng</a></nav></header>
+  <section class="c-band">
+    <h1 class="hl">Dán link, xem tiền hoàn</h1>
+    <div class="pbar"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="clr" href="#H01" aria-label="Xóa link"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></a><a class="btn lg" href="#C01">Xem tiền hoàn</a></div>
+    <a class="mkts sup lg" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </section>
+  <div class="dbody">
+    <section class="hbrow" aria-label="Banner">
+      <div class="hb lg"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tay cầm nhiều túi mua sắm" style="background-image:url('https://images.unsplash.com/photo-1760565030346-4b947220fe3a?w=1600&h=640&fit=crop&auto=format&q=70')"></i><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a><div class="hb-ctl"><span class="hb-dots" role="img" aria-label="Banner 1/3"><i class="on"></i><i></i><i></i></span><a class="nv" href="#H01" aria-label="Banner trước"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><a class="nv" href="#H01" aria-label="Banner sau"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div>
+      <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Phong cảnh Đà Lạt" style="background-image:url('https://images.unsplash.com/photo-1586595276832-b6840c79bdfc?w=780&h=310&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+      <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=780&h=310&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+    </section>
+    <div class="dsh"><h2>Tính năng</h2><a class="more" href="#H03">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+    <nav class="dsc card" aria-label="Lối tắt tính năng">
+      <a class="sct" href="#C01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>Dán link</a>
+      <a class="sct" href="#D03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></span>Voucher</a>
+      <a class="sct" href="#R01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>Cửa hàng</a>
+      <a class="sct" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg></span>So sánh</a>
+      <a class="sct" href="#S05"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell-down"/></svg></span>Cảnh báo giá</a>
+      <a class="sct" href="#S02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>Du lịch</a>
+      <a class="sct" href="#S02"><span class="tag new">Mới</span><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>Giáo dục</a>
+      <a class="sct" href="#G01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>Giới thiệu</a>
+      <a class="sct" href="#B02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg></span>Bán hàng</a>
+      <a class="sct" href="#T06"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg></span>Khiếu nại</a>
+      <a class="sct" href="#S03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>Lịch sử giá</a>
+      <a class="sct all" href="#H03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span>Xem tất cả</a>
+    </nav>
+  </div>
+</div></div></div>
+<!-- /@desk H04 -->
+</section>
+<!-- /@screen H04 -->
+<!-- @screen X02 -->
+<section class="scr" id="X02">
+  <header class="scr-h"><span class="scr-id">X02</span><h2>Trạng thái hệ thống: tài khoản bị khóa · mất mạng · tính năng đang tắt</h2><span class="scr-ref">FR-72, FR-91</span><span class="scr-ref">· Điện thoại + Máy tính</span><p class="scr-note">ẩn, không hiện rỗng</p></header>
+<style>
+#X02 .gone{outline:2px dashed var(--df);outline-offset:-3px;border-radius:12px}
+#X02 .off{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px 0 16px;background:var(--pb);color:var(--ink)}
+#X02 .off > svg{color:var(--pf)}
+#X02 .off .t{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap}
+#X02 .off .retry{font-size:14px}
+#X02 .notice .btn{min-height:44px;padding:0 14px}
+#X02 .row .payl{color:var(--ink2)}
+</style>
+<div class="frames">
+  <div class="fcol"><div class="phone"><div class="screen">
+    <div class="scroll"><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div><div class="mh-bar"><h1>Sổ hoàn tiền</h1><a class="icbtn" href="#G02" aria-label="Chính sách hoàn tiền"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></a></div></header>
+<div class="mc stack">
+        <div class="notice err"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span class="t"><b>Tài khoản tạm khóa</b><a class="ii" href="#T06" aria-label="Vì sao tài khoản bị khóa"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></span><a class="btn sec" href="#T06">Khiếu nại</a></div>
+        <div class="card nums3">
+          <a href="#L02"><span class="l wait"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Chờ duyệt</span><span class="v">342.000đ</span></a>
+          <a href="#L02"><span class="l ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Khả dụng</span><span class="v ok">215.000đ</span></a>
+          <a href="#L04"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-bank"/></svg>Đã chi</span><span class="v">1.180.000đ</span></a>
+        </div>
+        <div class="card rows"><a class="row" href="#L06"><span class="t"><span class="sub">Kỳ chi trả tới</span><span class="payl">Tạm dừng khi khóa</span></span><span class="tag warn">Tạm dừng</span></a></div>
+      </div>
+      <div class="mc" style="padding-top:0">
+        <div class="sh"><h2>Gần đây</h2><a class="more" href="#L02">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+        <div class="card rows">
+          <a class="row" href="#L03"><div class="ph sm" style="width:40px;height:40px;border-radius:10px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop')"></i></div><span class="t"><span class="nm">Nồi chiên không dầu 5,5L</span><span class="sub"><span class="chip mk-shopee">Shopee</span>28/11</span></span><span class="end"><span class="amt">18.000đ</span><span class="stt wait"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Chờ duyệt</span></span></a>
+          <a class="row" href="#L03"><div class="ph sm" style="width:40px;height:40px;border-radius:10px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tai nghe không dây màu đen" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=80&h=80&fit=crop&auto=format&q=70')"></i></div><span class="t"><span class="nm">Tai nghe chống ồn</span><span class="sub"><span class="chip mk-tiktok">TikTok Shop</span>21/11</span></span><span class="end"><span class="amt">11.800đ</span><span class="stt appr"><svg class="i" aria-hidden="true"><use href="#i-hourglass"/></svg>Chờ sàn trả</span></span></a>
+          <a class="row" href="#L03"><div class="ph sm" style="width:40px;height:40px;border-radius:10px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Hộp quà trà ô long kèm bộ ấm chén thủy tinh" style="background-image:url('https://images.pexels.com/photos/31651860/pexels-photo-31651860.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop')"></i></div><span class="t"><span class="nm">Hộp trà ô long 6 gói</span><span class="sub"><span class="chip mk-direct">Trà Mộc An</span>02/11</span></span><span class="end"><span class="amt">30.000đ</span><span class="stt ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Khả dụng</span></span></a>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs glass" aria-label="Điều hướng chính"><a class="tab" href="#H01"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a class="tab" href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a class="tab" href="#S01"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a class="tab on" href="#L01" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a class="tab" href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a></nav>
+    <span class="homebar"></span>
+  </div></div><p class="fcap"><b>a</b>Tạm khóa · vẫn xem Sổ, gửi Khiếu nại</p></div>
+  <div class="fcol"><div class="phone"><div class="screen">
+    <div class="scroll"><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div><div class="mh-home"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><a class="mpill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="icbtn" href="#T03" aria-label="Thông báo"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge"></span></a></div><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div></header>
+<section class="pband"><h2>Dán link, xem tiền hoàn</h2><div class="pbar m"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="btn" href="#C01">Xem tiền hoàn</a></div><a class="mkts sup" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a></section>
+<div class="mc">
+  <section class="hbs" aria-label="Banner">
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tay cầm nhiều túi mua sắm" style="background-image:url('https://images.unsplash.com/photo-1760565030346-4b947220fe3a?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Phong cảnh Đà Lạt" style="background-image:url('https://images.unsplash.com/photo-1586595276832-b6840c79bdfc?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+  </section>
+  <div class="hb-pg" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+</div>
+    </div>
+    <nav class="tabs glass" aria-label="Điều hướng chính"><a class="tab on" href="#H01" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a class="tab" href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a class="tab" href="#S01"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a class="tab" href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a class="tab" href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a></nav>
+    <span class="homebar"></span>
+    <div class="scrim"></div>
+    <div class="sheet" role="dialog" aria-label="Tài khoản tạm khóa"><div class="grab"></div>
+      <h2><span style="color:var(--df);display:flex"><svg class="i s24" aria-hidden="true"><use href="#i-lock"/></svg></span>Tài khoản tạm khóa</h2>
+      <ul>
+        <li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>Chưa tạo được link hoàn tiền mới</li>
+        <li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg></span>Vẫn xem được Sổ hoàn tiền</li>
+        <li><span class="lic"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg></span>Gửi Khiếu nại để được xem lại</li>
+      </ul>
+      <a class="btn lg block" href="#T06">Gửi khiếu nại</a>
+      <a class="quiet" href="#L01">Xem Sổ</a>
+    </div>
+  </div></div><p class="fcap"><b>b</b>Tạm khóa · bấm Xem tiền hoàn</p></div>
+  <div class="fcol"><div class="phone"><div class="screen">
+    <div class="scroll"><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div><div class="mh-home"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><a class="mpill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="icbtn" href="#T03" aria-label="Thông báo"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge"></span></a></div><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div><div class="off" role="status"><svg class="i" aria-hidden="true"><use href="#i-wifi-off"/></svg><span class="t">Mất mạng · dữ liệu lúc 14:32</span><a class="retry" href="#X02"><svg class="i" aria-hidden="true"><use href="#i-retry"/></svg>Thử lại</a></div></header>
+<section class="pband"><h2>Dán link, xem tiền hoàn</h2><div class="pbar m"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="plh">Dán link sản phẩm</span><button class="btn dis" disabled>Xem tiền hoàn</button></div><a class="mkts sup" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a></section>
+<div class="mc">
+  <section class="hbs" aria-label="Banner">
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+  </section>
+  <div class="hb-pg" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <div class="sh"><h2>Tính năng</h2><a class="more" href="#H03">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+  <nav class="hs sc" aria-label="Lối tắt tính năng"><a class="sct" href="#C01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>Dán link</a><a class="sct" href="#D03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></span>Voucher</a><a class="sct" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg></span>So sánh</a><a class="sct" href="#G01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>Giới thiệu</a><a class="sct" href="#R01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>Cửa hàng</a><a class="sct" href="#S05"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell-down"/></svg></span>Cảnh báo giá</a><a class="sct" href="#S02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>Du lịch</a><a class="sct" href="#B02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg></span>Bán hàng</a><a class="sct all" href="#H03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span>Xem tất cả</a></nav>
+  <div class="sh"><h2>Deal đang chạy</h2><a class="more" href="#D01">Xem thêm<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+  <div class="hs">
+    <article class="deal"><div class="deal-top"><span class="chip mk-shopee">Shopee</span><span class="tm num"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span></div><div class="ph" style="width:100%;height:120px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></div><h3>Máy lọc không khí 40m²</h3><div class="three num"><div class="r"><span>Giá deal</span><b>1.890.000đ</b></div><div class="r cb"><span>Hoàn tiền dự kiến</span><b>28.300đ</b></div><div class="r net"><span>Giá sau hoàn</span><b>1.861.700đ</b></div></div><button class="btn block dis" disabled>Mua trên Shopee</button></article>
+    <article class="deal"><div class="deal-top"><span class="chip mk-tiktok">TikTok Shop</span><span class="tm num"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span></div><div class="ph" style="width:100%;height:120px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></div><h3>Tai nghe chống ồn</h3><div class="three num"><div class="r"><span>Giá deal</span><b>590.000đ</b></div><div class="r cb"><span>Hoàn tiền dự kiến</span><b>11.800đ</b></div><div class="r net"><span>Giá sau hoàn</span><b>578.200đ</b></div></div><button class="btn block dis" disabled>Mua trên TikTok</button></article>
+  </div>
+</div>
+    </div>
+    <nav class="tabs glass" aria-label="Điều hướng chính"><a class="tab on" href="#H01" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a class="tab" href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a class="tab" href="#S01"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a class="tab" href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a class="tab" href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a></nav>
+    <span class="homebar"></span>
+  </div></div><p class="fcap"><b>c</b>Mất mạng · ảnh về ô xám, nút mua tắt</p></div>
+</div>
+<div class="frames z">
+  <div class="fcol"><div class="phone"><div class="screen">
+    <div class="scroll"><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div><div class="mh-home"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><a class="mpill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="icbtn" href="#T03" aria-label="Thông báo"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge"></span></a></div><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div></header>
+<section class="pband"><h2>Dán link, xem tiền hoàn</h2><div class="pbar m"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="btn" href="#C01">Xem tiền hoàn</a></div><a class="mkts sup" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a></section>
+<div class="mc">
+  <section class="hbs" aria-label="Banner">
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tay cầm nhiều túi mua sắm" style="background-image:url('https://images.unsplash.com/photo-1760565030346-4b947220fe3a?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Phong cảnh Đà Lạt" style="background-image:url('https://images.unsplash.com/photo-1586595276832-b6840c79bdfc?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+  </section>
+  <div class="hb-pg" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <div class="sh"><h2>Tính năng</h2><a class="more" href="#H03">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+  <nav class="hs sc" aria-label="Lối tắt tính năng"><a class="sct" href="#C01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>Dán link</a><a class="sct" href="#D03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></span>Voucher</a><a class="sct gone" href="#S01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg></span>So sánh</a><a class="sct gone" href="#G01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>Giới thiệu</a><a class="sct" href="#R01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>Cửa hàng</a><a class="sct" href="#S05"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell-down"/></svg></span>Cảnh báo giá</a><a class="sct" href="#S02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>Du lịch</a><a class="sct" href="#B02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg></span>Bán hàng</a><a class="sct all" href="#H03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span>Xem tất cả</a></nav>
+  <div class="sh"><h2>Deal đang chạy</h2><a class="more" href="#D01">Xem thêm<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+  <div class="hs">
+    <article class="deal"><div class="deal-top"><span class="chip mk-shopee">Shopee</span><span class="tm num"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span></div><div class="ph" style="width:100%;height:120px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Máy lọc không khí màu trắng" style="background-image:url('https://images.unsplash.com/photo-1765153155226-f617921051b3?w=716&h=240&fit=crop&crop=right&auto=format&q=70');background-position:right"></i></div><h3>Máy lọc không khí 40m²</h3><div class="three num"><div class="r"><span>Giá deal</span><b>1.890.000đ</b></div><div class="r cb"><span>Hoàn tiền dự kiến</span><b>28.300đ</b></div><div class="r net"><span>Giá sau hoàn</span><b>1.861.700đ</b></div></div><a class="btn block" href="#C04">Mua trên Shopee</a></article>
+    <article class="deal"><div class="deal-top"><span class="chip mk-tiktok">TikTok Shop</span><span class="tm num"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span></div><div class="ph" style="width:100%;height:120px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tai nghe không dây màu đen" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=716&h=240&fit=crop&auto=format&q=70')"></i></div><h3>Tai nghe chống ồn</h3><div class="three num"><div class="r"><span>Giá deal</span><b>590.000đ</b></div><div class="r cb"><span>Hoàn tiền dự kiến</span><b>11.800đ</b></div><div class="r net"><span>Giá sau hoàn</span><b>578.200đ</b></div></div><a class="btn block" href="#C04">Mua trên TikTok</a></article>
+  </div>
+</div>
+    </div>
+    <nav class="tabs glass" aria-label="Điều hướng chính"><a class="tab on" href="#H01" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a class="tab" href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a class="tab gone" href="#S01"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a class="tab" href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a class="tab" href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a></nav>
+    <span class="homebar"></span>
+  </div></div><p class="fcap"><b>d</b>Đang bật · viền đỏ là phần sẽ ẩn</p></div>
+  <div class="fcol"><div class="phone"><div class="screen">
+    <div class="scroll"><header class="mh glass"><div class="sb"><span>9:41</span><span class="ics"><i></i><i></i><i></i></span></div><div class="mh-home"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><a class="mpill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="icbtn" href="#T03" aria-label="Thông báo"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge"></span></a></div><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div></header>
+<section class="pband"><h2>Dán link, xem tiền hoàn</h2><div class="pbar m"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="tx">shp.ee/k9x2mQa</span><a class="btn" href="#C01">Xem tiền hoàn</a></div><a class="mkts sup" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a></section>
+<div class="mc">
+  <section class="hbs" aria-label="Banner">
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tay cầm nhiều túi mua sắm" style="background-image:url('https://images.unsplash.com/photo-1760565030346-4b947220fe3a?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Phong cảnh Đà Lạt" style="background-image:url('https://images.unsplash.com/photo-1586595276832-b6840c79bdfc?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+    <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Các loại trà khô đựng trên thìa" style="background-image:url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=640&h=336&fit=crop&auto=format&q=70')"></i><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+  </section>
+  <div class="hb-pg" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <div class="sh"><h2>Tính năng</h2><a class="more" href="#H03">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+  <nav class="hs sc" aria-label="Lối tắt tính năng"><a class="sct" href="#C01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>Dán link</a><a class="sct" href="#D03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></span>Voucher</a><a class="sct" href="#R01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>Cửa hàng</a><a class="sct" href="#S05"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell-down"/></svg></span>Cảnh báo giá</a><a class="sct" href="#S02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>Du lịch</a><a class="sct" href="#B02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg></span>Bán hàng</a><a class="sct all" href="#H03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span>Xem tất cả</a></nav>
+  <div class="sh"><h2>Deal đang chạy</h2><a class="more" href="#D01">Xem thêm<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+  <div class="hs">
+    <article class="deal"><div class="deal-top"><span class="chip mk-shopee">Shopee</span><span class="tm num"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span></div><div class="ph" style="width:100%;height:120px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Máy lọc không khí màu trắng" style="background-image:url('https://images.unsplash.com/photo-1765153155226-f617921051b3?w=716&h=240&fit=crop&crop=right&auto=format&q=70');background-position:right"></i></div><h3>Máy lọc không khí 40m²</h3><div class="three num"><div class="r"><span>Giá deal</span><b>1.890.000đ</b></div><div class="r cb"><span>Hoàn tiền dự kiến</span><b>28.300đ</b></div><div class="r net"><span>Giá sau hoàn</span><b>1.861.700đ</b></div></div><a class="btn block" href="#C04">Mua trên Shopee</a></article>
+    <article class="deal"><div class="deal-top"><span class="chip mk-tiktok">TikTok Shop</span><span class="tm num"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span></div><div class="ph" style="width:100%;height:120px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tai nghe không dây màu đen" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=716&h=240&fit=crop&auto=format&q=70')"></i></div><h3>Tai nghe chống ồn</h3><div class="three num"><div class="r"><span>Giá deal</span><b>590.000đ</b></div><div class="r cb"><span>Hoàn tiền dự kiến</span><b>11.800đ</b></div><div class="r net"><span>Giá sau hoàn</span><b>578.200đ</b></div></div><a class="btn block" href="#C04">Mua trên TikTok</a></article>
+  </div>
+</div>
+    </div>
+    <nav class="tabs t4 glass" aria-label="Điều hướng chính"><a class="tab on" href="#H01" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a class="tab" href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a class="tab" href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a class="tab" href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a></nav>
+    <span class="homebar"></span>
+  </div></div><p class="fcap"><b>e</b>Tắt So sánh, Giới thiệu · tự biến mất, không báo rỗng</p></div>
+</div>
+<!-- @desk X02 -->
+<style>
+#X02 .desk .notice{margin-bottom:20px}
+#X02 .ld-top{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:stretch}
+#X02 .ld-pay{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:20px 24px}
+#X02 .ld-pay .l{display:flex;align-items:center;gap:8px;color:var(--ink2)}
+#X02 .ld-pay .payl{font-size:18px;font-weight:600}
+#X02 .dtitle .more svg{width:20px;height:20px}
+#X02 .desk .off{padding:0 40px;min-height:48px}
+#X02 .desk .off .t{font-size:16px}
+#X02 .desk .dsc{grid-template-columns:repeat(10,1fr)}
+#X02 .desk .c-band{padding:32px 48px 40px}
+</style>
+<div class="frames"><p class="fcap dcap"><b>MT·a</b>Máy tính · Tài khoản tạm khóa: vẫn xem Sổ, Kỳ chi trả tạm dừng, nút Khiếu nại</p></div>
+<div class="frames"><div class="desk-wrap"><div class="desk">
+<div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>mualavui.vn/so-hoan-tien</div></div>
+  <header class="dh glass"><div class="dh-row"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div><span class="sp"></span><div class="seg dseg"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Mua sắm</span><span><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Bán hàng</span></div><a class="invite" href="#G01"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Mời bạn bè</a><a class="pill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="ava" href="#T01">V</a></div><nav class="dnav"><a href="#H01"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a href="#S01"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>So sánh</a><a class="on" href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a><span class="sp"></span><a href="#H03"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Tất cả tính năng</a></nav></header>
+  <div class="dbody">
+    <div class="dtitle"><h1>Sổ hoàn tiền</h1><a class="more" href="#L05"><svg class="i" aria-hidden="true"><use href="#i-search-doc"/></svg>Chưa thấy đơn?</a><a class="more" href="#G02"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg>Chính sách</a></div>
+    <div class="notice err"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span class="t"><b>Tài khoản tạm khóa</b><a class="ii" href="#T06" aria-label="Vì sao tài khoản bị khóa"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></a></span><a class="btn sec" href="#T06">Khiếu nại</a></div>
+    <div class="ld-top">
+      <div class="card nums3 lg">
+        <a href="#L02"><span class="l wait"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Chờ duyệt</span><span class="v">342.000đ</span></a>
+        <a href="#L02"><span class="l ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Khả dụng</span><span class="v ok">215.000đ</span></a>
+        <a href="#L04"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-bank"/></svg>Đã chi</span><span class="v">1.180.000đ</span></a>
+      </div>
+      <a class="card ld-pay" href="#L06"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Kỳ chi trả tới</span><span class="payl">Tạm dừng khi khóa</span><span class="tag lg warn"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg>Tạm dừng</span></a>
+    </div>
+    <div class="dsh"><h2>Gần đây</h2><a class="more" href="#L02">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+    <div class="card tbl" style="--cols:minmax(0,1fr) 140px 140px 200px 24px">
+      <div class="tr th"><span>Đơn</span><span>Ngày đặt</span><span class="r">Hoàn tiền</span><span>Trạng thái</span><span></span></div>
+      <a class="tr" href="#L03"><span class="cell"><div class="ph sm" style="width:40px;height:40px;border-radius:10px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Nồi chiên không dầu đang nướng gà" style="background-image:url('https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=80&amp;h=80&amp;fit=crop')"></i></div><span class="t"><span class="nm ell">Nồi chiên không dầu 5,5L</span><span class="sub"><span class="chip mk-shopee">Shopee</span></span></span></span><span class="num">28/11/2026</span><span class="r"><b>18.000đ</b></span><span class="stt wait"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Chờ duyệt</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      <a class="tr" href="#L03"><span class="cell"><div class="ph sm" style="width:40px;height:40px;border-radius:10px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Tai nghe không dây màu đen" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=80&amp;h=80&amp;fit=crop&amp;auto=format&amp;q=70')"></i></div><span class="t"><span class="nm ell">Tai nghe chống ồn</span><span class="sub"><span class="chip mk-tiktok">TikTok Shop</span></span></span></span><span class="num">21/11/2026</span><span class="r"><b>11.800đ</b></span><span class="stt appr"><svg class="i" aria-hidden="true"><use href="#i-hourglass"/></svg>Chờ sàn trả</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      <a class="tr" href="#L03"><span class="cell"><div class="ph sm" style="width:40px;height:40px;border-radius:10px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><i class="im" role="img" aria-label="Hộp quà trà ô long kèm bộ ấm chén thủy tinh" style="background-image:url('https://images.pexels.com/photos/31651860/pexels-photo-31651860.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=80&amp;h=80&amp;fit=crop')"></i></div><span class="t"><span class="nm ell">Hộp trà ô long 6 gói</span><span class="sub"><span class="chip mk-direct">Trà Mộc An</span></span></span></span><span class="num">02/11/2026</span><span class="r"><b>30.000đ</b></span><span class="stt ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Khả dụng</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    </div>
+  </div>
+</div></div></div>
+<div class="frames"><p class="fcap dcap"><b>MT·b</b>Máy tính · Mất mạng: dải báo dưới menu, dữ liệu lúc 14:32, ảnh ô xám, nút tắt · đồng thời So sánh, Giới thiệu đang tắt → tự biến mất khỏi menu và lối tắt</p></div>
+<div class="frames"><div class="desk-wrap"><div class="desk">
+<div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>mualavui.vn</div></div>
+  <header class="dh glass"><div class="dh-row"><span class="wm"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 5 0V13m0-3.5a2.5 2.5 0 0 1 4 2V17"/></svg></span><span class="wn"><b>Muala</b><em>vui</em></span></span><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Tìm sản phẩm, cửa hàng</div><span class="sp"></span><div class="seg dseg"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Mua sắm</span><span><svg class="i" aria-hidden="true"><use href="#i-case"/></svg>Bán hàng</span></div><a class="invite" href="#G01"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Mời bạn bè</a><a class="pill num" href="#L01"><small>Khả dụng</small><b>215.000đ</b></a><a class="ava" href="#T01">V</a></div><nav class="dnav"><a class="on" href="#H01"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a><a href="#D01"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Deal</a><a href="#L01"><svg class="i" aria-hidden="true"><use href="#i-ledger"/></svg>Sổ hoàn tiền</a><a href="#T01"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Tài khoản</a><span class="sp"></span><a href="#H03"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Tất cả tính năng</a></nav><div class="off" role="status"><svg class="i" aria-hidden="true"><use href="#i-wifi-off"/></svg><span class="t">Mất mạng · dữ liệu lúc 14:32</span><a class="retry" href="#X02"><svg class="i" aria-hidden="true"><use href="#i-retry"/></svg>Thử lại</a></div></header>
+  <section class="c-band">
+    <h1 class="hl">Dán link, xem tiền hoàn</h1>
+    <div class="pbar"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span class="plh">Dán link sản phẩm</span><button class="btn lg dis" disabled>Xem tiền hoàn</button></div>
+    <a class="mkts sup lg" href="#R01"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Shopee, Lazada, TikTok Shop và <b>15 nơi khác</b></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </section>
+  <div class="dbody">
+    <section class="hbrow" aria-label="Banner">
+      <div class="hb lg"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span class="hb-t"><b>Hoàn tiền x2 trên Shopee</b><span>12/12 – 14/12</span></span><a class="btn" href="#D01">Xem deal</a><div class="hb-ctl"><span class="hb-dots" role="img" aria-label="Banner 1/3"><i class="on"></i><i></i><i></i></span><a class="nv" href="#H01" aria-label="Banner trước"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a><a class="nv" href="#H01" aria-label="Banner sau"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div></div>
+      <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Đà Lạt cuối tuần</b><span>Hoàn 5% khi đặt phòng · Đặt Phòng Xanh</span></span><a class="btn" href="#R02">Xem phòng</a></div>
+      <div class="hb"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span class="tag ad">Được tài trợ</span><span class="hb-t"><b>Trà Mộc An</b><span>Hoàn đến 6%</span></span><a class="btn" href="#R02">Mua ngay</a></div>
+    </section>
+    <div class="dsh"><h2>Tính năng</h2><a class="more" href="#H03">Xem tất cả<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+    <nav class="dsc card" aria-label="Lối tắt tính năng">
+      <a class="sct" href="#C01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>Dán link</a>
+      <a class="sct" href="#D03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ticket"/></svg></span>Voucher</a>
+      <a class="sct" href="#R01"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>Cửa hàng</a>
+      <a class="sct" href="#S05"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell-down"/></svg></span>Cảnh báo giá</a>
+      <a class="sct" href="#S02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg></span>Du lịch</a>
+      <a class="sct" href="#S02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>Giáo dục</a>
+      <a class="sct" href="#B02"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-case"/></svg></span>Bán hàng</a>
+      <a class="sct" href="#T06"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg></span>Khiếu nại</a>
+      <a class="sct" href="#S03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>Lịch sử giá</a>
+      <a class="sct all" href="#H03"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span>Xem tất cả</a>
+    </nav>
+    <div class="dsh"><h2>Deal đang chạy</h2><a class="more" href="#D01">Xem thêm<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+    <div class="dgrid4">
+      <article class="deal"><div class="deal-top"><span class="chip mk-shopee">Shopee</span><span class="tm num"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span></div><div class="ph" style="width:100%;height:140px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></div><h3>Máy lọc không khí 40m²</h3><div class="three num"><div class="r"><span>Giá deal</span><b>1.890.000đ</b></div><div class="r cb"><span>Hoàn tiền dự kiến</span><b>28.300đ</b></div><div class="r net"><span>Giá sau hoàn</span><b>1.861.700đ</b></div></div><button class="btn block dis" disabled>Mua trên Shopee</button></article>
+      <article class="deal"><div class="deal-top"><span class="chip mk-lazada">Lazada</span><span class="tm num"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span></div><div class="ph" style="width:100%;height:140px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></div><h3>Sạc dự phòng 20.000mAh</h3><div class="three num"><div class="r"><span>Giá deal</span><b>399.000đ</b></div><div class="r cb"><span>Hoàn tiền dự kiến</span><b>6.000đ</b></div><div class="r net"><span>Giá sau hoàn</span><b>393.000đ</b></div></div><button class="btn block dis" disabled>Mua trên Lazada</button></article>
+      <article class="deal"><div class="deal-top"><span class="chip mk-tiktok">TikTok Shop</span><span class="tm num"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>14:32</span></div><div class="ph" style="width:100%;height:140px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></div><h3>Tai nghe chống ồn</h3><div class="three num"><div class="r"><span>Giá deal</span><b>590.000đ</b></div><div class="r cb"><span>Hoàn tiền dự kiến</span><b>11.800đ</b></div><div class="r net"><span>Giá sau hoàn</span><b>578.200đ</b></div></div><button class="btn block dis" disabled>Mua trên TikTok</button></article>
+      <article class="deal ended"><div class="deal-top"><span class="chip mk-shopee">Shopee</span><span class="endtag">Kết thúc 12:04</span></div><div class="ph" style="width:100%;height:140px"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></div><h3>Bàn phím cơ 75%</h3><div class="three num"><div class="r"><span>Giá deal</span><b>650.000đ</b></div><div class="r cb"><span>Hoàn tiền dự kiến</span><b>9.700đ</b></div><div class="r net"><span>Giá sau hoàn</span><b>640.300đ</b></div></div><button class="btn block dis" disabled>Đã kết thúc</button></article>
+    </div>
+  </div>
+</div></div></div>
+<!-- /@desk X02 -->
+</section>
+<!-- /@screen X02 -->

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mualavui · Hướng thiết kế</title>
+<style>
+/* Trang mục lục — màu trung tính: nền #E7E9EE, chữ #14171C / #3B424C, liên kết #1F4FA3, thẻ #FFFFFF viền #D3D7DE */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#E7E9EE;color:#14171C;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 20px 64px}
+h1{font-size:30px;line-height:1.2}
+.lead{margin-top:8px;font-size:17px;color:#2F353D;max-width:820px}
+ul.notes{margin:16px 0 0 20px;font-size:15px;color:#2F353D;max-width:860px}
+ul.notes li{margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
+.dcard{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #D3D7DE;border-radius:14px;padding:18px;text-decoration:none;color:#14171C;min-height:48px}
+.dcard:hover,.dcard:focus-visible{border-color:#1F4FA3;outline:2px solid #1F4FA3;outline-offset:2px}
+.sws{display:flex;gap:6px}.sws i{width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}
+.dl{font-size:14px;color:#3B424C;font-weight:600;margin-top:8px}
+.dcard h2{font-size:22px}
+.dcard p{font-size:15px;color:#2F353D}
+.go{margin-top:auto;padding-top:8px;font-size:15px;font-weight:600;color:#1F4FA3}
+</style></head>
+<body><div class="wrap">
+<h1>Mualavui — 4 hướng thiết kế hình ảnh</h1>
+<p class="lead">Cùng một màn hình chính (Trang chủ + Thẻ tóm tắt UJ-1), Sổ hoàn tiền và thẻ Deal đang chạy / đã kết thúc (UJ-2), kèm dải giao diện máy tính. Mỗi hướng là một cá tính hoàn chỉnh trong khuôn khổ "chuyên nghiệp, điềm tĩnh, dễ thao tác".</p>
+<ul class="notes">
+<li>Giữ nguyên khung điều hướng ở cả 4 hướng (5 tab: Trang chủ · Deal · So sánh · Sổ hoàn tiền · Tài khoản) để so sánh công bằng — phương án điều hướng trình bày riêng.</li>
+<li>Chế độ Sáng mặc định; chữ thân ≥16px, vùng chạm ≥48px, nhãn luôn có biểu tượng + chữ; kính mờ tiết chế, tương phản đạt AA.</li>
+<li>Không có nút chi trả thủ công: hệ thống tự chi trả ngày 20 hằng tháng; tài khoản nhận tiền luôn che dạng •••• 6789.</li>
+</ul>
+<div class="grid"><a class="dcard" href="direction-tin-cay.html">
+    <div class="sws"><i style="background:#0B57A4"></i><i style="background:#0A7A44"></i><i style="background:#B54708"></i><i style="background:#F2F5F9"></i><i style="background:#0F1B2D"></i></div>
+    <p class="dl">Hướng A</p>
+    <h2>Tin cậy</h2>
+    <p>Điềm tĩnh kiểu app ngân hàng: xanh dương đậm, thẻ trắng viền mảnh, bo 12px, mật độ vừa; kính mờ chỉ ở thanh trên/dưới.</p>
+    <span class="go">Mở direction-tin-cay.html →</span>
+  </a><a class="dcard" href="direction-am-ap.html">
+    <div class="sws"><i style="background:#1D6B4F"></i><i style="background:#1D6B4F"></i><i style="background:#A8461A"></i><i style="background:#FAF6EF"></i><i style="background:#2A2118"></i></div>
+    <p class="dl">Hướng B</p>
+    <h2>Thân thuộc</h2>
+    <p>Ấm áp, chữ to cho người lớn tuổi: nền kem, xanh lá đậm, bo 22px, bóng mềm không viền, mật độ thấp; tab đang chọn là ô đặc dễ thấy.</p>
+    <span class="go">Mở direction-am-ap.html →</span>
+  </a><a class="dcard" href="direction-kinh-mo.html">
+    <div class="sws"><i style="background:#3949C4"></i><i style="background:#0B7A5A"></i><i style="background:#B4460B"></i><i style="background:#F1F3F9"></i><i style="background:#101828"></i></div>
+    <p class="dl">Hướng C</p>
+    <h2>Kính mờ nhẹ</h2>
+    <p>Kính mờ tiết chế kiểu iOS: nền chuyển màu rất nhạt, thẻ/thanh trong mờ, chàm dịu, bo 20px, tab nổi; "Giá sau hoàn" là một con số lớn.</p>
+    <span class="go">Mở direction-kinh-mo.html →</span>
+  </a><a class="dcard" href="direction-gon-gang.html">
+    <div class="sws"><i style="background:#0E6B63"></i><i style="background:#0E6B63"></i><i style="background:#9A5B05"></i><i style="background:#F4F5F7"></i><i style="background:#101418"></i></div>
+    <p class="dl">Hướng D</p>
+    <h2>Gọn gàng</h2>
+    <p>Chính xác kiểu sổ sách/fintech: xám trung tính, xanh mòng két, bo 8px, thẻ phẳng viền mảnh, số canh phải dạng phép tính; mật độ dày hơn cả.</p>
+    <span class="go">Mở direction-gon-gang.html →</span>
+  </a></div>
+</div></body></html>
