@@ -4439,6 +4439,29 @@
     .handoff h2 { font-size: 22px; font-weight: 600; line-height: 1.3 }
     .handoff .tk { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink2) }
     .handoff .tk svg { color: var(--money) }
+
+    /* ---------- 2b. Xem file trên màn hẹp (điện thoại, máy tính bảng) — 01/12 ----------
+       Mục lục lên đầu trang; khung điện thoại thu vừa màn; khung web 1280 thu nhỏ để thấy trọn trang (chụm 2 ngón để phóng to). */
+    @media (max-width: 1100px) {
+      .idx { position: static; width: auto; max-height: none; border-right: 0; border-bottom: 1px solid #D6E5E2; padding: 16px 8px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 8px }
+      .idx .brand, .idx h3 { grid-column: 1 / -1 }
+      .main { margin-left: 0; padding: 20px 12px 120px }
+      .scr { padding: 16px 4px }
+      .frames { justify-content: center }
+      .desk-wrap { overflow: hidden }
+      .desk-wrap > .desk { zoom: .72 }
+    }
+    @media (max-width: 760px) {
+      .desk-wrap > .desk { zoom: .46 }
+      .top h1 { font-size: 22px }
+    }
+    @media (max-width: 480px) {
+      .phone { zoom: .86 }
+      .frames.z .phone { zoom: .66 }
+      .desk-wrap > .desk { zoom: .28 }
+      .fcap { max-width: 340px }
+      .grp-h { margin-top: 48px }
+    }
   </style>
 </head>
 
@@ -53957,6 +53980,7 @@
         <tr><td>01/12/2026</td><td>C04 · C02</td><td>Bấm Đi tới Nhà bán mở thẳng app/web (FR-9 cấm trang trung gian): vẽ màn khi quay lại Mualavui ("Đã mở Shopee"), máy tính mở tab mới. Mở link gốc có sheet xác nhận không hoàn tiền.</td></tr>
         <tr><td>01/12/2026</td><td>Tệp</td><td>Sửa lỗi cũ: các dòng nhật ký bị dán sau thẻ đóng &lt;/html&gt; (hiện thành chữ trần cuối trang) được đưa về bảng này.</td></tr>
         <tr><td>01/12/2026</td><td>T04</td><td>Hàng Bảo mật: bỏ 3 ô tích có ổ khóa (khó hiểu, bị kéo cao) → 1 nhãn "Luôn bật" trải ngang các cột kênh; dòng phụ ghi rõ "Đổi tài khoản, SĐT · cả SMS" (FR-57: không tắt được, luôn gửi SMS + mọi kênh đã xác thực). Áp điện thoại a, b và máy tính.</td></tr>
+        <tr><td>01/12/2026</td><td>Tệp</td><td>Xem được trên điện thoại: màn hẹp (≤1100px) đưa mục lục lên đầu trang, khung điện thoại thu vừa màn, khung máy tính 1280 thu nhỏ thấy trọn trang (chụm 2 ngón để phóng to). CSS mục 2b.</td></tr>
       </tbody>
     </table>
     <!-- /@log -->
