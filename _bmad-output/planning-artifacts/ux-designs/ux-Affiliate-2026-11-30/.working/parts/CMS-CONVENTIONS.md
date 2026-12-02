@@ -80,3 +80,11 @@ home tag scale ledger user users grid menu back chev chev-d arrow up down ext sw
 2. Chụp màn: `node "C:/Users/Hung/AppData/Local/Temp/claude/90dc7756b4f15b4f/705632bf-41fc-4d96-9e39-a610768f55c2/scratchpad/final/pvc.js" P05:1300 P06:1300` → ảnh `cms-P05.png` cùng thư mục script; mở bằng Read để xem. Sửa tới khi không tràn ngang, không chữ chồng, bảng không vỡ cột.
 3. Kiểm từ cấm bằng Node trên phần html của bạn.
 4. Trả về: danh sách màn + khung đã vẽ, giả định mới bạn tự đặt (ghi rõ để đưa vào memlog), điểm PRD mơ hồ bạn gặp.
+
+## 7. Bài học đợt 2 (đọc trước khi viết CSS riêng)
+- Tên class TRÙNG CSS chung của app Thành viên, KHÔNG dùng làm class mới: `.sec .sh .bar .row .hist .opt .tm .st .lk .more .kv .pn .t .p .ic .rv .nm .sub .lb .hd .cap .med .ft .pg .lc .note .chip .tag .stt .card .rows .three .deal .sheet .grab`. Đặt tiền tố riêng cho màn (vd `#K04 .k4-rule`).
+- Màn đã vẽ ở đợt 2 (mở file để chép, giữ dữ liệu khớp): `cms-screens.js` (Q02 P02 P03 N05), `cms-screens-q.js` (Q01 Q03 Q06 Z02), `cms-screens-n.js` (N01–N04 N06 N07), `cms-screens-p.js` (P01 P04–P08), `cms-screens-y.js` (Y01–Y05 Y07), `cms-screens-u.js` (U01–U03 O02 M06).
+- `frame({ bare: true, … })` = khung không menu/thanh trên (đăng nhập).
+- Chụp từng khung riêng: `node "C:/Users/Hung/AppData/Local/Temp/claude/90dc7756b4f15b4f/705632bf-41fc-4d96-9e39-a610768f55c2/scratchpad/final/pvf.js" K04:2:1400` (màn K04, khung thứ 2, cao 1400).
+- Giả định đã chốt ở đợt 2 (giữ nhất quán): xem `.memlog.md` mục 95–104 (Owner toàn quyền; Quyền duyệt gán được; 3 kênh cảnh báo; quy tắc Lô, Bài đăng, Chính sách, Khiếu nại).
+- Nhiều người dựng file cùng lúc: nếu ảnh chụp trống/lỗi, chạy lại `node build-cms.js` rồi chụp lại.

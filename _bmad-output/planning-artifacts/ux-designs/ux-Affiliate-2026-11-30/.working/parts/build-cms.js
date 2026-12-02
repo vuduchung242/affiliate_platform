@@ -79,7 +79,7 @@ idx += '<h3>Khác</h3><a href="#log"><b>—</b><span>Nhật ký sửa</span></a>
 
 const intro = `<header class="top" id="top">
   <h1>Mualavui · CMS nội bộ — bản sống</h1>
-  <p class="date">Cập nhật 02/12/2026 · đợt 2: 31 màn (luồng UJ-5, UJ-6, UJ-7, UJ-11 + đăng nhập, cảnh báo, Vai trò & Quyền)</p>
+  <p class="date">Cập nhật 02/12/2026 · đợt 3: đủ 87/87 màn trong danh mục</p>
   <ol class="how"><li>Góp ý theo mã màn (vd: P03 …).</li><li>Sửa trực tiếp trên file này.</li><li>Xem Nhật ký sửa ở cuối.</li></ol>
   <div class="plan" id="plan">
     <h2>Đã chốt với người dùng (02/12)</h2>
@@ -120,6 +120,14 @@ const log = `<h2 class="grp-h" id="log"><span>—</span>Nhật ký sửa</h2>
     <tr><td>02/12/2026</td><td>P01 P04–P08</td><td>Vẽ Kỳ chi trả, Lô chi trả, Duyệt Lô, Chuyển khoản (kiểm tên ngân hàng trả về), Chuyển thất bại, Đối chiếu sao kê (UJ-6); P02, Q02 sửa số yêu cầu Mới 298 → 295 cho khớp tổng 312</td></tr>
     <tr><td>02/12/2026</td><td>Y01–Y05 Y07</td><td>Vẽ danh sách + dòng thời gian Chính sách, soạn phiên bản 12.12, Mô phỏng, Phê duyệt + Dừng khẩn cấp, Thưởng khuyến mại, Chính sách phí (UJ-7)</td></tr>
     <tr><td>02/12/2026</td><td>U01–U03 O02 M06</td><td>Vẽ hàng đợi Khiếu nại, Khiếu nại Thành viên + ghi nhận thủ công, Khiếu nại đơn Mạng trực tiếp (UJ-11), Chi tiết đơn, Giao dịch bù trừ</td></tr>
+    <tr><td>02/12/2026</td><td>N08 N09 V01–V05</td><td>Vẽ Kênh MXH (kết nối, hạn token, khai báo Chương trình), Phân công ngành + trọng số, Deal, Sản phẩm nổi bật (Phí hiển thị, Được tài trợ), Voucher, Banner & chủ đề theo dịp (kiểm AA), Trang tĩnh & FAQ (đồng ý lại)</td></tr>
+    <tr><td>02/12/2026</td><td>V06–V10 Q04 Q05</td><td>Vẽ Đề xuất của BTV, Ngưỡng hiển thị, Nhóm tương đương, Danh mục cấm (16 nhóm khởi tạo), Yêu cầu gỡ, Tìm nhanh, Trạng thái chung (không có Quyền, người khác nhận việc, xung đột khi lưu, xem dữ liệu đầy đủ)</td></tr>
+    <tr><td>02/12/2026</td><td>K01–K09</td><td>Vẽ Danh mục Lĩnh vực › Nhà bán › Chương trình, Hồ sơ Lĩnh vực Du lịch, Nhà bán Lazada, Chương trình (Quyền hoàn tiền, ánh xạ trạng thái), Quy tắc hoa hồng M1–M13, Checklist mở Trip.com, Tạm dừng + hệ quả, So sánh ứng viên, Bộ kết nối</td></tr>
+    <tr><td>02/12/2026</td><td>O01 O03–O06 P09–P11</td><td>Vẽ Đơn ghi nhận, Kỳ đối soát, File đối soát, Đơn bất thường, Đồng bộ, Điều chỉnh (ngưỡng tự duyệt), Xóa nợ, Tra cứu Thành viên/Sale; Q02 Đơn bất thường 18 → 19</td></tr>
+    <tr><td>02/12/2026</td><td>F01–F04 Y06 Y08</td><td>Vẽ Cảnh báo gian lận, Chi tiết cảnh báo + cờ chặn chi, Quy tắc phát hiện, Khóa Thành viên/Sale, Chính sách giới thiệu, Chính sách thuế</td></tr>
+    <tr><td>02/12/2026</td><td>M01–M05 M07–M11</td><td>Vẽ Nhà bán trực tiếp (sàng lọc, duyệt mở), Hồ sơ Trà Mộc An, Chiến dịch, Kiểm tra tích hợp, Hồ sơ Sale, Tiền vào, Hóa đơn & công nợ, Xử lý nợ, Chuyển hình thức/hoàn tiền/chấm dứt, Xuất cho cơ quan quản lý</td></tr>
+    <tr><td>02/12/2026</td><td>Z01 Z03–Z07 W01–W03</td><td>Vẽ Tài khoản quản trị, Tích hợp & nguồn dữ liệu, Công tắc tính năng, Cấu hình chung, Đề xuất cấu hình tài chính, Nhật ký kiểm toán, Dashboard vận hành, Báo cáo tài chính & thuế, Dashboard Người xem báo cáo</td></tr>
+    <tr><td>02/12/2026</td><td>Menu</td><td>Bổ sung menu: Owner thêm M09 M10 M11 K08; Kế toán thêm Xóa nợ, Tra cứu Thành viên; Admin vận hành thêm Sản phẩm nổi bật, Trang tĩnh, Ngưỡng hiển thị, Checklist mở; Quản lý NBTT thêm Chấm dứt hợp đồng; Super Admin thêm Bộ kết nối</td></tr>
   </tbody>
 </table>
 <!-- /@log -->`;

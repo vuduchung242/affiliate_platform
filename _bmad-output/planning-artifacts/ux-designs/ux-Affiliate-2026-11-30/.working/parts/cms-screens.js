@@ -32,7 +32,7 @@ module.exports = ({ I, frame, screen, chip }) => {
       <a class="qrow" href="#U01"><span class="ic">${I('msg')}</span><span class="t"><b>Khiếu nại "chi trả chưa nhận"</b><small>Hạn xử lý 3 ngày làm việc</small></span><span class="due w">Còn 1 ngày</span><span class="cnt">2</span>${I('chev', 'chev')}</a>
       <a class="qrow" href="#P09"><span class="ic">${I('edit')}</span><span class="t"><b>Điều chỉnh chờ bạn duyệt</b><small>Dưới ngưỡng tự duyệt 200.000đ · do CSKH, Rủi ro đề xuất</small></span><span class="due">—</span><span class="cnt">4</span>${I('chev', 'chev')}</a>
       <a class="qrow" href="#O04"><span class="ic">${I('upload')}</span><span class="t"><b>File đối soát chờ duyệt</b><small>Lazada tháng 11 · do Minh Anh tải lên</small></span><span class="due">—</span><span class="cnt">1</span>${I('chev', 'chev')}</a>
-      <a class="qrow" href="#O05"><span class="ic">${I('alert')}</span><span class="t"><b>Đơn bất thường</b><small>Chưa quy được 14 · trùng hai Chương trình 3 · Ngành hàng bị chặn 1</small></span><span class="due">—</span><span class="cnt">18</span>${I('chev', 'chev')}</a>
+      <a class="qrow" href="#O05"><span class="ic">${I('alert')}</span><span class="t"><b>Đơn bất thường</b><small>Chưa quy được 14 · trùng hai Chương trình 3 · Ngành hàng bị chặn 1 · xung đột 1</small></span><span class="due">—</span><span class="cnt">19</span>${I('chev', 'chev')}</a>
       <a class="qrow" href="#O03"><span class="ic">${I('ledger')}</span><span class="t"><b>Kỳ đối soát chưa phân bổ xong</b><small>Shopee tháng 11 · đã nhận tiền, còn 41 đơn chưa đánh dấu đã trả</small></span><span class="due w">Chốt 15/01</span><span class="cnt">1</span>${I('chev', 'chev')}</a>
     </section>
 
